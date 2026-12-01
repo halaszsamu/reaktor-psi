@@ -29,7 +29,7 @@
   .story h2{margin-top:0;color:var(--accent)}
   .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
   @media(max-width:820px){.grid{grid-template-columns:1fr}}
-  .nucleus{display:flex;justify-content:center;align-items:center;height:250px}
+  .nucleus{display:flex;justify-content:center;align-items:center;padding:6px 0}
   svg{max-width:100%}
   .readout{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
   .notation{font-family:"Cambria Math",Georgia,serif;font-size:2.6rem;display:flex;align-items:center;gap:4px}
@@ -113,6 +113,46 @@
   .grade h3{margin:2px 0 6px;color:var(--accent)}.grade p{margin:0;line-height:1.5}
   .stamp{flex:0 0 64px;height:64px;border:3px solid var(--warn);color:var(--warn);border-radius:50%;display:flex;align-items:center;justify-content:center;
     font-size:2rem;font-weight:800;transform:rotate(-12deg);font-family:Georgia,serif}
+  /* čísla sa nedelia na dva riadky */
+  .lab,.notation,.count b,.lcd,.nw{white-space:nowrap}
+  /* pracovisko sa zmestí na obrazovku: ľavý stĺpec konfigurátor (+ mapa), pravý panel úloh má vlastné posúvanie */
+  @media(min-width:821px){
+    #sWork.on{display:flex;flex-direction:column;height:calc(100vh - 80px)}
+    #sWork .grid{flex:1;min-height:0}
+    #sWork .left{display:flex;flex-direction:column;gap:12px;min-height:0}
+    #side{overflow:auto;min-height:0}
+    #sWork .mapcard{margin-top:0}
+    #sWork .mapcard.on{flex:1;min-height:0;display:flex;flex-direction:column}
+    #map{flex:1;min-height:0;width:100%;height:100%}
+    #simcard{overflow:auto}
+    #simc{max-width:min(300px,34vh)!important}
+    #simg{max-height:22vh}
+  }
+  .nucleus svg{width:min(250px,30vh);height:min(250px,30vh)}
+  .card{padding:16px}
+  /* kompaktný konfigurátor vedľa mapy */
+  .compact #buildcard{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"nuc read" "nuc counts" "ctl ctl" "det det";column-gap:16px;padding:12px 14px}
+  .compact #buildcard .readout{grid-area:read}.compact #buildcard .nucleus{grid-area:nuc;height:auto}
+  .compact #buildcard .counts{grid-area:counts;margin:8px 0 0}.compact #buildcard .controls{grid-area:ctl;margin-top:10px}
+  .compact #buildcard .detector{grid-area:det;margin-top:10px;padding:8px 12px}
+  .compact .nucleus svg{width:120px;height:120px}
+  .compact .notation{font-size:2rem}.compact .count{padding:6px}.compact .count b{font-size:1.2rem}
+  .mapcard .legend{margin-top:4px;font-size:.8rem}
+  .lock.cur{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn) inset}
+  .lock .curtag{font-size:.75rem;color:var(--warn);font-weight:400}
+  .hints{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .hints div{background:#1b2b3f;border-radius:8px;padding:8px 10px;line-height:1.45}
+  .hints small{color:var(--accent);display:block}
+  .now{margin-top:8px;font-size:.9rem;color:var(--muted)}.now b{color:var(--text)}
+  /* prehľad pre učiteľa */
+  .teacher{margin-top:22px;padding:14px;border:1px dashed var(--muted);border-radius:12px}
+  .teacher h3{margin:0 0 4px}
+  .teacher table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}
+  .teacher th,.teacher td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .teacher .ok{color:var(--good)}.teacher .mid{color:var(--warn)}.teacher .low{color:var(--bad)}
+  .teacher .det{font-size:.88rem;line-height:1.5;margin:4px 0 10px}
+  .teacher blockquote{margin:4px 0 10px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--panel2);border-radius:4px;white-space:pre-wrap}
+  .endbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 </style>
 </head>
 <body>
@@ -137,7 +177,7 @@
   <section class="screen" id="sWork">
     <div class="workbar"><button onclick="backToLab()">← Späť do laboratória</button></div>
     <div class="grid">
-      <div>
+      <div class="left">
         <div class="card" id="simcard" style="display:none">
           <div class="readout"><b>Kalibračná vzorka v analyzátore</b><span class="muted" id="simNo"></span></div>
           <canvas id="simc" width="400" height="400" style="width:100%;max-width:300px;display:block;margin:12px auto;background:#101826;border-radius:10px"></canvas>
@@ -158,7 +198,7 @@
             <div class="notation" id="notation"></div>
             <div class="elname" id="elname"></div>
           </div>
-          <div class="nucleus"><svg id="nuc" viewBox="-130 -130 260 260" width="250" height="250"></svg></div>
+          <div class="nucleus"><svg id="nuc" viewBox="-130 -130 260 260"></svg></div>
           <div class="counts">
             <div class="count"><b id="cZ">0</b><span>protóny (Z)</span></div>
             <div class="count"><b id="cN">0</b><span>neutróny (N)</span></div>
@@ -180,8 +220,8 @@
           </div>
         </div>
         <div class="card mapcard" id="mapcard">
-          <b>Mapa nuklidov</b> <span class="muted" id="mapNote">(zapisujú sa sem tvoje merania)</span>
-          <svg id="map" viewBox="0 0 400 340" width="100%"></svg>
+          <div><b>Mapa nuklidov</b> <span class="muted" id="mapNote">(zapisujú sa sem tvoje merania)</span></div>
+          <svg id="map" viewBox="0 0 560 330" preserveAspectRatio="xMidYMid meet"></svg>
           <div class="legend" id="legend"></div>
         </div>
       </div>
@@ -204,8 +244,15 @@ const EL = [null,
 // stable N values for Z = 1..20
 const STABLE = {1:[0,1],2:[1,2],3:[3,4],4:[5],5:[5,6],6:[6,7],7:[7,8],8:[8,9,10],9:[10],10:[10,11,12],
   11:[12],12:[12,13,14],13:[14],14:[14,15,16],15:[16],16:[16,17,18,20],17:[18,20],18:[18,20,22],19:[20,22],20:[20,22,23,24,26,28]};
+// Z = 21..83: stabilné izotopy zapísané nukleónovým číslom A (prevedené na N)
+`45|46 47 48 49 50|51|50 52 53 54|55|54 56 57 58|59|58 60 61 62 64|63 65|64 66 67 68 70|69 71|70 72 73 74|75|74 76 77 78 80|79 81|80 82 83 84 86|85|84 86 87 88|89|90 91 92 94|93|92 94 95 96 97 98||96 98 99 100 101 102 104|103|102 104 105 106 108 110|107 109|106 108 110 111 112 114|113|112 114 115 116 117 118 119 120 122 124|121 123|120 122 123 124 125 126|127|126 128 129 130 131 132 134|133|132 134 135 136 137 138|139|136 138 140 142|141|142 143 145 146 148||144 149 150 152 154|153|154 155 156 157 158 160|159|156 158 160 161 162 163 164|165|162 164 166 167 168 170|169|168 170 171 172 173 174 176|175|176 177 178 179 180|181|182 183 184 186|185|187 188 189 190 192|191 193|192 194 195 196 198|197|196 198 199 200 201 202 204|203 205|204 206 207 208|209`
+  .split("|").forEach((s,i)=>{const Z=21+i; STABLE[Z]=s?s.split(" ").map(A=>+A-Z):[];});
+// stredná čiara pásu stability (empirický vzťah), pre ťažké jadrá bez archívu
+const bandZ=A=>A/(1.98+0.0155*Math.pow(A,2/3));
 const isStable=(Z,N)=>Z>0&&STABLE[Z]&&STABLE[Z].includes(N);
 const MAXP=94, MAXN=150;
+// nezalomiteľné medzery v číslach (65 536, 5 730) a medzi číslom a jednotkou
+const nb=h=>String(h).replace(/(\d) (?=\d{3}(?!\d))/g,"$1 ").replace(/(\d) (?=(GBq|Bq|h|min|s|%|rokov|hodín|hodiny|dni|dní|polčas|neutrón|protón|nukleón|jadier|miliónov|imp)[^\wáéíóúýčďľňšťžô])/g,"$1 ").replace(/([=:·→+−×]) (?=\d)/g,"$1 ");
 const lab=(Z,N,m="")=>`<span class="lab"><sup>${Z+N}${m}</sup><sub>${Z}</sub>${EL[Z][0]}</span>`;
 const nm=(Z,N)=>`${EL[Z][1]}-${Z+N}`;
 
@@ -238,6 +285,7 @@ function render(){
   if(!A)out='<circle r="60" fill="none" stroke="var(--line)" stroke-dasharray="6 6"/>';
   nuc.innerHTML=out;
   if(ROOMS[st.room].map) drawMap();
+  const nw=$("now"); if(nw) nw.innerHTML=nowTxt();
   lcdIdle();
 }
 
@@ -268,35 +316,71 @@ function measure(){
     drawMap(); onMeasure({Z,N,s});
   },1700);
 }
-const MX=(N)=>58+N*11.6, MY=(Z)=>300-Z*13;
+/* mapa nuklidov: zväčšený výrez okolo aktuálneho jadra + celá mapa (po urán) vpravo */
+const MAPW={rows:11,cols:15,x0:64,y0:10,w:346,h:272};
+const CW=MAPW.w/MAPW.cols, CH=MAPW.h/MAPW.rows;
+function mapWin(){
+  let w=st.mapW;
+  const cz=st.p||(w?0:6), cn=st.p?st.n:(w?0:6);
+  const fit=(z,n)=>w&&z>=w.z0+1&&z<=w.z0+MAPW.rows-2&&n>=w.n0+1&&n<=w.n0+MAPW.cols-2;
+  if(!w||(st.p&&!fit(cz,cn))) w=st.mapW=mapCenter(cz||6,st.p?cn:6);
+  return w;
+}
+function mapCenter(z,n){
+  return {z0:Math.max(1,Math.min(MAXP-MAPW.rows+1,Math.round(z)-5)), n0:Math.max(0,Math.min(MAXN-MAPW.cols+1,Math.round(n)-7))};
+}
+function mapJump(ev){
+  const svg=$("map"), pt=svg.createSVGPoint(); pt.x=ev.clientX; pt.y=ev.clientY;
+  const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+  st.mapW=mapCenter((MM.y1-p.y)/MM.sz, (p.x-MM.x0)/MM.sx); drawMap();
+}
+const MM={x0:432,y1:262,sx:118/150,sz:228/95};      // celá mapa: N 0..150, Z 0..95
 function drawMap(){
   const R=ROOMS[st.room]; if(!R.map) return;
-  let o=`<rect x="${MX(-.5)}" y="${MY(20.5)}" width="${29*11.6}" height="${21*13}" fill="#101826" stroke="var(--line)"/>`;
-  // jemná mriežka + značka prvku pri každom riadku a číslo pri každom stĺpci
-  for(let n=0;n<=28;n++){
-    if(n%2===0) o+=`<line x1="${MX(n)}" y1="${MY(20.5)}" x2="${MX(n)}" y2="${MY(-.5)}" stroke="#1c2738" stroke-width=".6"/>`;
-    o+=`<text x="${MX(n)}" y="${MY(-.5)+11}" fill="var(--muted)" font-size="${n%2?6.5:8}" text-anchor="middle">${n}</text>`;
-  }
-  for(let z=1;z<=20;z++){
-    const cur=z===st.p;
-    o+=`<line x1="${MX(-.5)}" y1="${MY(z)}" x2="${MX(28.5)}" y2="${MY(z)}" stroke="${cur?"#3a4a63":"#1c2738"}" stroke-width="${cur?1.2:.6}"/>`;
-    o+=`<text x="${MX(-.5)-3}" y="${MY(z)+3}" fill="${cur?"#fff":"var(--muted)"}" font-size="8" font-weight="${cur?700:400}" text-anchor="end">${EL[z][0]} ${z}</text>`;
-  }
-  o+=`<text x="${MX(14)}" y="${MY(-.5)+24}" fill="var(--muted)" font-size="10" text-anchor="middle">počet neutrónov N →</text>`;
-  o+=`<text x="9" y="${MY(10)}" fill="var(--muted)" font-size="10" transform="rotate(-90 9 ${MY(10)})" text-anchor="middle">prvok · počet protónov Z →</text>`;
-  if(st.showLine) o+=`<line x1="${MX(0)}" y1="${MY(0)}" x2="${MX(20)}" y2="${MY(20)}" stroke="var(--accent)" stroke-dasharray="4 4"/><text x="${MX(15)-6}" y="${MY(17)}" fill="var(--accent)" font-size="10" text-anchor="end">N = Z</text>`;
+  const w=mapWin(), {x0,y0,w:W,h:H,rows,cols}=MAPW;
+  const X=n=>x0+(n-w.n0+.5)*CW, Y=z=>y0+H-(z-w.z0+.5)*CH;
+  const inWin=(z,n)=>z>=w.z0&&z<w.z0+rows&&n>=w.n0&&n<w.n0+cols;
+  let o=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#101826" stroke="var(--line)"/>`;
+  for(let c=0;c<cols;c++){ const n=w.n0+c;
+    o+=`<line x1="${X(n)}" y1="${y0}" x2="${X(n)}" y2="${y0+H}" stroke="#1c2738" stroke-width=".7"/>`;
+    o+=`<text x="${X(n)}" y="${y0+H+15}" fill="${n===st.n&&st.p?"#fff":"var(--muted)"}" font-size="11" font-weight="${n===st.n&&st.p?700:400}" text-anchor="middle">${n}</text>`; }
+  for(let r=0;r<rows;r++){ const z=w.z0+r, cur=z===st.p;
+    o+=`<line x1="${x0}" y1="${Y(z)}" x2="${x0+W}" y2="${Y(z)}" stroke="${cur?"#3a4a63":"#1c2738"}" stroke-width="${cur?1.4:.7}"/>`;
+    o+=`<text x="${x0-5}" y="${Y(z)+4}" fill="${cur?"#fff":"var(--muted)"}" font-size="12" font-weight="${cur?700:400}" text-anchor="end">${EL[z][0]} ${z}</text>`; }
+  o+=`<text x="${x0+W/2}" y="${y0+H+31}" fill="var(--muted)" font-size="11" text-anchor="middle">počet neutrónov N →</text>`;
+  o+=`<text x="12" y="${y0+H/2}" fill="var(--muted)" font-size="11" transform="rotate(-90 12 ${y0+H/2})" text-anchor="middle">prvok · počet protónov Z →</text>`;
+  if(st.showLine){ const a=Math.max(w.z0,w.n0)-.5, b=Math.min(w.z0+rows,w.n0+cols)-.5;
+    if(b>a) o+=`<line x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}" stroke="var(--accent)" stroke-dasharray="5 4" stroke-width="1.3"/><text x="${X(b-1.5)-CW*.6}" y="${Y(b-1.5)+4}" fill="var(--accent)" font-size="12" font-weight="700" text-anchor="end" paint-order="stroke" stroke="#101826" stroke-width="4">N = Z</text>`; }
   if(st.showArchive){
-    for(const z in STABLE) for(const n of STABLE[z]) o+=`<rect x="${MX(n)-5}" y="${MY(+z)-5}" width="10" height="10" fill="#2f6b4a" stroke="#68d391" stroke-width=".6" style="cursor:pointer" onclick="setNuc(${z},${n})"><title>${nm(+z,n)} · stabilné (archív)</title></rect>`;
+    for(const z in STABLE) for(const n of STABLE[z]) if(inWin(+z,n))
+      o+=`<g style="cursor:pointer" onclick="setNuc(${z},${n})"><rect x="${X(n)-CW/2+2}" y="${Y(+z)-CH/2+2}" width="${CW-4}" height="${CH-4}" rx="2" fill="#2f6b4a" stroke="#68d391" stroke-width=".7"/><text x="${X(n)}" y="${Y(+z)+3.5}" font-size="9.5" fill="#d8ffe6" text-anchor="middle">${+z+n}</text><title>${nm(+z,n)} · stabilné (archív)</title></g>`;
+    if(w.z0+rows-1>83) o+=`<text x="${x0+W/2}" y="${Math.max(y0+16,Y(Math.max(84,w.z0))-CH/2-4)}" fill="var(--warn)" font-size="11" text-anchor="middle">nad bizmutom (Z > 83) nie je žiadne stabilné jadro</text>`;
   }
-  for(const m of st.measured) o+=`<circle cx="${MX(m.N)}" cy="${MY(m.Z)}" r="5" fill="${m.s?"var(--good)":"var(--rad)"}" stroke="#0d1420"><title>${nm(m.Z,m.N)} · ${m.s?"stabilné":"rádioaktívne"}</title></circle>`;
-  if(st.p&&st.p<=20&&st.n<=28){
-    const x=MX(st.n), y=MY(st.p), lx=st.n>22?x-10:x+10;
-    o+=`<rect x="${x-7}" y="${y-7}" width="14" height="14" fill="none" stroke="#fff" stroke-width="1.8"/>`;
-    o+=`<text x="${lx}" y="${y-9}" fill="#fff" font-size="10" font-weight="700" text-anchor="${st.n>22?"end":"start"}">${EL[st.p][0]}-${st.p+st.n}</text>`;
-  }else if(st.p) o+=`<text x="${MX(14)}" y="${MY(20.5)-6}" fill="var(--warn)" font-size="10" text-anchor="middle">${EL[st.p][0]}-${st.p+st.n} leží mimo tohto výrezu mapy</text>`;
+  for(const m of st.measured) if(inWin(m.Z,m.N)) o+=`<circle cx="${X(m.N)}" cy="${Y(m.Z)}" r="${Math.min(CW,CH)/2-3}" fill="none" stroke="${m.s?"var(--good)":"var(--rad)"}" stroke-width="3"><title>${nm(m.Z,m.N)} · ${m.s?"stabilné":"rádioaktívne"}</title></circle>`;
+  if(st.p&&inWin(st.p,st.n)){
+    const x=X(st.n), y=Y(st.p), right=st.n-w.n0<cols-4;
+    o+=`<rect x="${x-CW/2}" y="${y-CH/2}" width="${CW}" height="${CH}" fill="none" stroke="#fff" stroke-width="2.2"/>`;
+    o+=`<text x="${right?x+CW/2+4:x-CW/2-4}" y="${y-CH/2+2}" fill="#fff" font-size="12" font-weight="700" text-anchor="${right?"start":"end"}" paint-order="stroke" stroke="#101826" stroke-width="3">${EL[st.p][0]}-${st.p+st.n}</text>`;
+  }
+  // celá mapa
+  const mx=n=>MM.x0+n*MM.sx, mz=z=>MM.y1-z*MM.sz;
+  o+=`<text x="${MM.x0+59}" y="20" fill="var(--muted)" font-size="10.5" text-anchor="middle">celá mapa · klikni a presuň výrez</text>`;
+  o+=`<rect x="${mx(0)}" y="${mz(95)}" width="${150*MM.sx}" height="${95*MM.sz}" fill="#101826" stroke="var(--line)" style="cursor:pointer" onclick="mapJump(evt)"/>`;
+  o+=`<line x1="${mx(0)}" y1="${mz(0)}" x2="${mx(95)}" y2="${mz(95)}" stroke="#3a4a63" stroke-dasharray="3 3" pointer-events="none"/>`;
+  if(st.showLine||st.showArchive){
+    let pts=[]; for(let A=2;A<=250;A+=4){const z=bandZ(A); if(z>95) break; pts.push(mx(A-z).toFixed(1)+","+mz(z).toFixed(1));}
+    o+=`<polyline points="${pts.join(" ")}" fill="none" stroke="#2f6b4a" stroke-width="6" stroke-linecap="round" opacity=".85" pointer-events="none"/>`;
+    if(st.showArchive) for(const z in STABLE) for(const n of STABLE[z]) o+=`<circle cx="${mx(n)}" cy="${mz(+z)}" r=".9" fill="#68d391" pointer-events="none"/>`;
+    o+=`<text x="${mx(70)}" y="${mz(52)}" fill="#68d391" font-size="9" pointer-events="none" transform="rotate(-50 ${mx(70)} ${mz(52)})">pás stability</text>`;
+  }
+  for(const [s,z,n] of [["Ca",20,20],["Fe",26,30],["Pb",82,126],["U",92,146]])
+    o+=`<text x="${mx(n)+(s==="U"?-5:-4)}" y="${mz(z)-(s==="U"?5:2)}" fill="var(--muted)" font-size="9" text-anchor="end" pointer-events="none">${s}</text><circle cx="${mx(n)}" cy="${mz(z)}" r="1.4" fill="var(--muted)" pointer-events="none"/>`;
+  o+=`<rect x="${mx(w.n0)}" y="${mz(w.z0+rows)}" width="${cols*MM.sx}" height="${rows*MM.sz}" fill="#4fd1c522" stroke="var(--accent)" stroke-width="1.2" pointer-events="none"/>`;
+  if(st.p) o+=`<circle cx="${mx(st.n)}" cy="${mz(st.p)}" r="2.6" fill="#fff" pointer-events="none"/>`;
+  o+=`<text x="${MM.x0+59}" y="${MM.y1+14}" fill="var(--muted)" font-size="9.5" text-anchor="middle">N →   (Z ↑)</text>`;
   map.innerHTML=o;
-  legend.innerHTML=`<span><span class="dot" style="background:var(--good)"></span> zmerané: stabilné</span><span><span class="dot" style="background:var(--rad)"></span> zmerané: rádioaktívne</span>`+
-    (st.showArchive?`<span><span class="dot" style="background:#2f6b4a;border-radius:2px"></span> archív: všetky stabilné jadrá</span>`:"")+`<span>□ aktuálne zadanie</span>`;
+  legend.innerHTML=`<span><span class="dot" style="border:3px solid var(--good)"></span> zmerané: stabilné</span><span><span class="dot" style="border:3px solid var(--rad)"></span> zmerané: rádioaktívne</span>`+
+    (st.showArchive?`<span><span class="dot" style="background:#2f6b4a;border-radius:2px"></span> archív: stabilné jadrá (číslo = A)</span>`:"")+`<span>□ aktuálne zadanie</span>`;
 }
 
 /* ================= decay simulation (task 4) ================= */
@@ -342,7 +426,7 @@ function onSimStop(m){
 
 /* ================= UI helpers ================= */
 const $=id=>document.getElementById(id);
-function side(html){$("side").innerHTML=html;}
+function side(html){$("side").innerHTML=nb(html);}
 function mk(text){return `<div class="izota"><div class="callwrap"><svg class="caller" viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="70" r="30" fill="#2b6cb0"/><rect x="26" y="40" width="12" height="8" fill="#e8c4a0"/><circle cx="32" cy="28" r="15" fill="#f0d0b0"/><path d="M17 27c0-12 8-17 15-17s15 5 15 17c-3-6-7-9-15-9s-12 3-15 9z" fill="#5a3a2a"/><circle cx="26.5" cy="29" r="1.6" fill="#222"/><circle cx="37.5" cy="29" r="1.6" fill="#222"/><path d="M27 36q5 4 10 0" stroke="#a0522d" stroke-width="1.6" fill="none"/><path d="M15 28a17 17 0 0 1 34 0" stroke="#222" stroke-width="2.5" fill="none"/><rect x="11" y="24" width="7" height="11" rx="3" fill="#333"/><rect x="46" y="24" width="7" height="11" rx="3" fill="#333"/><path d="M14 35q0 9 12 7" stroke="#333" stroke-width="2" fill="none"/><circle cx="27" cy="42" r="2.2" fill="#4fd1c5"/><g class="waves" stroke="#4fd1c5" stroke-width="2" fill="none" stroke-linecap="round"><path d="M55 18q4 5 0 10"/><path d="M59 14q7 9 0 18"/></g></svg><span class="live">● hovor</span></div><div class="bubble"><small class="muted">Dr. Kováčová · volá cez headset</small><br>${text}</div></div>`;}
 function stepsBar(){const L=ROOMS[st.room].learn;return `<div class="steps">${L.map((_,i)=>`<i class="${i<st.step?"done":""}"></i>`).join("")}<i class="${st.phase==="locks"?"done":""}"></i></div>`;}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0);}
@@ -370,15 +454,15 @@ const ROOMS=[
   learnTitle:"Kalibrácia konfigurátora",
   learn:[
     {say:`Si pri konfigurátore? Dobre. Robot v sklade hľadá vzorky podľa zloženia jadra, takže mu ho musíme zadať. Červené guľôčky sú <b>protóny</b> (kladný náboj), sivé sú <b>neutróny</b> (bez náboja). Najprv skúšobné zadanie, nech vidíme, že konfigurátor reaguje.`,
-     task:"Zadaj do konfigurátora jadro s presne 1 protónom.",ok:()=>st.p===1&&st.n===0,
+     task:"Zadaj do konfigurátora jadro s presne <b>1 protónom</b> a <b>0 neutrónmi</b>.",goal:[1,0],ok:()=>st.p===1&&st.n===0,
      done:`Funguje. Jadro s jedným protónom je <b>vodík</b>, konfigurátor ukazuje značku H.`},
-    {task:"Teraz pridaj 1 neutrón a sleduj, čo konfigurátor napíše.",ok:()=>st.p===1&&st.n===1,
+    {task:"Teraz pridaj 1 neutrón, aby jadro malo <b>1 protón a 1 neutrón</b>. Sleduj, čo konfigurátor napíše.",goal:[1,1],ok:()=>st.p===1&&st.n===1,
      done:`Stále vodík, však? Neutrón zmenil hmotnosť jadra, ale nie prvok. Tomuto ťažšiemu vodíku hovoríme <b>deutérium</b>.`},
-    {task:"Pridaj ešte 1 protón (neutrón nechaj tak).",ok:()=>st.p===2&&st.n===1,
+    {task:"K deutériu pridaj 1 protón, aby jadro malo <b>2 protóny a 1 neutrón</b>.",goal:[2,1],ok:()=>st.p===2&&st.n===1,
      done:`Jeden protón navyše a je to úplne iný prvok, <b>hélium</b>. Zapamätaj si teda: prvok určuje <b>počet protónov Z</b>, čiže protónové číslo.`},
-    {task:"Zadaj hélium s nukleónovým číslom A = 4.",ok:()=>st.p===2&&st.n===2,
+    {task:"Zadaj hélium (2 protóny) s nukleónovým číslom <b>A = 4</b>.",goal:"A",ok:()=>st.p===2&&st.n===2,
      done:`Presne. <b>A = Z + N</b> = 2 + 2 = 4. Na štítkoch vzoriek uvidíš zápis, kde je hore A a dole Z.`},
-    {task:"Posledná skúška: zadaj ľubovoľné jadro uhlíka (C) a skús meniť počet neutrónov. Ostane to uhlík?",ok:()=>st.p===6&&st.n>=4,
+    {task:"Posledná skúška: zadaj jadro uhlíka (C má <b>6 protónov</b>) s aspoň 4 neutrónmi a skús meniť počet neutrónov. Ostane to uhlík?",goal:"A",ok:()=>st.p===6&&st.n>=4,
      done:`Áno. Kým má jadro 6 protónov, je to uhlík, nech má neutrónov koľkokoľvek. Jadrá s rovnakým Z a rôznym N sú <b>izotopy</b>. V sklade máme rôzne izotopy toho istého prvku, preto musíš byť pri zadávaní presný(á).`},
   ],
   quiz:{intro:"Kým ti pošlem zoznam objednávok, jedna rýchla otázka, nech viem, že to sedí. Pri robote si chyby nemôžeme dovoliť.",
@@ -405,6 +489,7 @@ const ROOMS=[
       `<b>Nukleónové číslo A = Z + N</b>.`,
       `Jadrá s rovnakým Z, ale rôznym N sú <b>izotopy</b> toho istého prvku.`,
       `V zápise <span class="lab"><sup>A</sup><sub>Z</sub>X</span> je hore A, dole Z a X je značka prvku.`],
+    reflectShort:"V čom sa môžu líšiť a v čom budú rovnaké uhlík-12 a uhlík-14?",
     reflect:`<i>„Ešte jedna vec, nad ktorou porozmýšľaj: uhlík-12 aj uhlík-14 sú uhlík. V čom sa môžu líšiť a v čom budú rovnaké? Napíš mi to do poznámky, ráno to prediskutujeme.“</i>`,
     statLabels:["odmietnuté zadania","konzultácie s Dr. Kováčovou"]}
 },
@@ -437,7 +522,7 @@ const ROOMS=[
      done:`Pozri sa na mapu. Stabilné jadrá neležia hocikde, ale v úzkom <b>páse stability</b>. Pri ľahkých jadrách je to blízko čiary <b>N = Z</b>, teda majú približne rovnako veľa protónov ako neutrónov. Nakreslila som ti ju tam.`,
      after:()=>{st.showLine=true;drawMap();}},
     {task:"Posledné: zmeraj nejaké stabilné jadro vápnika (Z = 20). Koľko neutrónov potrebuje?",ok:m=>m&&m.Z===20&&m.s,
-     done:`Stabilný vápnik má 20 až 28 neutrónov. Čím ťažší prvok, tým viac neutrónov navyše potrebuje: železo-56 má 26 protónov a 30 neutrónov, olovo-208 má 82 protónov a 126 neutrónov. Prečo? Protóny sa navzájom elektricky <b>odpudzujú</b>. Jadrová sila priťahuje všetky nukleóny, protóny aj neutróny. Neutróny teda pridávajú príťažlivosť, ale elektricky sa neodpudzujú. Ťažké jadro preto potrebuje viac takéhoto „lepidla“.`},
+     done:`Vápnik má až šesť stabilných izotopov. Najľahší z nich má 20 neutrónov, najťažší 28 (stabilné sú izotopy s N = 20, 22, 23, 24, 26 a 28). Čím ťažší prvok, tým viac neutrónov navyše potrebuje: železo-56 má 26 protónov a 30 neutrónov, olovo-208 má 82 protónov a 126 neutrónov. Prečo? Protóny sa navzájom elektricky <b>odpudzujú</b>. Jadrová sila priťahuje všetky nukleóny, protóny aj neutróny. Neutróny teda pridávajú príťažlivosť, ale elektricky sa neodpudzujú. Ťažké jadro preto potrebuje viac takéhoto „lepidla“.`},
   ],
   quiz:{intro:"Kým ti pošlem zoznam vzoriek, over si to na jednom príklade. Stačí v hlave, detektor netreba.",
     q:"Stabilné izotopy kyslíka majú 8 až 10 neutrónov. Aké bude jadro kyslíka so 14 neutrónmi?",
@@ -456,11 +541,11 @@ const ROOMS=[
     {title:"Vzorka 3",clue:`<span class="lab"><sup>32</sup><sub>15</sub>P</span> fosfor-32 (objednávka z onkológie)`,Z:15,N:17,why:"many",
      hints:["„Fosfor má jediný stabilný izotop. Nájdi ho na mape.“","„Stabilný fosfor má 16 neutrónov. Táto vzorka má 32 − 15 = ?“","„17 neutrónov, teda jeden navyše. Patrí do tieneného skladu, má priveľa neutrónov.“"]},
     {title:"Vzorka 4",clue:`<span class="lab"><sup>32</sup><sub>16</sub>S</span> síra-32`,Z:16,N:16,why:null,
-     hints:["„Zadaj ju a pozri sa, či na jej mieste svieti archívny zelený štvorček.“","„Síra má Z = 16, N = 32 − 16 = 16. Leží presne na čiare N = Z.“","„Je stabilná, patrí na bežný regál.“"]},
+     hints:["„Zadaj ju a pozri sa, či na jej mieste svieti archívny zelený štvorček.“","„Síra má Z = 16, takže N = 32 − 16 = 16. Pozri sa na mapu, či je na tom mieste archívny zelený štvorček.“","„Je stabilná, patrí na bežný regál.“"]},
     {title:"Vzorka 5",clue:`<span class="lab"><sup>15</sup><sub>8</sub>O</span> kyslík-15 (pre PET)`,Z:8,N:7,why:"few",
      hints:["„Stabilné izotopy kyslíka majú 8 až 10 neutrónov.“","„15 − 8 = 7 neutrónov. Je to viac, alebo menej, ako majú stabilné izotopy?“","„Má menej neutrónov ako stabilné izotopy. Patrí do tieneného skladu, má primálo neutrónov.“"]},
     {title:"Vzorka 6",clue:`<span class="lab"><sup>15</sup><sub>7</sub>N</span> dusík-15`,Z:7,N:8,why:null,
-     hints:["„Rovnaké A ako vzorka 5. Zadaj ju a pozri na mapu.“","„Dusík Z = 7, N = 8. Stabilné izotopy dusíka majú 7 a 8 neutrónov.“","„Je stabilný, patrí na bežný regál.“"]},
+     hints:["„Rovnaké A ako vzorka 5. Zadaj ju a pozri na mapu.“","„Dusík má Z = 7. Koľko neutrónov má táto vzorka? Porovnaj to so zelenými štvorčekmi dusíka na mape.“","„Je stabilný, patrí na bežný regál.“"]},
   ],
   lockUI:"sort",
   summary:{title:"Vzorky roztriedené ✔",
@@ -470,7 +555,8 @@ const ROOMS=[
       `Ťažšie jadrá potrebujú <b>viac neutrónov než protónov</b>, pretože protóny sa elektricky odpudzujú a neutróny pridávajú len príťažlivú jadrovú silu.`,
       `Jadro s <b>priveľa</b> aj s <b>primálo</b> neutrónmi je nestabilné.`,
       `Izotopy toho istého prvku môžu byť stabilné aj rádioaktívne (napríklad uhlík-12 a uhlík-14).`],
-    reflect:`<i>„Nad týmto porozmýšľaj do rána: rádioaktívne jadro sa ‚chce‘ dostať do pásu stability. Čo by sa v jadre sodíka-24, ktoré má neutrón navyše, muselo zmeniť, aby sa tam dostalo?“</i>`,
+    reflectShort:"Čo by sa muselo zmeniť v jadre sodíka-24 (neutrón navyše), aby bolo stabilné?",
+    reflect:`<i>„Nad týmto porozmýšľaj do rána: rádioaktívne jadro sa premieňa dovtedy, kým nie je stabilné, teda kým sa nedostane do pásu stability. Čo by sa v jadre sodíka-24, ktoré má neutrón navyše, muselo zmeniť, aby bolo stabilné?“</i>`,
     statLabels:["nesprávne zaradenia","konzultácie s Dr. Kováčovou"]}
 },
 /* ---------- 3: horúca komora – premeny ---------- */
@@ -488,22 +574,22 @@ const ROOMS=[
   learnTitle:"Analyzátor premien",
   learn:[
     {say:`Do komory som ti nechala vložiť polónium-210. Analyzátor zachytil časticu <b>α</b>. Sú to <b>2 protóny a 2 neutróny</b> spolu, teda jadro hélia-4. Konfigurátor ti ukazuje pôvodné jadro. Uber z neho to, čo vyletelo.`,
-     analyzer:`${lab(84,126)} → <b>?</b> + α`, load:[84,126], confirm:true,
+     analyzer:`${lab(84,126)} → <b>?</b> + α`, load:[84,126], confirm:true, type:"a",
      task:"Uprav jadro v konfigurátore na to, čo zostalo, a zapíš produkt.", ok:()=>st.p===82&&st.n===124,
      wrong:()=>decayHint("a",84,126,st.p,st.n),
      done:`Olovo-206. Ubudli dva protóny, takže je to <b>iný prvok</b>, a A kleslo o 4.`},
     {say:`Teraz sodík-24 z tieneného skladu. Spomínaš si? Má o jeden neutrón viac ako stabilný sodík. Analyzátor zachytil <b>elektrón</b>, ide teda o premenu <b>β⁻</b>. Jeden neutrón v jadre sa <b>zmenil na protón</b> a pri tejto premene vznikol elektrón, ktorý z jadra vyletel.`,
-     analyzer:`${lab(11,13)} → <b>?</b> + e⁻ (β⁻)`, load:[11,13], confirm:true,
+     analyzer:`${lab(11,13)} → <b>?</b> + e⁻ (β⁻)`, load:[11,13], confirm:true, type:"bm",
      task:"Zostav produkt β⁻ premeny a zapíš ho.", ok:()=>st.p===12&&st.n===12,
      wrong:()=>decayHint("bm",11,13,st.p,st.n),
      done:`Horčík-24, a ten je stabilný! Jadro sa premenou dostalo <b>do pásu stability</b>. Všimni si, že A sa nezmenilo: žiadny nukleón neuletel, jeden sa len premenil na iný.`},
     {say:`A opačný prípad: kyslík-15 s primálo neutrónmi. Tu analyzátor zachytil <b>pozitrón</b>, teda antičasticu elektrónu s kladným nábojom. To je premena <b>β⁺</b>: <b>protón sa premenil na neutrón</b>.`,
-     analyzer:`${lab(8,7)} → <b>?</b> + e⁺ (β⁺)`, load:[8,7], confirm:true,
+     analyzer:`${lab(8,7)} → <b>?</b> + e⁺ (β⁺)`, load:[8,7], confirm:true, type:"bp",
      task:"Zostav produkt β⁺ premeny.", ok:()=>st.p===7&&st.n===8,
      wrong:()=>decayHint("bp",8,7,st.p,st.n),
      done:`Dusík-15, stabilný. Jadrá s <b>priveľa</b> neutrónmi sa premieňajú β⁻, jadrá s <b>primálo</b> neutrónmi β⁺. Obe premeny smerujú do pásu stability. Mimochodom, pri PET vyšetrení prístroj zachytáva žiarenie γ, ktoré vznikne, keď pozitrón stretne elektrón a obe častice zaniknú.`},
     {say:`A teraz vzorka, na ktorej nám dnes najviac záleží: <b>technécium-99m</b> pre nemocnicu. To „m“ znamená <b>metastabilný</b> stav: jadro je <b>vzbudené</b>, má v sebe energiu navyše a nejaký čas si ju podrží. Analyzátor zachytil iba žiarenie <b>γ</b>, teda fotón elektromagnetického žiarenia. Nemá náboj ani hmotnosť.`,
-     analyzer:`${lab(43,56,"m")} → <b>?</b> + γ`, load:[43,56], confirm:true,
+     analyzer:`${lab(43,56,"m")} → <b>?</b> + γ`, load:[43,56], confirm:true, type:"g",
      task:"Zapíš produkt γ premeny.", ok:()=>st.p===43&&st.n===56,
      wrong:()=>decayHint("g",43,56,st.p,st.n),
      done:`Áno. Počet protónov ani neutrónov sa <b>nezmenil</b>, jadro sa len zbavilo energie. Práve toto žiarenie γ zachytí v nemocnici gamakamera, keď pacientovi technécium podajú. Preto je pre lekárov také užitočné.`},
@@ -515,17 +601,17 @@ const ROOMS=[
        ["Z stúpne o 1, A sa nezmení.","„To platí pre β⁻, pri ktorej sa neutrón mení na protón.“"]],
     next:"Otvoriť protokol premien →"},
   locksTitle:"Protokol premien", locksDone:"Zapísané",
-  locksIntro:"Tu je protokol. Každú vzorku načítaj do konfigurátora, uprav ju na správne jadro a zapíš. Pri jednej analyzátor typ premeny neurčil, ten musíš určiť sám (sama).",
+  locksIntro:"Tu je protokol. Vzorka, na ktorej práve pracuješ, sa do konfigurátora načíta sama. Inú si zobrazíš tlačidlom pri nej. Uprav jadro na správny výsledok a zapíš ho. Pri jednej analyzátor typ premeny neurčil, ten musíš určiť sám (sama).",
   locks:[
     {title:"Starý kalibračný zdroj",clue:`Zatavená ampulka s rádiom-226 ${lab(88,138)}. Analyzátor: premena <b>α</b>. Čo v ampulke vzniká?`,
      load:[88,138],target:[86,136],type:"a",
      hints:["„α: Z klesne o 2, A o 4.“","„Z = 88 − 2 = 86. To je radón, a ten je plyn. Preto musí byť ampulka zatavená.“","„86 protónov a 138 − 2 = 136 neutrónov.“"]},
-    {title:"Vzorka 3 z triedenia",clue:`Fosfor-32 ${lab(15,17)}. Analyzátor je preťažený a typ premeny neurčil. Vieš o nej, že má <b>o neutrón viac</b> ako stabilný fosfor. Urči typ premeny aj produkt.`,
-     load:[15,17],target:[16,16],type:"bm",chooseType:true,
-     hints:["„Jadro s priveľa neutrónmi sa chce zbaviť neutrónu. Ktorá premena mení neutrón na protón?“","„Je to β⁻: Z stúpne o 1, N klesne o 1, A ostane 32.“","„Je to β⁻ a produkt je síra-32: 16 protónov a 16 neutrónov. Tú si pred chvíľou dával(a) na bežný regál.“"]},
+    {title:"Vzorka 3 z triedenia",clue:`Fosfor-32 ${lab(15,17)}. Analyzátor je preťažený a typ premeny neurčil. Vieš o nej, že má <b>o neutrón viac</b> ako stabilný fosfor. Urči <b>typ premeny</b>, produkt dopíše analyzátor sám.`,
+     load:[15,17],target:[16,16],type:"bm",chooseType:true,typeOnly:true,
+     hints:["„Jadro s priveľa neutrónmi sa premieňa tak, aby neutrónov ubudlo. Spomeň si na sodík-24.“","„Hľadáš premenu, pri ktorej sa jeden neutrón zmení na protón. Pri ktorej premene z jadra vyletí elektrón?“","„Je to β⁻. Produkt je síra-32 so 16 protónmi a 16 neutrónmi, a tá je stabilná.“"]},
     {title:"Generátor technécia",clue:`Technécium pre nemocnicu sa nevyrába priamo. V generátore je molybdén-99 ${lab(42,57)}, ktorý sa premieňa <b>β⁻</b> a vzniká z neho technécium-99m. Over v konfigurátore, že je to naozaj technécium.`,
      load:[42,57],target:[43,56],type:"bm",mOut:"m",
-     hints:["„β⁻: neutrón sa mení na protón.“","„Z = 42 + 1 = 43, N = 57 − 1 = 56. A ostáva 99.“","„43 protónov a 56 neutrónov je technécium-99, vo vzbudenom stave teda technécium-99m.“"]},
+     hints:["„β⁻: jeden neutrón sa mení na protón. Ako sa teda zmení počet protónov a neutrónov?“","„Protónov pribudne jeden, neutrónov jeden ubudne. A ostáva 99.“","„43 protónov a 56 neutrónov je technécium-99, vo vzbudenom stave teda technécium-99m.“"]},
     {title:"Telefonát z laboratória datovania",clue:`„Vo vzorke, ktorú sme dostali, nám pribúda <b>dusík-14</b> ${lab(7,7)} a detektor zachytáva elektróny (<b>β⁻</b>). Z akého jadra ten dusík vzniká?“ Konfigurátor nastav na <b>pôvodné</b> jadro.`,
      load:[7,7],target:[6,8],type:"bm",inverse:true,
      hints:["„Postupuj odzadu. Pri β⁻ sa Z zväčší o 1, pôvodné jadro malo teda o protón menej.“","„A sa pri β⁻ nemení. Pôvodné jadro má tiež 14 nukleónov.“","„Z = 6, A = 14: uhlík-14. Je to ich vlastná vzorka z prvej objednávky.“"]},
@@ -539,6 +625,7 @@ const ROOMS=[
       `<b>β⁺</b>: protón → neutrón + pozitrón (+ neutríno) → Z − 1, A sa nemení. Podliehajú jej jadrá s primálo neutrónmi.`,
       `<b>γ</b>: vzbudené jadro vyžiari fotón → Z ani A sa nemenia.`,
       `Pri každej premene sa zachováva náboj aj počet nukleónov.`],
+    reflectShort:"Zostane technécia-99m o 07:00 rovnako veľa? Ako by si to zistil(a)?",
     reflect:`<i>„A teraz to, čo ma trápi: technécium-99m sa premieňa ďalej, aj keď leží v zásielke. Ak ho vyrobíme teraz, zostane ho o siedmej ráno rovnako veľa? Ako by si to zistil(a)? Napíš mi svoj nápad.“</i>`,
     statLabels:["chyby v protokole","konzultácie s Dr. Kováčovou"]}
 },
@@ -547,7 +634,7 @@ const ROOMS=[
   place:"Expedícia · analyzátor aktivity", startClock:"02:10", endClock:"03:05", map:false, detector:false, sim:true,
   story:`<h2>Expedícia</h2>
     <p class="muted">Expedícia · 02:10</p>
-    <p><i>„Prečítala som si tvoju poznámku. Presne to teraz musíme vyrátať,“</i> hovorí Dr. Kováčová.
+    <p><i>„Technécium-99m sa premieňa ďalej, aj keď už leží v zásielke. Teraz musíme vyrátať, koľko ho zostane,“</i> hovorí Dr. Kováčová.
       <i>„Automatika vymyla generátor podľa plánu o 01:00, ešte kým si triedil(a) vzorky. Kuriér z nemocnice si
       zásielku prevezme o siedmej pri vchode. Technécium sa však premieňa celý ten čas: v generátore, v expedícii, všade.
       Nemocnici musíme do sprievodného listu napísať, akú aktivitu bude zásielka mať, keď ju kuriér prevezme.“</i></p>
@@ -602,12 +689,12 @@ const ROOMS=[
      okText:"Zapísané: vymyť 200 GBq o 19:00.", done:"Presne. 200 → 100 → 50.",
      hints:["„Od 19:00 do 07:00 je 12 hodín, teda dva polčasy.“","„Ísť o polčas dozadu znamená aktivitu zdvojnásobiť.“","„50 · 2 · 2 = 200 GBq.“"]},
     {title:"Návrh kolegu z dennej zmeny",kind:"choice",
-     clue:`V denníku je odkaz: „Navrhujem vyrobiť technécium v <b>pondelok</b> naraz na celý týždeň a posielať ho z tej zásoby až do <b>piatka</b>. Ušetríme prácu.“ Čo mu odpíšeš?`,
-     opts:[["Dobrý nápad, do piatka aktivita klesne len na polovicu.","„Polčas je 6 hodín, nie týždeň. Koľko polčasov sa zmestí od pondelka do piatka?“"],
-       ["Nie. Za 4 dni prebehne 16 polčasov a zostane asi 1/65 000 pôvodnej aktivity, teda prakticky nič.",null],
+     clue:`Kolega z dennej zmeny nechal v denníku návrh: „Vyrobme v <b>pondelok ráno</b> naraz toľko technécia, aby stačilo na celý týždeň. Nemocnici by sme ho potom posielali z tejto zásoby každý deň až do <b>piatka rána</b>. Ušetríme prácu.“ Čo mu odpíšeš?`,
+     opts:[["Dobrý nápad, do piatka klesne aktivita zásoby len na polovicu.","„Polčas je 6 hodín, nie týždeň. Koľko polčasov sa zmestí od pondelka rána do piatka rána?“"],
+       ["Nie. Od pondelka rána do piatka rána prebehne 16 polčasov a zo zásoby zostane len 1/65 536 pôvodnej aktivity, teda prakticky nič.",null],
        ["Nie, lebo do piatka sa technécium zmení na nebezpečnejší prvok.","„Tc-99m sa vyžiarením γ mení na Tc-99. Je to stále technécium a je oveľa menej aktívne. Problém je inde: koľko z neho zostane?“"]],
-     okText:"Odpísané kolegovi: návrh nefunguje, za 16 polčasov nezostane takmer nič.", done:"Výborne. Práve preto potrebujú nemocnice dodávky každý deň.",
-     hints:["„Od pondelka do piatku sú 4 dni = 96 hodín.“","„96 : 6 = 16 polčasov.“","„(1/2)^16 = 1/65 536. To je prakticky nič.“"]},
+     okText:"Odpísané kolegovi: návrh nefunguje, po 16 polčasoch zostane len 1/65 536 aktivity.", done:"Výborne. Práve preto potrebujú nemocnice dodávky každý deň.",
+     hints:["„Od pondelka rána do piatka rána sú 4 dni, teda 96 hodín.“","„96 : 6 = 16 polčasov. Koľko zostane, keď sa aktivita 16-krát za sebou zmenší na polovicu?“","„(1/2)<sup>16</sup> = 1/65 536, teda asi 0,0015 % pôvodnej aktivity. To je prakticky nič, správna je druhá odpoveď.“"]},
   ],
   summary:{title:"Sprievodný list hotový ✔",
     intro:`<i>„Výborne. Sprievodný list je hotový a nemocnica bude vedieť, čo dostane. Zapíš to do denníka, o siedmej príde kuriér.“</i>`,
@@ -616,6 +703,7 @@ const ROOMS=[
       `Po n polčasoch zostane (1/2)<sup>n</sup> pôvodného množstva: 1/2, 1/4, 1/8, …`,
       `Látka nezmizne za dva polčasy. Ubúda stále pomalšie a k nule sa len blíži.`,
       `Polčas technécia-99m je asi 6 h, preto ho nemocnice potrebujú každý deň čerstvé.`],
+    reflectShort:"Ako z množstva uhlíka-14 v kosti zistiť jej vek?",
     reflect:`<i>„Na zamyslenie do rána: uhlík-14 má polčas asi 5 730 rokov. Laboratórium datovania meria, koľko ho zostalo v starej kosti. Ako by z toho mohli zistiť jej vek?“</i>`,
     statLabels:["chyby v sprievodnom liste","konzultácie s Dr. Kováčovou"],
     epilogue:`<h2>07:00</h2><p class="muted">Koniec nočnej zmeny</p>
@@ -830,12 +918,12 @@ function setTarget(k,objective,mode){
 }
 function labPop(html){ const p=$("labPop"); LB.pop=!!html; LB.keys={};
   if(html){ LB.path=[]; LB.onArrive=null; $("ptarget").innerHTML=""; }
-  p.innerHTML=html?`<div class="popcard">${mk(html)}<button class="x" onclick="labPop('')" aria-label="Zavrieť">✕</button><div class="popok"><button class="primary" onclick="labPop('')">Rozumiem</button></div></div>`:"";
+  p.innerHTML=html?`<div class="popcard">${mk(nb(html))}<button class="x" onclick="labPop('')" aria-label="Zavrieť">✕</button><div class="popok"><button class="primary" onclick="labPop('')">Rozumiem</button></div></div>`:"";
   p.classList.toggle("on",!!html); if(html) p.querySelector(".popok button").focus({preventScroll:true}); }
 function labModal(html,btn,cb){
   const m=$("labModal"); LB.modal=!!html; LB.keys={};
   if(!html){ m.classList.remove("on"); m.innerHTML=""; return; }
-  m.innerHTML=`<div class="card story">${html}<button class="primary" id="modalBtn">${btn}</button></div>`; m.classList.add("on");
+  m.innerHTML=`<div class="card story">${nb(html)}<button class="primary" id="modalBtn">${btn}</button></div>`; m.classList.add("on");
   $("modalBtn").onclick=()=>{ labModal(""); if(cb) cb(); };
 }
 function useStation(k){
@@ -853,6 +941,175 @@ function useStation(k){
 function backToLab(){ show("sLab"); label(`Laboratórium · ${ROOMS[st.room].startClock}`);
   labPop("Pracovisko ťa počká. Keď sa vrátiš, pokračuješ tam, kde si prestal(a)."); }
 
+/* ================= záznam pre učiteľa (ukladá sa do prehliadača) ================= */
+const TOPICS={stavba:"Stavba jadra a izotopy",stab:"Stabilita jadier, pás stability",alfa:"Premena α",beta:"Premeny β⁻ a β⁺",gama:"Žiarenie γ",polcas:"Polčas premeny a aktivita"};
+function topicOf(kind,i){
+  const r=st.room;
+  if(r===0) return "stavba"; if(r===1) return "stab"; if(r===3) return "polcas";
+  if(kind==="learn") return ["alfa","beta","beta","gama"][i]||"beta";
+  if(kind==="quiz") return "alfa";
+  return ROOMS[2].locks[i].type==="a"?"alfa":"beta";
+}
+// počet hodnotených položiek v každom témakruhu (úlohy v protokoloch, kontrolné otázky, zápisy produktov)
+const TOPIC_ITEMS={stavba:4,stab:7,alfa:3,beta:5,gama:1,polcas:5};
+const REC_KEY="reaktorPsi.zaznam", HIST_KEY="reaktorPsi.historia";
+let REC={start:Date.now(),ev:[],refl:{},done:false};
+function saveRec(){ try{ localStorage.setItem(REC_KEY,JSON.stringify(REC)); }catch(e){} }
+function logEv(k,topic,task,cat,det){
+  REC.ev.push({k,t:topic,task,c:cat,d:det||"",r:st.room,min:Math.max(1,Math.ceil((Date.now()-REC.start)/60000))});
+  saveRec();
+}
+function saveRefl(r,txt){ REC.refl[r]=txt; saveRec(); }
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function topicStats(rec){
+  const out={};
+  for(const k in TOPICS) out[k]={err:0,hints:0,cats:{},help:{}};
+  for(const e of rec.ev){ const o=out[e.t]; if(!o) continue;
+    if(e.k==="err"){ o.err++; o.cats[e.c]=(o.cats[e.c]||0)+1; }
+    if(e.k==="hint"){ o.hints++; const h=o.help[e.task]=o.help[e.task]||{n:0,min:e.min}; h.n++; }
+  }
+  for(const k in out){ const o=out[k], sc=(o.err+1.5*o.hints)/TOPIC_ITEMS[k];
+    o.level=sc<=0.25?"ok":sc<=0.8?"mid":"low";
+    o.label={ok:"✔ zvládnuté",mid:"◐ drobné zaváhania",low:"⚠ odporúčame zopakovať"}[o.level]; }
+  return out;
+}
+function teacherHTML(rec){
+  const S=topicStats(rec), Q=ROOMS.map(R=>R.summary.reflectShort);
+  let h=`<div class="teacher"><h3>Prehľad pre učiteľa</h3>
+    <p class="muted" style="margin:0">Zhrnutie podľa témakruhov. „Pomoc“ = koľkokrát si žiak vypýtal radu od Dr. Kováčovej (3. rada už prezradí riešenie).</p>
+    <table><tr><th>Témakruh</th><th>Chyby</th><th>Pomoc</th><th>Stav</th></tr>
+    ${Object.keys(TOPICS).map(k=>`<tr><td>${TOPICS[k]}</td><td>${S[k].err}</td><td>${S[k].hints}</td><td class="${S[k].level}">${S[k].label}</td></tr>`).join("")}</table>`;
+  for(const k in TOPICS){ const o=S[k]; if(!o.err&&!o.hints) continue;
+    const cats=Object.entries(o.cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>esc(c)+(n>1?` (${n}×)`:"")).join("; ");
+    const help=Object.entries(o.help).map(([t,x])=>`${esc(t)}: ${x.n}× v ${x.min}. min${x.n>=3?", dostal(a) aj riešenie":""}`).join("; ");
+    h+=`<div class="det"><b>${TOPICS[k]}</b><br>${cats?`Čo sa nedarilo: ${cats}.<br>`:""}${help?`Kedy žiadal(a) o pomoc: ${help}.`:""}</div>`;
+  }
+  if(!rec.ev.length) h+=`<p class="det">Žiak prešiel celú zmenu bez chýb a bez žiadosti o pomoc.</p>`;
+  h+=`<p style="margin:14px 0 4px"><b>Odpovede žiaka na otázky na zamyslenie</b></p>`;
+  ROOMS.forEach((R,r)=>{ const t=(rec.refl[r]||"").trim();
+    h+=`<div class="det"><span class="muted">${r+1}. ${Q[r]}</span><blockquote>${t?esc(t):"<i class='muted'>(nevyplnené)</i>"}</blockquote></div>`; });
+  return h+`</div>`;
+}
+/* ================= študijné poznámky na stiahnutie ================= */
+function notesHTML(rec){
+  const L=(Z,N,m="")=>`<span class="nuc"><span class="ix"><span>${Z+N}${m}</span><span>${Z}</span></span>${EL[Z][0]}</span>`;
+  const sec=(k,t)=>`<h2 id="${k}">${t}</h2>`;
+  return `<!doctype html><html lang="sk"><head><meta charset="utf-8"><title>Reaktor Ψ · poznámky z jadrovej fyziky</title>
+<style>
+ body{font-family:"Segoe UI",system-ui,sans-serif;max-width:800px;margin:24px auto;padding:0 20px;color:#1a2433;line-height:1.55}
+ h1{font-size:1.6rem;margin:0}h2{font-size:1.2rem;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid #4fd1c5;break-after:avoid}
+ h3{font-size:1rem;margin:14px 0 4px}.sub{color:#5a6b82;margin:2px 0 18px}
+ .nuc{font-family:Georgia,serif;white-space:nowrap;font-size:1.08em}.nuc .ix{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.6em;line-height:1;vertical-align:.5em;margin-right:1px}
+
+ .box{background:#eef8f7;border-left:4px solid #4fd1c5;padding:8px 12px;margin:10px 0;border-radius:4px}
+ .warn{background:#fff4e5;border-left-color:#f6ad55}.rep{font-size:.7rem;background:#f6ad55;color:#3a2200;padding:2px 8px;border-radius:10px;vertical-align:middle}
+ table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}th,td{border:1px solid #c8d3e0;padding:5px 8px;text-align:left;vertical-align:top}
+ th{background:#eef2f7}.f{font-family:"Cambria Math",Georgia,serif;white-space:nowrap}
+ ul{margin:4px 0;padding-left:22px}li{margin:2px 0}
+ .noprint{margin:10px 0 0}@media print{.noprint{display:none}body{margin:0}h2{page-break-after:avoid}}
+</style></head><body>
+<h1>Jadrová fyzika · poznámky zo zmeny v reaktore Ψ</h1>
+<p class="sub">Študijné poznámky pre strednú školu · všetko, čo si počas hry precvičil(a)</p>
+<p class="noprint"><button onclick="print()">Vytlačiť alebo uložiť ako PDF</button></p>
+
+${sec("stavba","1. Stavba atómového jadra a izotopy")}
+<p>Atómové jadro tvoria <b>protóny</b> (kladný náboj +e) a <b>neutróny</b> (bez náboja). Spoločne ich nazývame <b>nukleóny</b>. Ich hmotnosti sú takmer rovnaké, asi 1,67·10<sup>−27</sup>&nbsp;kg.</p>
+<table><tr><th>Veličina</th><th>Značka</th><th>Význam</th></tr>
+<tr><td>protónové číslo</td><td class="f">Z</td><td>počet protónov; <b>určuje prvok</b> (Z = 6 je vždy uhlík)</td></tr>
+<tr><td>neutrónové číslo</td><td class="f">N</td><td>počet neutrónov</td></tr>
+<tr><td>nukleónové číslo</td><td class="f">A = Z + N</td><td>počet všetkých nukleónov v jadre</td></tr></table>
+<p><b>Zápis jadra:</b> <span class="nuc"><span class="ix"><span>A</span><span>Z</span></span>X</span>, hore je A, dole Z, X je značka prvku. Napríklad ${L(6,8)} má 6 protónov a 14&nbsp;−&nbsp;6&nbsp;=&nbsp;8 neutrónov. Slovne ho zapíšeme <i>uhlík-14</i>.</p>
+<p><b>Izotopy</b> sú jadrá s rovnakým Z, ale rôznym N. Sú to ten istý prvok, líšia sa hmotnosťou a často aj stabilitou.</p>
+<ul><li>vodík ${L(1,0)}, deutérium ${L(1,1)}, trícium ${L(1,2)}</li>
+<li>uhlík-12 ${L(6,6)} je stabilný, uhlík-14 ${L(6,8)} je rádioaktívny (datovanie nálezov), uhlík-11 ${L(6,5)} sa používa pri PET</li>
+<li>kyslík-18 ${L(8,10)} slúži na sledovanie pohybu podzemnej vody</li></ul>
+<div class="box"><b>Postup:</b> z názvu prvku zistím Z (z tabuľky), z čísla v názve A, a neutróny dopočítam: <span class="f">N = A − Z</span>. Príklad: kyslík-18 má Z = 8, A = 18, teda N = 10.</div>
+
+${sec("stab","2. Stabilita jadier a pás stability")}
+<p>Niektoré jadrá sú <b>stabilné</b> (nemenia sa), iné sú <b>rádioaktívne</b>: samy od seba sa premieňajú a pritom vyžarujú. Detektor pri nich cvaká, pri stabilných zachytí len slabé prirodzené pozadie.</p>
+<ul><li>V jadre pôsobí <b>jadrová sila</b>: priťahuje všetky nukleóny (protóny aj neutróny), ale len na veľmi krátku vzdialenosť, asi 10<sup>−15</sup>&nbsp;m.</li>
+<li>Protóny sa navzájom <b>elektricky odpudzujú</b>. Neutróny pridávajú príťažlivosť, ale neodpudzujú sa.</li>
+<li>Stabilné jadrá ležia na mape nuklidov (os x: N, os y: Z) v úzkom <b>páse stability</b>.</li>
+<li>Ľahké stabilné jadrá majú <span class="f">N ≈ Z</span> (napr. ${L(6,6)}, ${L(8,8)}, ${L(20,20)}).</li>
+<li>Ťažšie jadrá potrebujú <b>viac neutrónov ako protónov</b>: železo-56 má 26 p a 30 n, olovo-208 má 82 p a 126 n.</li>
+<li>Prvok môže mať viac stabilných izotopov. Vápnik ich má šesť, s počtom neutrónov 20, 22, 23, 24, 26 a 28.</li>
+<li>Za bizmutom (Z &gt; 83) už nie je žiadne stabilné jadro, napríklad urán je vždy rádioaktívny.</li></ul>
+<div class="box">Jadro s <b>priveľa</b> neutrónmi aj jadro s <b>primálo</b> neutrónmi (v porovnaní so stabilnými izotopmi toho prvku) je nestabilné. Príklad: sodík má jediný stabilný izotop sodík-23 (12 n), sodík-24 (13 n) má neutrón navyše a je rádioaktívny; kyslík-15 (7 n) má neutrónov primálo.</div>
+
+<h2>3. Rádioaktívne premeny: prehľad</h2>
+<p>Rádioaktívne jadro sa premieňa dovtedy, kým nevznikne stabilné jadro. Pri každej premene sa zachováva <b>elektrický náboj</b> aj <b>počet nukleónov</b>, preto súčet hodnôt Z aj súčet hodnôt A je pred premenou aj po nej rovnaký.</p>
+<table><tr><th>Premena</th><th>Čo sa deje</th><th>Zmena Z</th><th>Zmena A</th><th>Kedy nastáva</th></tr>
+<tr><td>α</td><td>vyletí jadro hélia ${L(2,2)} (2 p + 2 n)</td><td class="f">Z − 2</td><td class="f">A − 4</td><td>ťažké jadrá</td></tr>
+<tr><td>β⁻</td><td>neutrón → protón + elektrón + antineutríno</td><td class="f">Z + 1</td><td>nemení sa</td><td>priveľa neutrónov</td></tr>
+<tr><td>β⁺</td><td>protón → neutrón + pozitrón + neutríno</td><td class="f">Z − 1</td><td>nemení sa</td><td>primálo neutrónov</td></tr>
+<tr><td>γ</td><td>vzbudené jadro vyžiari fotón</td><td>nemení sa</td><td>nemení sa</td><td>po α alebo β, metastabilné jadrá</td></tr></table>
+
+${sec("alfa","4. Premena α")}
+<p>Z jadra vyletí <b>častica α</b>, čo je jadro hélia-4 (2 protóny a 2 neutróny). Vzniká <b>iný prvok</b>, ktorý je v periodickej tabuľke o dve miesta vľavo.</p>
+<p class="f">${L(84,126)} → ${L(82,124)} + ${L(2,2)}  &nbsp;&nbsp;(polónium-210 → olovo-206)</p>
+<p class="f">${L(88,138)} → ${L(86,136)} + ${L(2,2)}  &nbsp;&nbsp;(rádium-226 → radón-222)</p>
+<div class="box warn"><b>Častá chyba:</b> prehodiť čísla. Z klesá o <b>2</b> (dva protóny), A klesá o <b>4</b> (štyri nukleóny). Radón je plyn, preto sa rádiové zdroje uchovávajú v zatavených ampulkách.</div>
+
+${sec("beta","5. Premeny β⁻ a β⁺")}
+<h3>β⁻ (jadro má priveľa neutrónov)</h3>
+<p>Jeden neutrón sa v jadre zmení na protón: <span class="f">n → p + e⁻ + ν̄</span>. Elektrón a antineutríno z jadra vyletia. <b>Z sa zväčší o 1, A sa nemení</b>, žiadny nukleón neuletel.</p>
+<ul><li class="f">${L(11,13)} → ${L(12,12)} + e⁻ + ν̄ &nbsp;(sodík-24 → horčík-24, stabilný)</li>
+<li class="f">${L(15,17)} → ${L(16,16)} + e⁻ + ν̄ &nbsp;(fosfor-32 → síra-32)</li>
+<li class="f">${L(42,57)} → ${L(43,56,"m")} + e⁻ + ν̄ &nbsp;(molybdén-99 → technécium-99m, generátor pre nemocnice)</li>
+<li class="f">${L(6,8)} → ${L(7,7)} + e⁻ + ν̄ &nbsp;(uhlík-14 → dusík-14)</li></ul>
+<h3>β⁺ (jadro má primálo neutrónov)</h3>
+<p>Jeden protón sa zmení na neutrón: <span class="f">p → n + e⁺ + ν</span>. Vyletí <b>pozitrón</b> (antičastica elektrónu s kladným nábojom). <b>Z sa zmenší o 1, A sa nemení.</b></p>
+<p class="f">${L(8,7)} → ${L(7,8)} + e⁺ + ν &nbsp;(kyslík-15 → dusík-15)</p>
+<p>Pri vyšetrení <b>PET</b> sa pozitrón stretne s elektrónom, obe častice zaniknú a vzniknú dva fotóny γ, ktoré prístroj zachytí.</p>
+<div class="box"><b>Ako určiť typ premeny:</b> porovnaj N so stabilnými izotopmi prvku. Neutrónov navyše → β⁻. Neutrónov málo → β⁺. Premena vždy posúva jadro smerom k pásu stability.<br>
+<b>Úloha odzadu:</b> ak pri β⁻ vzniká dusík-14 (Z = 7, A = 14), pôvodné jadro malo o protón menej a rovnaké A: Z = 6, A = 14, teda uhlík-14.</div>
+
+${sec("gama","6. Žiarenie γ a metastabilný stav")}
+<p>Žiarenie γ je <b>fotón</b> elektromagnetického žiarenia s veľmi veľkou energiou. Nemá náboj ani hmotnosť, preto sa pri ňom <b>nemení Z ani A</b>. Jadro sa len zbaví energie navyše.</p>
+<p>Písmeno <b>m</b> (napr. technécium-99m) znamená <b>metastabilný</b> stav: jadro je vzbudené a energiu si chvíľu podrží.</p>
+<p class="f">${L(43,56,"m")} → ${L(43,56)} + γ</p>
+<p>Toto žiarenie zachytí v nemocnici <b>gamakamera</b>, preto sa technécium-99m používa pri vyšetreniach.</p>
+<h3>Prenikavosť žiarenia</h3>
+<table><tr><th>Žiarenie</th><th>Ionizuje</th><th>Zastaví ho</th></tr>
+<tr><td>α</td><td>veľmi silno</td><td>list papiera, koža, pár cm vzduchu</td></tr>
+<tr><td>β</td><td>stredne</td><td>niekoľko mm hliníka</td></tr>
+<tr><td>γ</td><td>slabo</td><td>len zoslabí: cm olova, m betónu (preto tienený sklad s olovom)</td></tr></table>
+
+${sec("polcas","7. Polčas premeny a aktivita")}
+<ul><li>Premena jedného jadra je <b>náhodná</b>, nedá sa predpovedať, kedy nastane.</li>
+<li>Pri veľkom počte jadier platí presne: za <b>polčas premeny T½</b> sa premení <b>polovica jadier, ktoré ešte zostali</b>.</li>
+<li>Po <i>n</i> polčasoch zostane <span class="f">(1/2)<sup>n</sup></span> pôvodného množstva: <span class="f">N = N₀ · (1/2)<sup>t/T½</sup></span>.</li>
+<li><b>Aktivita</b> je počet premien za sekundu, jednotka <b>becquerel</b> (1&nbsp;Bq = 1 premena za sekundu). Je úmerná počtu nepremenených jadier, preto klesá s rovnakým polčasom.</li></ul>
+<table><tr><th>Počet polčasov</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>10</th><th>16</th></tr>
+<tr><td>zostane</td><td>1</td><td>1/2</td><td>1/4</td><td>1/8</td><td>1/16</td><td>≈ 1/1&nbsp;000</td><td>1/65&nbsp;536</td></tr></table>
+<table><tr><th>Nuklid</th><th>Polčas</th></tr>
+<tr><td>bárium-137m</td><td>asi 2,5&nbsp;min</td></tr><tr><td>technécium-99m</td><td>asi 6&nbsp;h</td></tr>
+<tr><td>radón-222</td><td>3,8&nbsp;dňa</td></tr><tr><td>jód-131</td><td>8&nbsp;dní</td></tr>
+<tr><td>uhlík-14</td><td>asi 5&nbsp;730&nbsp;rokov</td></tr><tr><td>urán-238</td><td>4,5&nbsp;miliardy rokov</td></tr></table>
+<h3>Riešené príklady zo zmeny</h3>
+<ul><li>80&nbsp;GBq technécia-99m o 01:00. O 07:00 (6&nbsp;h = 1 polčas): 80&nbsp;:&nbsp;2 = <b>40&nbsp;GBq</b>. O 13:00 (2 polčasy): 80 → 40 → <b>20&nbsp;GBq</b>.</li>
+<li>Spätne: o 07:00 treba 50&nbsp;GBq, vymýva sa o 19:00 deň predtým (12&nbsp;h = 2 polčasy dozadu). Každý polčas dozadu znamená dvojnásobok: 50 · 2 · 2 = <b>200&nbsp;GBq</b>.</li>
+<li>Zásoba na týždeň: od pondelka rána do piatka rána je 96&nbsp;h = 16 polčasov, zostane len 1/65&nbsp;536 aktivity. Preto nemocnice dostávajú technécium každý deň.</li>
+<li>Datovanie: v kosti zostala 1/4 pôvodného množstva uhlíka-14, teda prebehli 2 polčasy: vek je asi 2 · 5&nbsp;730 ≈ 11&nbsp;500 rokov.</li></ul>
+<div class="box warn"><b>Častá chyba:</b> „Za dva polčasy sa premení všetko.“ Nie: po prvom polčase zostane 1/2, po druhom 1/4, po treťom 1/8. Látka ubúda stále pomalšie a k nule sa len blíži.</div>
+
+<h2>8. Rádioaktivita okolo nás</h2>
+<ul><li><b>Medicína:</b> technécium-99m (gamakamera), kyslík-15 a uhlík-11 (PET), fosfor-32 a ďalšie pri liečbe nádorov.</li>
+<li><b>Datovanie:</b> uhlík-14 pre nálezy živého pôvodu do asi 50&nbsp;000 rokov.</li>
+<li><b>Ochrana pred žiarením:</b> čo najkratší <b>čas</b>, čo najväčšia <b>vzdialenosť</b>, vhodné <b>tienenie</b> (olovo, betón). Zdroje α nesmú byť vdýchnuté ani prehltnuté.</li></ul>
+<p class="sub" style="margin-top:28px">Reaktor Ψ · vzdelávacia hra z jadrovej fyziky</p>
+</body></html>`;
+}
+function downloadNotes(){
+  const blob=new Blob([notesHTML(REC)],{type:"text/html;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="Reaktor-Psi-poznamky-jadrova-fyzika.html";
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
+function printNotes(){
+  const w=window.open("","_blank"); if(!w) return downloadNotes();
+  w.document.write(notesHTML(REC)); w.document.close(); setTimeout(()=>w.print(),400);
+}
+
 /* ================= flow ================= */
 let lastDone=null;
 function openRoom(i){
@@ -865,7 +1122,8 @@ function openRoom(i){
 }
 function startWork(){
   const R=ROOMS[st.room];
-  Object.assign(st,{phase:"learn",step:0,errors:0,hints:0,t0:Date.now(),measured:[],showLine:false,showArchive:false,detOn:R.detector});
+  Object.assign(st,{phase:"learn",step:0,errors:0,hints:0,t0:Date.now(),measured:[],showLine:false,showArchive:false,detOn:R.detector,mapW:null,curLock:null});
+  $("sWork").classList.toggle("compact",!!R.map);
   lastDone=null; st.p=0; st.n=0; st.started=true;
   $("detector").classList.toggle("on",R.detector);
   $("buildcard").style.display=R.sim?"none":"";
@@ -878,21 +1136,23 @@ function startWork(){
   show("sWork"); render(); showLearn();
 }
 function setNuc(Z,N){st.p=Z;st.n=N;render();}
+function nowTxt(){return `V konfigurátore máš teraz: <b class="nw">Z = ${st.p}</b>, <b class="nw">N = ${st.n}</b>, <b class="nw">A = ${st.p+st.n}</b>`+(st.p?` (${nm(st.p,st.n)})`:"");}
 function showLearn(){
   const R=ROOMS[st.room], s=R.learn[st.step];
   const text=(lastDone?lastDone+"<br><br>":"")+(s.say||"");
   if(s.load) setNuc(...s.load);
   side(`<h3 style="margin-top:0">${R.learnTitle}</h3>${stepsBar()}${mk(text||"Pokračujme.")}
     ${s.analyzer?`<div class="lock" style="margin-top:12px"><b>Analyzátor horúcej komory</b><div class="clue" style="margin-top:6px">${s.analyzer}</div></div>`:""}
-    <div class="task">🎯 ${s.task}</div>
+    <div class="task">🎯 ${s.task}${s.goal?`<div class="now" id="now">${nowTxt()}</div>`:""}</div>
     ${s.confirm?`<div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="primary" onclick="confirmLearn()">Zapísať produkt</button>
-      <button onclick="setNuc(${s.load})">Načítať pôvodné jadro znova</button></div><div class="fb" id="lfb"></div>`:""}
+      <button onclick="setNuc(${s.load})">Zobraziť ${nm(...s.load)} znova v konfigurátore</button></div><div class="fb" id="lfb"></div>`:""}
     ${s.sim?`<div class="fb" id="lfb"></div>`:""}`);
 }
 function confirmLearn(){
   const s=ROOMS[st.room].learn[st.step];
   if(s.ok()) return advanceLearn();
-  st.errors++; const f=$("lfb"); f.className="fb on bad"; f.innerHTML=s.wrong?s.wrong():"Analyzátor hlási iný produkt. Skús to znova.";
+  st.errors++; const f=$("lfb"); f.className="fb on bad"; f.innerHTML=nb(s.wrong?s.wrong():"Analyzátor hlási iný produkt. Skús to znova.");
+  if(s.load) logEv("err",topicOf("learn",st.step),nm(...s.load),s.type?decayCat(s.type,...s.load,st.p,st.n):"zlý produkt premeny",`zadal(a) ${st.p?nm(st.p,st.n):"prázdne jadro"}`);
 }
 function advanceLearn(){
   const R=ROOMS[st.room], s=R.learn[st.step];
@@ -923,7 +1183,8 @@ function answer(i,btn){
   if(Q.a[i][1]===null){
     fb.className="fb on good";
     fb.innerHTML=`„Presne tak.“ ✔<br><button class="primary" style="margin-top:10px" onclick="showLocks()">${Q.next}</button>`;
-  }else{ st.errors++; btn.disabled=true; fb.className="fb on bad"; fb.innerHTML=Q.a[i][1]; }
+  }else{ st.errors++; btn.disabled=true; fb.className="fb on bad"; fb.innerHTML=Q.a[i][1];
+    logEv("err",topicOf("quiz"),"kontrolná otázka",`kontrolná otázka: zvolil(a) „${short(Q.a[i][0])}“`); }
 }
 function showLocks(){
   const R=ROOMS[st.room]; st.phase="locks";
@@ -933,45 +1194,61 @@ function showLocks(){
 }
 function drawLocks(msg){
   const R=ROOMS[st.room], opened=st.locks.filter(l=>l.open).length, tot=R.locks.length;
-  side(`<h3 style="margin-top:0">${R.locksTitle}</h3>${stepsBar()}${msg||""}
+  // fronta: nevyriešené hore v pôvodnom poradí, vyriešené sa radia dole
+  const order=R.locks.map((_,i)=>i).sort((a,b)=>st.locks[a].open-st.locks[b].open||a-b);
+  const cur=order.find(i=>!st.locks[i].open);
+  if(cur!==st.curLock){ st.curLock=cur; if(cur!=null&&R.lockUI==="decay") setNuc(...R.locks[cur].load); }
+  if(msg!==undefined) st.lockMsg=msg;
+  side(`<h3 style="margin-top:0">${R.locksTitle}</h3>${stepsBar()}${st.lockMsg||""}
     <div class="muted" style="margin-top:12px">${R.locksDone}: ${opened} / ${tot}</div>
     <div class="door"><i style="width:${opened/tot*100}%"></i></div>
-    ${R.locks.map((L,i)=>lockHTML(R,L,i)).join("")}`);
+    ${order.map(i=>lockHTML(R,R.locks[i],i,i===cur)).join("")}`);
 }
-function lockHTML(R,L,i){
+function lockName(L){
+  const R=ROOMS[st.room];
+  if(R.lockUI==="decay") return L.inverse?"pôvod dusíka-14 (spätná β⁻)":nm(...L.load);
+  if(R.lockUI==="calc") return L.title.toLowerCase();
+  return nm(L.Z,L.N);
+}
+function lockHTML(R,L,i,isCur){
   const s=st.locks[i];
-  const hintBtn=`<button onclick="hint(${i})" ${s.hint>=3?"disabled":""}>Zavolať Dr. Kováčovej (${s.hint}/3)</button>`;
-  const fb=`<div class="fb ${s.msg?"on "+s.msgType:""}">${s.msg||""}</div>`;
+  const head=`<h4>${L.title} <span>${s.open?"✅":(isCur?`<span class="curtag">▶ aktuálna úloha</span> ⏳`:"⏳")}</span></h4>`;
+  const cls=`lock ${s.open?"open":""} ${isCur?"cur":""}`;
+  const hintBtn=`<button onclick="hint(${i})" ${s.hint>=3?"disabled":""}>${s.hint>=3?"Dr. Kováčová už povedala všetko":`📞 Zavolať Dr. Kováčovej (rada ${s.hint+1}/3)`}</button>`;
+  const hintsBox=s.hint&&!s.open?`<div class="hints">${L.hints.slice(0,s.hint).map((h,k)=>`<div><small>📞 Dr. Kováčová · rada ${k+1}/3${k===2?" · riešenie":""}</small>${h}</div>`).join("")}</div>`:"";
+  const fb=`<div class="fb ${s.msg?"on "+s.msgType:""}">${s.msg||""}</div>${hintsBox}`;
+  const showBtn=(Z,N)=>`<button onclick="setNuc(${Z},${N})">Zobraziť ${nm(Z,N)} v konfigurátore</button>`;
   if(R.lockUI==="build"){
-    return `<div class="lock ${s.open?"open":""}" id="lock${i}"><h4>${L.title} <span>${s.open?"✅":"⏳"}</span></h4>
+    return `<div class="${cls}" id="lock${i}">${head}
       <div class="clue">${L.clue}</div>
       ${s.open?`<div class="fb on good">Robot: vzorka ${nm(L.Z,L.N)} nájdená a pripravená na výdaj.</div>`:
       `<div class="row"><button class="primary" onclick="tryLock(${i})">Odoslať robotovi</button>${hintBtn}</div>${fb}`}</div>`;
   }
   if(R.lockUI==="calc"){
-    if(s.open) return `<div class="lock open" id="lock${i}"><h4>${L.title} <span>✅</span></h4><div class="clue">${L.clue}</div>
+    if(s.open) return `<div class="${cls}" id="lock${i}">${head}<div class="clue">${L.clue}</div>
       <div class="fb on good">${L.okText}</div></div>`;
     const body=L.kind==="num"
       ? `<div class="row"><input id="in${i}" type="text" inputmode="decimal" autocomplete="off" style="width:120px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.5em" onkeydown="if(event.key==='Enter')tryCalc(${i})"> <span style="align-self:center">${L.unit}</span>
          <button class="primary" onclick="tryCalc(${i})">Zapísať</button>${hintBtn}</div>`
       : `<div class="quiz">${L.opts.map((o,k)=>`<button onclick="tryChoice(${i},${k})">${o[0]}</button>`).join("")}</div><div class="row">${hintBtn}</div>`;
-    return `<div class="lock" id="lock${i}"><h4>${L.title} <span>⏳</span></h4><div class="clue">${L.clue}</div>${body}${fb}</div>`;
+    return `<div class="${cls}" id="lock${i}">${head}<div class="clue">${L.clue}</div>${body}${fb}</div>`;
   }
   if(R.lockUI==="decay"){
     const T={a:"α",bm:"β⁻",bp:"β⁺",g:"γ"};
-    if(s.open) return `<div class="lock open" id="lock${i}"><h4>${L.title} <span>✅</span></h4><div class="clue">${L.clue}</div>
+    if(s.open) return `<div class="${cls}" id="lock${i}">${head}<div class="clue">${L.clue}</div>
       <div class="fb on good">Zapísané: ${L.inverse?`${lab(...L.target)} → ${lab(...L.load)} + ${T[L.type]}`:`${lab(...L.load,L.mIn||"")} → ${lab(...L.target,L.mOut||"")} + ${T[L.type]}`}</div></div>`;
     const typeRow=L.chooseType?`<div class="row"><span class="muted" style="align-self:center">Typ premeny:</span>${Object.keys(T).map(k=>
       `<button class="${s.type===k?"sel":""}" onclick="pickType(${i},'${k}')">${T[k]}</button>`).join("")}</div>`:"";
-    return `<div class="lock" id="lock${i}"><h4>${L.title} <span>⏳</span></h4><div class="clue">${L.clue}</div>${typeRow}
-      <div class="row"><button onclick="setNuc(${L.load})">Načítať do konfigurátora</button>
-      <button class="primary" onclick="tryDecay(${i})">${L.inverse?"Zapísať pôvodné jadro":"Zapísať produkt"}</button>${hintBtn}</div>${fb}</div>`;
+    return `<div class="${cls}" id="lock${i}">${head}<div class="clue">${L.clue}</div>${typeRow}
+      <div class="row">${L.typeOnly?"":showBtn(...L.load)}
+      ${L.typeOnly?"":`<button class="primary" onclick="tryDecay(${i})">${L.inverse?"Zapísať pôvodné jadro":"Zapísať produkt"}</button>`}${hintBtn}</div>${fb}</div>`;
   }
   // sort UI
-  if(s.open) return `<div class="lock open" id="lock${i}"><h4>${L.title} <span>✅</span></h4><div class="clue">${L.clue}</div>
+  if(s.open) return `<div class="${cls}" id="lock${i}">${head}<div class="clue">${L.clue}</div>
     <div class="fb on good">${L.why?"Tienený sklad · "+(L.why==="many"?"priveľa neutrónov":"primálo neutrónov"):"Bežný regál · stabilné jadro"}</div></div>`;
   const pickWhy = s.place==="shield";
-  return `<div class="lock" id="lock${i}"><h4>${L.title} <span>⏳</span></h4><div class="clue">${L.clue}</div>
+  return `<div class="${cls}" id="lock${i}">${head}<div class="clue">${L.clue}</div>
+    <div class="row">${showBtn(L.Z,L.N)}</div>
     <div class="row"><button onclick="place(${i},'shelf')" class="${s.place==="shelf"?"sel":""}">Bežný regál</button>
       <button onclick="place(${i},'shield')" class="${pickWhy?"sel":""}">Tienený sklad</button>${hintBtn}</div>
     ${pickWhy?`<div class="row"><span class="muted" style="align-self:center">Dôvod do protokolu:</span>
@@ -981,27 +1258,27 @@ function lockHTML(R,L,i){
 function tryLock(i){
   const L=ROOMS[st.room].locks[i], s=st.locks[i], Z=st.p, N=st.n, A=Z+N, tA=L.Z+L.N;
   if(Z===L.Z&&N===L.N){ s.open=true; s.msg=null; return lockDone("Robot ju má. Výborne, ideme ďalej."); }
-  st.errors++;
-  let m;
-  if(Z===0) m="Robot: chyba zadania. Jadro bez protónov nie je žiadny prvok.";
-  else if(Z===L.Z) m=`Robot priniesol ${nm(Z,N)}. Prvok sedí, ale je to iný <b>izotop</b>, než chce objednávka. Skontroluj nukleónové číslo A.`;
-  else if(A===tA) m=`Robot priniesol ${nm(Z,N)}. Nukleónové číslo A sedí, ale prvok nie. Čo určuje, o aký prvok ide?`;
-  else m=`Robot priniesol ${nm(Z,N)}. To nie je objednaná vzorka, nesedí prvok ani A. Vrátil ju späť.`;
-  fail(i,m);
+  let m,c;
+  if(Z===0){ m="Robot: chyba zadania. Jadro bez protónov nie je žiadny prvok."; c="zadal(a) jadro bez protónov"; }
+  else if(Z===L.Z){ m=`Robot priniesol ${nm(Z,N)}. Prvok sedí, ale je to iný <b>izotop</b>, než chce objednávka. Skontroluj nukleónové číslo A.`; c="správny prvok, ale zlý počet neutrónov (iný izotop)"; }
+  else if(A===tA){ m=`Robot priniesol ${nm(Z,N)}. Nukleónové číslo A sedí, ale prvok nie. Čo určuje, o aký prvok ide?`; c="správne A, ale zlý prvok (zlé Z)"; }
+  else { m=`Robot priniesol ${nm(Z,N)}. To nie je objednaná vzorka, nesedí prvok ani A. Vrátil ju späť.`; c="nesedí prvok ani nukleónové číslo A"; }
+  fail(i,m,c,Z?`${nm(Z,N)} namiesto ${nm(L.Z,L.N)}`:"");
 }
 function place(i,where){
   const L=ROOMS[st.room].locks[i], s=st.locks[i];
   if(where==="shelf"){
     if(!L.why){ s.open=true; s.msg=null; return lockDone("Správne, tá môže ostať na regáli."); }
-    return fail(i,`Robot pri prevoze nameral žiarenie. Vzorka <b>nie je stabilná</b>, na bežný regál nesmie. Pozri, kde leží na mape vzhľadom na stabilné izotopy toho prvku.`);
+    return fail(i,`Robot pri prevoze nameral žiarenie. Vzorka <b>nie je stabilná</b>, na bežný regál nesmie. Pozri, kde leží na mape vzhľadom na stabilné izotopy toho prvku.`,"rádioaktívnu vzorku považoval(a) za stabilnú");
   }
-  if(!L.why) return fail(i,"Robot nenameral nič okrem pozadia, vzorka je stabilná. Do tieneného skladu by zbytočne zaberala miesto. Nájdi ju na mape.");
+  if(!L.why) return fail(i,"Robot nenameral nič okrem pozadia, vzorka je stabilná. Do tieneného skladu by zbytočne zaberala miesto. Nájdi ju na mape.","stabilnú vzorku považoval(a) za rádioaktívnu");
   s.place="shield"; s.msg=null; drawLocks();
 }
 function why(i,w){
   const L=ROOMS[st.room].locks[i], s=st.locks[i];
   if(w===L.why){ s.open=true; s.msg=null; return lockDone("Áno, tienený sklad. Zapísané do protokolu."); }
-  fail(i, w==="many"?"Do tieneného skladu áno, ale porovnaj počet neutrónov so stabilnými izotopmi. Má ich viac, alebo menej?":"Do tieneného skladu áno, ale porovnaj počet neutrónov so stabilnými izotopmi. Naozaj ich má menej?");
+  fail(i, w==="many"?"Do tieneného skladu áno, ale porovnaj počet neutrónov so stabilnými izotopmi. Má ich viac, alebo menej?":"Do tieneného skladu áno, ale porovnaj počet neutrónov so stabilnými izotopmi. Naozaj ich má menej?",
+    "zamenil(a) „priveľa“ a „primálo“ neutrónov");
 }
 const DEC={a:[-2,-2],bm:[1,-1],bp:[-1,1],g:[0,0]};
 function decayHint(type,pZ,pN,Z,N){
@@ -1013,42 +1290,64 @@ function decayHint(type,pZ,pN,Z,N){
     (type==="bm"?"Pri β⁻ sa neutrón mení na protón. Ktorým smerom sa teda zmení Z?":"Pri β⁺ sa protón mení na neutrón. Ktorým smerom sa teda zmení Z?");
   return m;
 }
+function decayCat(type,pZ,pN,Z,N){
+  const dA=Z+N-pZ-pN;
+  if(type==="a") return dA!==-4?"α: zlá zmena nukleónového čísla A":"α: zlá zmena protónového čísla Z";
+  if(type==="g") return "γ: zmenil(a) zloženie jadra, hoci pri γ sa Z ani A nemenia";
+  return dA!==0?"β: zmenil(a) A, hoci pri β sa A nemení":"β⁻ / β⁺: zlý smer zmeny Z";
+}
 function tryCalc(i){
   const L=ROOMS[st.room].locks[i], v=parseFloat(String($("in"+i).value).replace(",","."));
   if(isNaN(v)) return fail(i,"Zapíš do protokolu číslo.");
   if(Math.abs(v-L.answer)<=L.tol){ st.locks[i].open=true; st.locks[i].msg=null; return lockDone(L.done); }
   const w=(L.wrongs||[]).find(x=>Math.abs(v-x[0])<=L.tol);
-  fail(i, w?w[1]:L.generic);
+  fail(i, w?w[1]:L.generic, `${L.title}: zadal(a) ${String(v).replace(".",",")} ${L.unit} namiesto ${L.answer} ${L.unit}`);
 }
 function tryChoice(i,k){
   const L=ROOMS[st.room].locks[i], o=L.opts[k];
   if(o[1]===null){ st.locks[i].open=true; st.locks[i].msg=null; return lockDone(L.done); }
-  fail(i,o[1]);
+  fail(i,o[1],`${L.title}: zvolil(a) „${short(o[0])}“`);
 }
-function pickType(i,k){ st.locks[i].type=k; st.locks[i].msg=null; drawLocks(); }
+const short=t=>t.length>80?t.slice(0,77)+"…":t;
+function pickType(i,k){
+  const L=ROOMS[st.room].locks[i], s=st.locks[i]; s.type=k; s.msg=null;
+  if(!L.typeOnly) return drawLocks();
+  const T={a:"α",bm:"β⁻",bp:"β⁺",g:"γ"};
+  if(k===L.type){ s.open=true; setNuc(...L.target); return lockDone(`Áno, ${T[k]}. Analyzátor dopísal produkt: ${nm(...L.target)}. Ďalšia.`); }
+  s.type=null;
+  fail(i,`Analyzátor po chvíli predsa niečo zachytil a nesedí to s premenou ${T[k]}. Spomeň si: táto vzorka má <b>priveľa neutrónov</b>. Ktorá premena uberie neutrón a pridá protón?`,`zlý typ premeny pri jadre s neutrónom navyše (zvolil(a) ${T[k]} namiesto β⁻)`);
+}
 function tryDecay(i){
   const L=ROOMS[st.room].locks[i], s=st.locks[i], Z=st.p, N=st.n;
   if(L.chooseType){
     if(!s.type) return fail(i,"Najprv do protokolu vyber typ premeny.");
-    if(s.type!==L.type){ s.type=null; return fail(i,"Analyzátor po chvíli predsa niečo zachytil a nesedí to s tvojím typom premeny. Spomeň si: táto vzorka má <b>priveľa neutrónov</b>. Ktorá premena uberie neutrón a pridá protón?"); }
+    if(s.type!==L.type){ s.type=null; return fail(i,"Analyzátor po chvíli predsa niečo zachytil a nesedí to s tvojím typom premeny. Spomeň si: táto vzorka má <b>priveľa neutrónov</b>. Ktorá premena uberie neutrón a pridá protón?","zlý typ premeny"); }
   }
   if(Z===L.target[0]&&N===L.target[1]){ s.open=true; s.msg=null; return lockDone("Sedí to s analyzátorom. Ďalšia."); }
   if(L.inverse){
     const [a,b]=DEC[L.type];
-    if(!Z) return fail(i,"Zadaj do konfigurátora jadro, z ktorého mohol dusík vzniknúť.");
+    if(!Z) return fail(i,"Zadaj do konfigurátora jadro, z ktorého mohol dusík vzniknúť.","spätná β⁻: nezadal(a) žiadne jadro");
     const pz=Z+a, pn=N+b;
-    return fail(i, pz>0&&pz<=94&&pn>=0?`Over si to: ak z tvojho jadra (${nm(Z,N)}) vyletí β⁻, vznikne ${nm(pz,pn)}, nie dusík-14. Postupuj od dusíka spätne: pri β⁻ sa Z zväčší o 1 a A sa nezmení.`:"Toto jadro nedáva zmysel. Skús ísť od dusíka-14 spätne.");
+    return fail(i, pz>0&&pz<=94&&pn>=0?`Over si to: ak z tvojho jadra (${nm(Z,N)}) vyletí β⁻, vznikne ${nm(pz,pn)}, nie dusík-14. Postupuj od dusíka spätne: pri β⁻ sa Z zväčší o 1 a A sa nezmení.`:"Toto jadro nedáva zmysel. Skús ísť od dusíka-14 spätne.",
+      "spätná β⁻ (z čoho vzniká dusík-14): zlé pôvodné jadro", Z?`zadal(a) ${nm(Z,N)}`:"");
   }
-  fail(i, decayHint(L.type,L.load[0],L.load[1],Z,N));
+  fail(i, decayHint(L.type,L.load[0],L.load[1],Z,N), decayCat(L.type,L.load[0],L.load[1],Z,N), Z?`${nm(...L.load)} → ${nm(Z,N)} namiesto ${nm(...L.target)}`:"");
 }
-function fail(i,m){ st.errors++; const s=st.locks[i]; s.msg=m; s.msgType="bad"; drawLocks(); $("lock"+i).classList.add("shake"); }
+function fail(i,m,cat,det){
+  st.errors++; const s=st.locks[i]; s.msg=m; s.msgType="bad";
+  if(cat) logEv("err",topicOf("lock",i),lockName(ROOMS[st.room].locks[i]),cat,det);
+  drawLocks(); const el=$("lock"+i); if(el) el.classList.add("shake");
+}
 function lockDone(text){
   if(st.locks.every(l=>l.open)){ drawLocks(); setTimeout(finish,900); return; }
   drawLocks(mk(text));
 }
 function hint(i){
-  const s=st.locks[i]; if(s.hint>=3) return;
-  s.msg="📞 "+ROOMS[st.room].locks[i].hints[s.hint]; s.msgType="info"; s.hint++; st.hints++; drawLocks();
+  const s=st.locks[i], L=ROOMS[st.room].locks[i]; if(s.hint>=3) return;
+  s.hint++; st.hints++;
+  logEv("hint",topicOf("lock",i),lockName(L),`rada ${s.hint}/3`);
+  drawLocks();
+  const el=$("lock"+i); if(el){ const h=el.querySelector(".hints div:last-child"); if(h) h.scrollIntoView({block:"nearest"}); }
 }
 function finish(){
   const R=ROOMS[st.room], S=R.summary, sec=Math.round((Date.now()-st.t0)/1000);
@@ -1061,10 +1360,12 @@ function finish(){
     <div class="stats"><div class="count"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}</b><span>trvanie úlohy</span></div>
       <div class="count"><b>${st.errors}</b><span>${S.statLabels[0]}</span></div>
       <div class="count"><b>${st.hints}</b><span>${S.statLabels[1]}</span></div></div>
-    <p>${S.reflect}</p><textarea placeholder="Poznámka pre Dr. Kováčovú…"></textarea>
+    <p>${S.reflect}</p><textarea id="refl" placeholder="Poznámka pre Dr. Kováčovú…" oninput="saveRefl(${st.room},this.value)">${esc(REC.refl[st.room]||"")}</textarea>
+    <p class="muted" style="font-size:.8rem;margin:4px 0 0">Poznámka sa ukladá priebežne.</p>
     <div style="margin-top:16px">${next?`<button class="primary" onclick="openRoom(${st.room+1})">Pokračovať v zmene →</button>`:
       (S.epilogue?`<button class="primary" onclick="toExit()">Pokračovať →</button>`:
       `<p class="muted">${S.nextNote||""}</p><button onclick="location.reload()">Začať zmenu odznova</button>`)}</div>`;
+  $("sumBox").innerHTML=nb($("sumBox").innerHTML);
   label(`Laboratórium · ${R.endClock}`); show("sLab");
   setTarget("pult","Zapíš záznam do denníka zmeny na pulte.","log");
   labPop("Hotovo, výborne. Zastav sa pri pulte zmeny a zapíš to do denníka, kým to máš v hlave.");
@@ -1094,7 +1395,14 @@ function epilogue(){
       <div class="count"><b>${T.err}</b><span>chybné zadania spolu</span></div>
       <div class="count"><b>${T.hints}</b><span>konzultácie s Dr. Kováčovou</span></div></div>
     <p class="muted">Čistý pracovný čas: ${Math.floor(T.sec/60)} min ${T.sec%60} s</p>
-    <button onclick="location.reload()">Začať zmenu odznova</button>`;
+    <div class="card" style="margin-top:18px;background:var(--panel2)"><b>📘 Tananyag na doma</b>
+      <p style="margin:6px 0 10px">Všetko, čo si sa počas zmeny naučil(a), prehľadne v študijných poznámkach (stredoškolská úroveň).</p>
+      <div class="endbtns" style="margin-top:0"><button class="primary" onclick="downloadNotes()">⬇ Stiahnuť študijné poznámky</button><button onclick="printNotes()">🖨 Vytlačiť / uložiť ako PDF</button></div></div>
+    ${teacherHTML(REC)}
+    <div class="endbtns"><button onclick="location.reload()">Začať zmenu odznova</button></div>`;
+  $("sumBox").innerHTML=nb($("sumBox").innerHTML);
+  if(!REC.done){ REC.done=true; REC.end=Date.now(); REC.grade=G.stamp; saveRec();
+    try{ const H=JSON.parse(localStorage.getItem(HIST_KEY)||"[]"); H.push(REC); localStorage.setItem(HIST_KEY,JSON.stringify(H.slice(-30))); }catch(e){} }
   window.scrollTo(0,0);
 }
 function toExit(){
@@ -1102,8 +1410,19 @@ function toExit(){
   setTarget("vychod","Odovzdaj zásielku kuriérovi pri vchode.","exit");
   labPop("Zvyšok noci už prebehol pokojne. Je takmer sedem a kuriér z nemocnice čaká pri vchode. Odovzdaj mu zásielku aj sprievodný list.");
 }
+/* tanári pohľad: index.html#ucitel ukáže uložené prehľady z tohto prehliadača */
+function teacherView(){
+  let H=[]; try{ H=JSON.parse(localStorage.getItem(HIST_KEY)||"[]"); const c=JSON.parse(localStorage.getItem(REC_KEY)||"null"); if(c&&!c.done) H.push(c); }catch(e){}
+  label("Prehľad pre učiteľa"); show("sSum");
+  const d=t=>new Date(t).toLocaleString("sk-SK");
+  $("sumBox").innerHTML=`<h2>Uložené prehľady</h2><p class="muted">Záznamy hier odohraných v tomto prehliadači, najnovší hore.</p>`+
+    (H.length?H.slice().reverse().map(r=>`<details style="margin:10px 0"><summary><b>${d(r.start)}</b> · ${r.done?`dokončené, hodnotenie ${r.grade}`:"nedokončené"}</summary>${teacherHTML(r)}</details>`).join(""):"<p>Zatiaľ nie je uložený žiadny záznam.</p>")+
+    `<div class="endbtns"><button onclick="if(confirm('Naozaj vymazať všetky uložené prehľady?')){localStorage.removeItem(HIST_KEY);localStorage.removeItem(REC_KEY);teacherView();}">Vymazať záznamy</button>
+     <button class="primary" onclick="location.hash='';location.reload()">Spustiť hru</button></div>`;
+  $("sumBox").innerHTML=nb($("sumBox").innerHTML);
+}
 labInit();
-openRoom(0);
+if(location.hash==="#ucitel") teacherView(); else openRoom(0);
 </script>
 </body>
 </html>
