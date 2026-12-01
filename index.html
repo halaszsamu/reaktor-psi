@@ -141,8 +141,12 @@
   .lock.cur{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn) inset}
   .lock .curtag{font-size:.75rem;color:var(--warn);font-weight:400}
   .hints{margin-top:10px;display:flex;flex-direction:column;gap:6px}
-  .hints div{background:#1b2b3f;border-radius:8px;padding:8px 10px;line-height:1.45}
+  .hints>div{background:#1b2b3f;border-radius:8px;padding:8px 10px;line-height:1.45}
   .hints small{color:var(--accent);display:block}
+  .spk{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;margin-left:6px;border-radius:50%;font-size:13px;line-height:1;vertical-align:middle}
+  .spk.on{background:var(--accent);border-color:var(--accent);animation:spkp 1s ease-in-out infinite}
+  @keyframes spkp{50%{box-shadow:0 0 0 5px rgba(79,209,197,.25)}}
+  .spk.big{float:right;width:auto;height:auto;margin:0 0 8px 12px;padding:6px 12px;border-radius:999px;font-size:.9rem}
   .now{margin-top:8px;font-size:.9rem;color:var(--muted)}.now b{color:var(--text)}
   /* prehľad pre učiteľa */
   .teacher{margin-top:22px;padding:14px;border:1px dashed var(--muted);border-radius:12px}
@@ -426,8 +430,68 @@ function onSimStop(m){
 
 /* ================= UI helpers ================= */
 const $=id=>document.getElementById(id);
+/* ================= hlas Dr. Kováčovej (🔊) =================
+   Nahrávky v priečinku hlas/ (súbor = hash textu). Zoznam VOICE_FILES prepisuje nastroje/generuj_hlas.py.
+   Ak nahrávka chýba (dynamický text), skúsi sa slovenský hlas prehliadača. */
+const VOICE_FILES=new Set("0094d82e 01adfb26 06fc10f1 08dab12f 0990c33d 09f5f8b8 0aac81cc 0de22217 11331831 119697a0 11d10764 12306729 153e3f9f 1864c55f 18eae11a 1b140f34 1c6c2bf4 1c7abb48 1db25c97 1eb93829 290b7dae 2a087aa1 2e0469a1 2e6b8a7a 30001052 314f9117 32fed3c9 347eb8f9 34ea8c28 38ea415e 3e10fbeb 3f12a295 40c4f669 412c5c6c 43cf4410 44714134 457e3b49 472111fd 4a317aa1 4b001320 503de5be 5109c65e 5346ad58 53aaccba 555f9d49 56be9272 576e521f 5e47883a 5f77a734 60687ac9 62484bb0 66cbac1e 6a6daaec 6ea5776b 6ec79578 7279084a 72fef75a 75dcece8 75fa6c2b 77b0e514 7832e6a5 791db0e6 79cad781 79f29e60 7a2ff59b 7afccb71 7b619f62 7d13ce92 7dd26c73 80d10d2d 89819db8 8af66472 914f1eac 94b788fa 94c335cb 98d71591 9a4ce280 9a5991d0 9c2bce62 9e1548ae 9ebc6514 9f47aa2f a0dbe31d a11a14a7 a17e990b a53e6b14 a7591429 a7d6c31a aeae43f9 b0c11f66 b0ca5594 b209fb23 b3667773 b71d6eee b7512e89 b78e9df0 ba177539 bda0876b bdc8ae18 c0ad95c4 c0f32edb c18d6c0a c1f77912 c76a3676 c78df4c8 c9508cbc c96758d4 ce87d5d1 d1f3c7e4 d3267049 d43048b0 da3844fe deb6540a e2be6849 e4a72d75 e597081e e6f18318 eb9fce7f ed4d86bb ee4d7131 f286ad3b f4b080fe f6e9913d f6fa9adf f711a58b f8140dd4 f9ecb8f2 fb9f61e4".split(" ").filter(Boolean)); /*VOICE_FILES*/
+const SPK='<button class="spk" onclick="vSay(this)" title="Vypočuť Dr. Kováčovú" aria-label="Vypočuť Dr. Kováčovú">🔊</button>';
+const SPKB='<button class="spk big" onclick="vSay(this)" title="Vypočuť Dr. Kováčovú" aria-label="Vypočuť Dr. Kováčovú">🔊 Vypočuť</button>';
+const VOICE={a:null,btn:null,q:[],tok:0,iv:0};
+const vNorm=t=>String(t).replace(/[  ]/g," ").replace(/\s+/g," ").trim().replace(/^[„"]+\s*/,"").replace(/\s*[“"]+$/,"").trim();
+function vKey(t){let h=0x811c9dc5;for(const c of t){h^=c.codePointAt(0);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,"0");}
+function vTxt(html){const d=document.createElement("div");d.innerHTML=html;return vNorm(d.textContent);}
+function vSegs(el){
+  if(el.dataset.voice==="q") return [...el.querySelectorAll("i")].filter(i=>!i.classList.contains("nv")&&/^\s*„/.test(i.textContent)).map(i=>vNorm(i.textContent)).filter(Boolean);
+  const src=el.querySelector(".vtext")||el;
+  return src.innerHTML.split(/<br\s*\/?>\s*<br\s*\/?>/i).map(vTxt).filter(Boolean);
+}
+/* výslovnosť: čo hlas inak prečíta zle */
+function vSpeak(t){
+  const hod=n=>n==1?"hodina":(n>=2&&n<=4?"hodiny":"hodín");
+  return t.replace(/β⁻|β−|β-(?=\s|$|[,.)])/g,"beta mínus").replace(/β⁺|β\+/g,"beta plus").replace(/β/g,"beta")
+    .replace(/α/g,"alfa").replace(/γ/g,"gama").replace(/Ψ/g,"psí").replace(/T½/g,"té jedna polovica")
+    .replace(/([a-záäčďéíĺľňóôŕšťúýž])-(\d)/gi,"$1 $2").replace(/(\d)m\b/g,"$1 em").replace(/\bGBq\s*\((gigabecquerel[^)]*)\)/g,"$1").replace(/\bGBq\b/g,"gigabecquerelov").replace(/\bMBq\b/g,"megabecquerelov").replace(/\bBq\b/g,"becquerelov")
+    .replace(/(\d+) h\b/g,(m,n)=>`${n} ${hod(+n)}`).replace(/(\d+) min\b/g,"$1 minút")
+    .replace(/\(1\/2\)(\d+|n)\b/g,"jedna polovica na $1").replace(/\b1\/2\b/g,"jedna polovica").replace(/\b1\/4\b/g,"jedna štvrtina").replace(/\b1\/8\b/g,"jedna osmina").replace(/\b1\/16\b/g,"jedna šestnástina")
+    .replace(/(\d)\/(\d)/g,"$1 lomeno $2").replace(/(\d) (?=\d{3}\b)/g,"$1")
+    .replace(/(\d)\s:\s(?=\d)/g,"$1 delené ").replace(/\s*→\s*/g,", ").replace(/≈/g," približne ").replace(/(\d)\s·\s(?=\d)/g,"$1 krát ").replace(/\s·\s/g,", ").replace(/×/g," krát ")
+    .replace(/\s=\s\?/g," rovná sa koľko?").replace(/\s=\s/g," rovná sa ").replace(/\s\+\s/g," plus ").replace(/\s−\s/g," mínus ").replace(/\s+/g," ").trim();
+}
+function vStop(){
+  VOICE.tok++; clearInterval(VOICE.iv);
+  if(VOICE.a){ VOICE.a.onended=VOICE.a.onerror=null; VOICE.a.pause(); VOICE.a=null; }
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  if(VOICE.btn){ const b=VOICE.btn; b.classList.remove("on"); b.textContent=b.classList.contains("big")?"🔊 Vypočuť":"🔊"; }
+  VOICE.btn=null;
+}
+function vSay(btn){
+  const same=VOICE.btn===btn; vStop(); if(same) return;
+  const el=btn.closest("[data-voice]"); if(!el) return;
+  VOICE.q=vSegs(el); if(!VOICE.q.length) return;
+  VOICE.btn=btn; btn.classList.add("on"); btn.textContent=btn.classList.contains("big")?"⏹ Zastaviť":"⏹";
+  VOICE.iv=setInterval(()=>{ if(VOICE.btn&&!VOICE.btn.isConnected) vStop(); },300);
+  vNext(VOICE.tok);
+}
+function vNext(tok){
+  if(tok!==VOICE.tok) return;
+  const t=VOICE.q.shift(); if(t===undefined) return vStop();
+  const k=vKey(t);
+  if(!VOICE_FILES.has(k)) return vTTS(t,tok);
+  let failed=false; const fail=()=>{ if(failed||tok!==VOICE.tok) return; failed=true; vTTS(t,tok); };
+  const a=VOICE.a=new Audio(`hlas/${k}.mp3`);
+  a.onended=()=>vNext(tok); a.onerror=fail; a.play().catch(fail);
+}
+function vVoice(){ const S=window.speechSynthesis; if(!S) return null; const vs=S.getVoices(); return vs.find(v=>/^sk/i.test(v.lang))||vs.find(v=>/^cs/i.test(v.lang))||null; }
+function vTTS(t,tok){
+  if(tok!==VOICE.tok) return;
+  const v=vVoice(); if(!v) return vNext(tok);          // bez slovenského/českého hlasu radšej ticho
+  const u=new SpeechSynthesisUtterance(vSpeak(t)); u.voice=v; u.lang=v.lang;
+  u.onend=u.onerror=()=>vNext(tok); speechSynthesis.speak(u);
+}
+if(window.speechSynthesis){ try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices(); }catch(e){} }
+
 function side(html){$("side").innerHTML=nb(html);}
-function mk(text){return `<div class="izota"><div class="callwrap"><svg class="caller" viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="70" r="30" fill="#2b6cb0"/><rect x="26" y="40" width="12" height="8" fill="#e8c4a0"/><circle cx="32" cy="28" r="15" fill="#f0d0b0"/><path d="M17 27c0-12 8-17 15-17s15 5 15 17c-3-6-7-9-15-9s-12 3-15 9z" fill="#5a3a2a"/><circle cx="26.5" cy="29" r="1.6" fill="#222"/><circle cx="37.5" cy="29" r="1.6" fill="#222"/><path d="M27 36q5 4 10 0" stroke="#a0522d" stroke-width="1.6" fill="none"/><path d="M15 28a17 17 0 0 1 34 0" stroke="#222" stroke-width="2.5" fill="none"/><rect x="11" y="24" width="7" height="11" rx="3" fill="#333"/><rect x="46" y="24" width="7" height="11" rx="3" fill="#333"/><path d="M14 35q0 9 12 7" stroke="#333" stroke-width="2" fill="none"/><circle cx="27" cy="42" r="2.2" fill="#4fd1c5"/><g class="waves" stroke="#4fd1c5" stroke-width="2" fill="none" stroke-linecap="round"><path d="M55 18q4 5 0 10"/><path d="M59 14q7 9 0 18"/></g></svg><span class="live">● hovor</span></div><div class="bubble"><small class="muted">Dr. Kováčová · volá cez headset</small><br>${text}</div></div>`;}
+function mk(text){return `<div class="izota"><div class="callwrap"><svg class="caller" viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="70" r="30" fill="#2b6cb0"/><rect x="26" y="40" width="12" height="8" fill="#e8c4a0"/><circle cx="32" cy="28" r="15" fill="#f0d0b0"/><path d="M17 27c0-12 8-17 15-17s15 5 15 17c-3-6-7-9-15-9s-12 3-15 9z" fill="#5a3a2a"/><circle cx="26.5" cy="29" r="1.6" fill="#222"/><circle cx="37.5" cy="29" r="1.6" fill="#222"/><path d="M27 36q5 4 10 0" stroke="#a0522d" stroke-width="1.6" fill="none"/><path d="M15 28a17 17 0 0 1 34 0" stroke="#222" stroke-width="2.5" fill="none"/><rect x="11" y="24" width="7" height="11" rx="3" fill="#333"/><rect x="46" y="24" width="7" height="11" rx="3" fill="#333"/><path d="M14 35q0 9 12 7" stroke="#333" stroke-width="2" fill="none"/><circle cx="27" cy="42" r="2.2" fill="#4fd1c5"/><g class="waves" stroke="#4fd1c5" stroke-width="2" fill="none" stroke-linecap="round"><path d="M55 18q4 5 0 10"/><path d="M59 14q7 9 0 18"/></g></svg><span class="live">● hovor</span></div><div class="bubble" data-voice="t"><small class="muted">Dr. Kováčová · volá cez headset</small>${SPK}<div class="vtext">${text}</div></div></div>`;}
 function stepsBar(){const L=ROOMS[st.room].learn;return `<div class="steps">${L.map((_,i)=>`<i class="${i<st.step?"done":""}"></i>`).join("")}<i class="${st.phase==="locks"?"done":""}"></i></div>`;}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0);}
 function label(t){$("roomLabel").textContent=t;}
@@ -709,7 +773,7 @@ const ROOMS=[
     epilogue:`<h2>07:00</h2><p class="muted">Koniec nočnej zmeny</p>
       <p>Búrka utíchla. Kuriér si preberá zásielku a jeho prístroj ukazuje 40 GBq, presne podľa sprievodného listu.
       Do dverí prichádza denná zmena a o pár minút neskôr zazvoní telefón. Volá nemocnica:
-      <i>„Kuriér je s technéciom na ceste. Ďakujeme, prví pacienti už čakajú.“</i></p>
+      <i class="nv">„Kuriér je s technéciom na ceste. Ďakujeme, prví pacienti už čakajú.“</i></p>
       <p>Dr. Kováčová sa ešte raz ozve v headsete: <i>„Na prvú zmenu to bolo dosť divoké, ale zásielka je v nemocnici.
       Denník zmeny si prečítame spolu a tvoje poznámky prediskutujeme.“</i></p>`}
 },
@@ -923,7 +987,7 @@ function labPop(html){ const p=$("labPop"); LB.pop=!!html; LB.keys={};
 function labModal(html,btn,cb){
   const m=$("labModal"); LB.modal=!!html; LB.keys={};
   if(!html){ m.classList.remove("on"); m.innerHTML=""; return; }
-  m.innerHTML=`<div class="card story">${nb(html)}<button class="primary" id="modalBtn">${btn}</button></div>`; m.classList.add("on");
+  m.innerHTML=`<div class="card story" data-voice="q">${/„/.test(html)?SPKB:""}${nb(html)}<button class="primary" id="modalBtn">${btn}</button></div>`; m.classList.add("on");
   $("modalBtn").onclick=()=>{ labModal(""); if(cb) cb(); };
 }
 function useStation(k){
@@ -1215,7 +1279,7 @@ function lockHTML(R,L,i,isCur){
   const head=`<h4>${L.title} <span>${s.open?"✅":(isCur?`<span class="curtag">▶ aktuálna úloha</span> ⏳`:"⏳")}</span></h4>`;
   const cls=`lock ${s.open?"open":""} ${isCur?"cur":""}`;
   const hintBtn=`<button onclick="hint(${i})" ${s.hint>=3?"disabled":""}>${s.hint>=3?"Dr. Kováčová už povedala všetko":`📞 Zavolať Dr. Kováčovej (rada ${s.hint+1}/3)`}</button>`;
-  const hintsBox=s.hint&&!s.open?`<div class="hints">${L.hints.slice(0,s.hint).map((h,k)=>`<div><small>📞 Dr. Kováčová · rada ${k+1}/3${k===2?" · riešenie":""}</small>${h}</div>`).join("")}</div>`:"";
+  const hintsBox=s.hint&&!s.open?`<div class="hints">${L.hints.slice(0,s.hint).map((h,k)=>`<div data-voice="t"><small>📞 Dr. Kováčová · rada ${k+1}/3${k===2?" · riešenie":""}${SPK}</small><div class="vtext">${h}</div></div>`).join("")}</div>`:"";
   const fb=`<div class="fb ${s.msg?"on "+s.msgType:""}">${s.msg||""}</div>${hintsBox}`;
   const showBtn=(Z,N)=>`<button onclick="setNuc(${Z},${N})">Zobraziť ${nm(Z,N)} v konfigurátore</button>`;
   if(R.lockUI==="build"){
@@ -1347,7 +1411,7 @@ function hint(i){
   s.hint++; st.hints++;
   logEv("hint",topicOf("lock",i),lockName(L),`rada ${s.hint}/3`);
   drawLocks();
-  const el=$("lock"+i); if(el){ const h=el.querySelector(".hints div:last-child"); if(h) h.scrollIntoView({block:"nearest"}); }
+  const el=$("lock"+i); if(el){ const h=el.querySelector(".hints>div:last-child"); if(h) h.scrollIntoView({block:"nearest"}); }
 }
 function finish(){
   const R=ROOMS[st.room], S=R.summary, sec=Math.round((Date.now()-st.t0)/1000);
@@ -1356,11 +1420,11 @@ function finish(){
   T.sec+=sec; T.err+=st.errors; T.hints+=st.hints; T.tasks++;
   label(`Nočná zmena · ${R.endClock}`);
   $("sumBox").innerHTML=`<h2>${S.title}</h2><p class="muted">Denník zmeny · záznam č. ${st.room+1} · ${R.endClock}</p>
-    <p>${S.intro}</p><p><b>Zápis do denníka:</b></p><ul>${S.log.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <p data-voice="q">${S.intro}${/„/.test(S.intro)?SPK:""}</p><p><b>Zápis do denníka:</b></p><ul>${S.log.map(x=>`<li>${x}</li>`).join("")}</ul>
     <div class="stats"><div class="count"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}</b><span>trvanie úlohy</span></div>
       <div class="count"><b>${st.errors}</b><span>${S.statLabels[0]}</span></div>
       <div class="count"><b>${st.hints}</b><span>${S.statLabels[1]}</span></div></div>
-    <p>${S.reflect}</p><textarea id="refl" placeholder="Poznámka pre Dr. Kováčovú…" oninput="saveRefl(${st.room},this.value)">${esc(REC.refl[st.room]||"")}</textarea>
+    <p data-voice="q">${S.reflect}${/„/.test(S.reflect)?SPK:""}</p><textarea id="refl" placeholder="Poznámka pre Dr. Kováčovú…" oninput="saveRefl(${st.room},this.value)">${esc(REC.refl[st.room]||"")}</textarea>
     <p class="muted" style="font-size:.8rem;margin:4px 0 0">Poznámka sa ukladá priebežne.</p>
     <div style="margin-top:16px">${next?`<button class="primary" onclick="openRoom(${st.room+1})">Pokračovať v zmene →</button>`:
       (S.epilogue?`<button class="primary" onclick="toExit()">Pokračovať →</button>`:
@@ -1387,9 +1451,9 @@ function epilogue(){
   const S=ROOMS[st.room].summary, T=st.total;
   label("Nočná zmena · 07:00"); setTarget(null,"","none"); labPop(""); show("sSum");
   const G=grade(T);
-  $("sumBox").innerHTML=S.epilogue+`
+  $("sumBox").innerHTML=`<div data-voice="q">${SPKB}${S.epilogue}</div>`+`
     <div class="grade"><div class="stamp">${G.stamp}</div>
-      <div><small class="muted">Hodnotenie zmeny · Dr. Mária Kováčová</small><h3>${G.title}</h3><p>${G.text}</p></div></div>
+      <div data-voice="t"><small class="muted">Hodnotenie zmeny · Dr. Mária Kováčová</small>${SPK}<h3>${G.title}</h3><p class="vtext">${G.text}</p></div></div>
     <p class="muted" style="margin-top:20px">Prehľad celej zmeny</p>
     <div class="stats"><div class="count"><b>${T.tasks}</b><span>vybavené úlohy</span></div>
       <div class="count"><b>${T.err}</b><span>chybné zadania spolu</span></div>

@@ -1,0 +1,514 @@
+{
+ "b209fb23": {
+  "text": "Počujem, že vypadol prúd. Ja sa cez tú búrku nedostanem, cesty sú zatarasené. Budeme to riešiť spolu: ty si na mieste a ja ťa budem navigovať cez headset. Máme problém: o siedmej ráno si nemocnica preberá zásielku technécia na vyšetrenia pacientov. Do rána musíme dať sklad do poriadku a zásielku pripraviť.",
+  "speak": "Počujem, že vypadol prúd. Ja sa cez tú búrku nedostanem, cesty sú zatarasené. Budeme to riešiť spolu: ty si na mieste a ja ťa budem navigovať cez headset. Máme problém: o siedmej ráno si nemocnica preberá zásielku technécia na vyšetrenia pacientov. Do rána musíme dať sklad do poriadku a zásielku pripraviť."
+ },
+ "80d10d2d": {
+  "text": "Začneme skladom vzoriek. Systém sa po výpadku reštartoval s prázdnou databázou, takže ani robot v sklade nevie, čo kde je. Choď k jadrovému konfigurátoru, ukážem ti, ako sa s ním robí.",
+  "speak": "Začneme skladom vzoriek. Systém sa po výpadku reštartoval s prázdnou databázou, takže ani robot v sklade nevie, čo kde je. Choď k jadrovému konfigurátoru, ukážem ti, ako sa s ním robí."
+ },
+ "576e521f": {
+  "text": "Si pri konfigurátore? Dobre. Robot v sklade hľadá vzorky podľa zloženia jadra, takže mu ho musíme zadať. Červené guľôčky sú protóny (kladný náboj), sivé sú neutróny (bez náboja). Najprv skúšobné zadanie, nech vidíme, že konfigurátor reaguje.",
+  "speak": "Si pri konfigurátore? Dobre. Robot v sklade hľadá vzorky podľa zloženia jadra, takže mu ho musíme zadať. Červené guľôčky sú protóny (kladný náboj), sivé sú neutróny (bez náboja). Najprv skúšobné zadanie, nech vidíme, že konfigurátor reaguje."
+ },
+ "ce87d5d1": {
+  "text": "Funguje. Jadro s jedným protónom je vodík, konfigurátor ukazuje značku H.",
+  "speak": "Funguje. Jadro s jedným protónom je vodík, konfigurátor ukazuje značku H."
+ },
+ "b78e9df0": {
+  "text": "Stále vodík, však? Neutrón zmenil hmotnosť jadra, ale nie prvok. Tomuto ťažšiemu vodíku hovoríme deutérium.",
+  "speak": "Stále vodík, však? Neutrón zmenil hmotnosť jadra, ale nie prvok. Tomuto ťažšiemu vodíku hovoríme deutérium."
+ },
+ "deb6540a": {
+  "text": "Jeden protón navyše a je to úplne iný prvok, hélium. Zapamätaj si teda: prvok určuje počet protónov Z, čiže protónové číslo.",
+  "speak": "Jeden protón navyše a je to úplne iný prvok, hélium. Zapamätaj si teda: prvok určuje počet protónov Z, čiže protónové číslo."
+ },
+ "c76a3676": {
+  "text": "Presne. A = Z + N = 2 + 2 = 4. Na štítkoch vzoriek uvidíš zápis, kde je hore A a dole Z.",
+  "speak": "Presne. A rovná sa Z plus N rovná sa 2 plus 2 rovná sa 4. Na štítkoch vzoriek uvidíš zápis, kde je hore A a dole Z."
+ },
+ "5e47883a": {
+  "text": "Áno. Kým má jadro 6 protónov, je to uhlík, nech má neutrónov koľkokoľvek. Jadrá s rovnakým Z a rôznym N sú izotopy. V sklade máme rôzne izotopy toho istého prvku, preto musíš byť pri zadávaní presný(á).",
+  "speak": "Áno. Kým má jadro 6 protónov, je to uhlík, nech má neutrónov koľkokoľvek. Jadrá s rovnakým Z a rôznym N sú izotopy. V sklade máme rôzne izotopy toho istého prvku, preto musíš byť pri zadávaní presný(á)."
+ },
+ "9c2bce62": {
+  "text": "Kým ti pošlem zoznam objednávok, jedna rýchla otázka, nech viem, že to sedí. Pri robote si chyby nemôžeme dovoliť.",
+  "speak": "Kým ti pošlem zoznam objednávok, jedna rýchla otázka, nech viem, že to sedí. Pri robote si chyby nemôžeme dovoliť."
+ },
+ "b7512e89": {
+  "text": "Toto sú objednávky, ktoré čakajú od večera. Pri každej zadaj do konfigurátora zloženie jadra a odošli ho robotovi. Poradie je na tebe. Keď si nebudeš istý(á), zavolaj mi.",
+  "speak": "Toto sú objednávky, ktoré čakajú od večera. Pri každej zadaj do konfigurátora zloženie jadra a odošli ho robotovi. Poradie je na tebe. Keď si nebudeš istý(á), zavolaj mi."
+ },
+ "56be9272": {
+  "text": "Pozri sa na štítok. Číslo dole je Z, teda počet protónov.",
+  "speak": "Pozri sa na štítok. Číslo dole je Z, teda počet protónov."
+ },
+ "c1f77912": {
+  "text": "Číslo hore je A. Neutróny si dopočítaš: N = A − Z.",
+  "speak": "Číslo hore je A. Neutróny si dopočítaš: N rovná sa A mínus Z."
+ },
+ "1db25c97": {
+  "text": "6 protónov a 14 − 6 = 8 neutrónov.",
+  "speak": "6 protónov a 14 mínus 6 rovná sa 8 neutrónov."
+ },
+ "f9ecb8f2": {
+  "text": "Koľko protónov má kyslík? Pridávaj protóny, kým konfigurátor neukáže O.",
+  "speak": "Koľko protónov má kyslík? Pridávaj protóny, kým konfigurátor neukáže O."
+ },
+ "79cad781": {
+  "text": "Kyslík má Z = 8. Číslo 18 v názve je nukleónové číslo A.",
+  "speak": "Kyslík má Z rovná sa 8. Číslo 18 v názve je nukleónové číslo A."
+ },
+ "5346ad58": {
+  "text": "8 protónov a 10 neutrónov.",
+  "speak": "8 protónov a 10 neutrónov."
+ },
+ "ba177539": {
+  "text": "Zapíš si to ako rovnice: Z + N = 23 a N = Z + 1.",
+  "speak": "Zapíš si to ako rovnice: Z plus N rovná sa 23 a N rovná sa Z plus 1."
+ },
+ "7279084a": {
+  "text": "Dosaď druhú do prvej: Z + (Z + 1) = 23, takže 2Z = 22.",
+  "speak": "Dosaď druhú do prvej: Z plus (Z plus 1) rovná sa 23, takže 2Z rovná sa 22."
+ },
+ "9a4ce280": {
+  "text": "Z = 11, to je sodík. N = 12.",
+  "speak": "Z rovná sa 11, to je sodík. N rovná sa 12."
+ },
+ "457e3b49": {
+  "text": "Výborne, robot už vidí všetky tri vzorky. Kým pôjdeme ďalej, zapíš do denníka zmeny, čo sme si ukázali. Ráno to bude čítať denná zmena.",
+  "speak": "Výborne, robot už vidí všetky tri vzorky. Kým pôjdeme ďalej, zapíš do denníka zmeny, čo sme si ukázali. Ráno to bude čítať denná zmena."
+ },
+ "0990c33d": {
+  "text": "Ešte jedna vec, nad ktorou porozmýšľaj: uhlík-12 aj uhlík-14 sú uhlík. V čom sa môžu líšiť a v čom budú rovnaké? Napíš mi to do poznámky, ráno to prediskutujeme.",
+  "speak": "Ešte jedna vec, nad ktorou porozmýšľaj: uhlík 12 aj uhlík 14 sú uhlík. V čom sa môžu líšiť a v čom budú rovnaké? Napíš mi to do poznámky, ráno to prediskutujeme."
+ },
+ "347eb8f9": {
+  "text": "Toto musíme vyriešiť ešte v noci,",
+  "speak": "Toto musíme vyriešiť ešte v noci,"
+ },
+ "18eae11a": {
+  "text": "Ráno sem príde upratovačka a laboranti bez dozimetrov. Všetko, čo je rádioaktívne, musí byť za olovom. Stabilné vzorky môžu ostať na regáloch.",
+  "speak": "Ráno sem príde upratovačka a laboranti bez dozimetrov. Všetko, čo je rádioaktívne, musí byť za olovom. Stabilné vzorky môžu ostať na regáloch."
+ },
+ "2a087aa1": {
+  "text": "Ako spoznáš, ktoré jadro je rádioaktívne? Najprv to zmeriaš, potom to budeš vedieť aj predpovedať. Vezmi si ručný detektor z nabíjačky na pracovisku triedenia. Robot ti z kalibračnej sady prinesie vzorku podľa toho, čo zadáš do konfigurátora.",
+  "speak": "Ako spoznáš, ktoré jadro je rádioaktívne? Najprv to zmeriaš, potom to budeš vedieť aj predpovedať. Vezmi si ručný detektor z nabíjačky na pracovisku triedenia. Robot ti z kalibračnej sady prinesie vzorku podľa toho, čo zadáš do konfigurátora."
+ },
+ "06fc10f1": {
+  "text": "Zadaj do konfigurátora jadro a stlač Zmerať vzorku. Rádioaktívne jadro sa samo od seba premieňa a pritom vyžaruje. Detektor každú zachytenú časticu ohlási cvaknutím. Každé meranie sa zapíše do mapy nuklidov pod konfigurátorom.",
+  "speak": "Zadaj do konfigurátora jadro a stlač Zmerať vzorku. Rádioaktívne jadro sa samo od seba premieňa a pritom vyžaruje. Detektor každú zachytenú časticu ohlási cvaknutím. Každé meranie sa zapíše do mapy nuklidov pod konfigurátorom."
+ },
+ "a7d6c31a": {
+  "text": "Takmer ticho. To občasné cvaknutie je len prirodzené pozadie. Uhlík-12 je stabilný, nemení sa.",
+  "speak": "Takmer ticho. To občasné cvaknutie je len prirodzené pozadie. Uhlík 12 je stabilný, nemení sa."
+ },
+ "4a317aa1": {
+  "text": "Počuješ to? Uhlík-14 je rádioaktívny. Práve preto sa ním datujú staré nálezy: premieňa sa známym tempom. Je to rovnaký prvok, ale s dvoma neutrónmi navyše už jadro nie je stabilné.",
+  "speak": "Počuješ to? Uhlík 14 je rádioaktívny. Práve preto sa ním datujú staré nálezy: premieňa sa známym tempom. Je to rovnaký prvok, ale s dvoma neutrónmi navyše už jadro nie je stabilné."
+ },
+ "f4b080fe": {
+  "text": "Tiež cvaká. Takže jadru neškodí len priveľa neutrónov, ale aj primálo. Mimochodom, uhlík-11 sa používa v nemocniciach pri PET vyšetreniach.",
+  "speak": "Tiež cvaká. Takže jadru neškodí len priveľa neutrónov, ale aj primálo. Mimochodom, uhlík 11 sa používa v nemocniciach pri PET vyšetreniach."
+ },
+ "6ea5776b": {
+  "text": "Pozri sa na mapu. Stabilné jadrá neležia hocikde, ale v úzkom páse stability. Pri ľahkých jadrách je to blízko čiary N = Z, teda majú približne rovnako veľa protónov ako neutrónov. Nakreslila som ti ju tam.",
+  "speak": "Pozri sa na mapu. Stabilné jadrá neležia hocikde, ale v úzkom páse stability. Pri ľahkých jadrách je to blízko čiary N rovná sa Z, teda majú približne rovnako veľa protónov ako neutrónov. Nakreslila som ti ju tam."
+ },
+ "f6fa9adf": {
+  "text": "Vápnik má až šesť stabilných izotopov. Najľahší z nich má 20 neutrónov, najťažší 28 (stabilné sú izotopy s N = 20, 22, 23, 24, 26 a 28). Čím ťažší prvok, tým viac neutrónov navyše potrebuje: železo-56 má 26 protónov a 30 neutrónov, olovo-208 má 82 protónov a 126 neutrónov. Prečo? Protóny sa navzájom elektricky odpudzujú. Jadrová sila priťahuje všetky nukleóny, protóny aj neutróny. Neutróny teda pridávajú príťažlivosť, ale elektricky sa neodpudzujú. Ťažké jadro preto potrebuje viac takéhoto „lepidla“.",
+  "speak": "Vápnik má až šesť stabilných izotopov. Najľahší z nich má 20 neutrónov, najťažší 28 (stabilné sú izotopy s N rovná sa 20, 22, 23, 24, 26 a 28). Čím ťažší prvok, tým viac neutrónov navyše potrebuje: železo 56 má 26 protónov a 30 neutrónov, olovo 208 má 82 protónov a 126 neutrónov. Prečo? Protóny sa navzájom elektricky odpudzujú. Jadrová sila priťahuje všetky nukleóny, protóny aj neutróny. Neutróny teda pridávajú príťažlivosť, ale elektricky sa neodpudzujú. Ťažké jadro preto potrebuje viac takéhoto „lepidla“."
+ },
+ "5f77a734": {
+  "text": "Kým ti pošlem zoznam vzoriek, over si to na jednom príklade. Stačí v hlave, detektor netreba.",
+  "speak": "Kým ti pošlem zoznam vzoriek, over si to na jednom príklade. Stačí v hlave, detektor netreba."
+ },
+ "60687ac9": {
+  "text": "Detektor odlož. Pri tienenom sklade by kvôli žiareniu uložených vzoriek cvakal stále a nič by si nenameral(a). Do mapy som ti nahrala záznam z archívu: všetky stabilné jadrá týchto prvkov. Pri každej vzorke rozhodni, kam ju má robot odviezť. Ak je rádioaktívna, napíš do protokolu aj prečo. Konfigurátor ti ukáže, kde vzorka leží na mape.",
+  "speak": "Detektor odlož. Pri tienenom sklade by kvôli žiareniu uložených vzoriek cvakal stále a nič by si nenameral(a). Do mapy som ti nahrala záznam z archívu: všetky stabilné jadrá týchto prvkov. Pri každej vzorke rozhodni, kam ju má robot odviezť. Ak je rádioaktívna, napíš do protokolu aj prečo. Konfigurátor ti ukáže, kde vzorka leží na mape."
+ },
+ "43cf4410": {
+  "text": "Zadaj ju do konfigurátora a pozri sa, kde ležia stabilné sodíky na mape.",
+  "speak": "Zadaj ju do konfigurátora a pozri sa, kde ležia stabilné sodíky na mape."
+ },
+ "791db0e6": {
+  "text": "Sodík má jediný stabilný izotop, a to s 12 neutrónmi. Koľko ich má táto vzorka?",
+  "speak": "Sodík má jediný stabilný izotop, a to s 12 neutrónmi. Koľko ich má táto vzorka?"
+ },
+ "314f9117": {
+  "text": "13 neutrónov, teda o jeden viac, ako má stabilný sodík. Patrí do tieneného skladu, má priveľa neutrónov.",
+  "speak": "13 neutrónov, teda o jeden viac, ako má stabilný sodík. Patrí do tieneného skladu, má priveľa neutrónov."
+ },
+ "ee4d7131": {
+  "text": "Rovnaké A ako vzorka 1, ale je to iný prvok. Zadaj ju a pozri na mapu.",
+  "speak": "Rovnaké A ako vzorka 1, ale je to iný prvok. Zadaj ju a pozri na mapu."
+ },
+ "e2be6849": {
+  "text": "Horčík má Z = 12. Koľko má neutrónov a svieti na tom mieste zelený štvorček?",
+  "speak": "Horčík má Z rovná sa 12. Koľko má neutrónov a svieti na tom mieste zelený štvorček?"
+ },
+ "1eb93829": {
+  "text": "12 neutrónov, to je stabilný izotop. Patrí na bežný regál.",
+  "speak": "12 neutrónov, to je stabilný izotop. Patrí na bežný regál."
+ },
+ "bda0876b": {
+  "text": "Fosfor má jediný stabilný izotop. Nájdi ho na mape.",
+  "speak": "Fosfor má jediný stabilný izotop. Nájdi ho na mape."
+ },
+ "94c335cb": {
+  "text": "Stabilný fosfor má 16 neutrónov. Táto vzorka má 32 − 15 = ?",
+  "speak": "Stabilný fosfor má 16 neutrónov. Táto vzorka má 32 mínus 15 rovná sa koľko?"
+ },
+ "412c5c6c": {
+  "text": "17 neutrónov, teda jeden navyše. Patrí do tieneného skladu, má priveľa neutrónov.",
+  "speak": "17 neutrónov, teda jeden navyše. Patrí do tieneného skladu, má priveľa neutrónov."
+ },
+ "914f1eac": {
+  "text": "Zadaj ju a pozri sa, či na jej mieste svieti archívny zelený štvorček.",
+  "speak": "Zadaj ju a pozri sa, či na jej mieste svieti archívny zelený štvorček."
+ },
+ "12306729": {
+  "text": "Síra má Z = 16, takže N = 32 − 16 = 16. Pozri sa na mapu, či je na tom mieste archívny zelený štvorček.",
+  "speak": "Síra má Z rovná sa 16, takže N rovná sa 32 mínus 16 rovná sa 16. Pozri sa na mapu, či je na tom mieste archívny zelený štvorček."
+ },
+ "bdc8ae18": {
+  "text": "Je stabilná, patrí na bežný regál.",
+  "speak": "Je stabilná, patrí na bežný regál."
+ },
+ "08dab12f": {
+  "text": "Stabilné izotopy kyslíka majú 8 až 10 neutrónov.",
+  "speak": "Stabilné izotopy kyslíka majú 8 až 10 neutrónov."
+ },
+ "0094d82e": {
+  "text": "15 − 8 = 7 neutrónov. Je to viac, alebo menej, ako majú stabilné izotopy?",
+  "speak": "15 mínus 8 rovná sa 7 neutrónov. Je to viac, alebo menej, ako majú stabilné izotopy?"
+ },
+ "e4a72d75": {
+  "text": "Má menej neutrónov ako stabilné izotopy. Patrí do tieneného skladu, má primálo neutrónov.",
+  "speak": "Má menej neutrónov ako stabilné izotopy. Patrí do tieneného skladu, má primálo neutrónov."
+ },
+ "32fed3c9": {
+  "text": "Rovnaké A ako vzorka 5. Zadaj ju a pozri na mapu.",
+  "speak": "Rovnaké A ako vzorka 5. Zadaj ju a pozri na mapu."
+ },
+ "1b140f34": {
+  "text": "Dusík má Z = 7. Koľko neutrónov má táto vzorka? Porovnaj to so zelenými štvorčekmi dusíka na mape.",
+  "speak": "Dusík má Z rovná sa 7. Koľko neutrónov má táto vzorka? Porovnaj to so zelenými štvorčekmi dusíka na mape."
+ },
+ "a53e6b14": {
+  "text": "Je stabilný, patrí na bežný regál.",
+  "speak": "Je stabilný, patrí na bežný regál."
+ },
+ "c0f32edb": {
+  "text": "Skvelé, všetko rádioaktívne je za olovom. Zapíš do denníka, čo si zistil(a), a potom poď, mám pre teba ďalšiu prácu.",
+  "speak": "Skvelé, všetko rádioaktívne je za olovom. Zapíš do denníka, čo si zistil(a), a potom poď, mám pre teba ďalšiu prácu."
+ },
+ "6ec79578": {
+  "text": "Nad týmto porozmýšľaj do rána: rádioaktívne jadro sa premieňa dovtedy, kým nie je stabilné, teda kým sa nedostane do pásu stability. Čo by sa v jadre sodíka-24, ktoré má neutrón navyše, muselo zmeniť, aby bolo stabilné?",
+  "speak": "Nad týmto porozmýšľaj do rána: rádioaktívne jadro sa premieňa dovtedy, kým nie je stabilné, teda kým sa nedostane do pásu stability. Čo by sa v jadre sodíka 24, ktoré má neutrón navyše, muselo zmeniť, aby bolo stabilné?"
+ },
+ "f711a58b": {
+  "text": "Výborne. Teraz potrebujem dve veci,",
+  "speak": "Výborne. Teraz potrebujem dve veci,"
+ },
+ "7d13ce92": {
+  "text": "Prvá: radiačná ochrana chce ráno v protokole vedieť, na čo sa vzorky v tienenom sklade premieňajú, pretože z rádioaktívnej vzorky postupne vzniká iná látka. Druhá, dôležitejšia: musíme skontrolovať generátor technécia pre nemocnicu.",
+  "speak": "Prvá: radiačná ochrana chce ráno v protokole vedieť, na čo sa vzorky v tienenom sklade premieňajú, pretože z rádioaktívnej vzorky postupne vzniká iná látka. Druhá, dôležitejšia: musíme skontrolovať generátor technécia pre nemocnicu."
+ },
+ "503de5be": {
+  "text": "Choď k horúcej komore. Je to ten hrubý tienený box s oknom z olovnatého skla a manipulátormi. Vo vnútri je analyzátor, ktorý zachytí, čo zo vzorky vyletí. Ty z toho určíš, čo zo vzorky zostalo.",
+  "speak": "Choď k horúcej komore. Je to ten hrubý tienený box s oknom z olovnatého skla a manipulátormi. Vo vnútri je analyzátor, ktorý zachytí, čo zo vzorky vyletí. Ty z toho určíš, čo zo vzorky zostalo."
+ },
+ "b71d6eee": {
+  "text": "Do komory som ti nechala vložiť polónium-210. Analyzátor zachytil časticu α. Sú to 2 protóny a 2 neutróny spolu, teda jadro hélia-4. Konfigurátor ti ukazuje pôvodné jadro. Uber z neho to, čo vyletelo.",
+  "speak": "Do komory som ti nechala vložiť polónium 210. Analyzátor zachytil časticu alfa. Sú to 2 protóny a 2 neutróny spolu, teda jadro hélia 4. Konfigurátor ti ukazuje pôvodné jadro. Uber z neho to, čo vyletelo."
+ },
+ "53aaccba": {
+  "text": "Olovo-206. Ubudli dva protóny, takže je to iný prvok, a A kleslo o 4.",
+  "speak": "Olovo 206. Ubudli dva protóny, takže je to iný prvok, a A kleslo o 4."
+ },
+ "f286ad3b": {
+  "text": "Teraz sodík-24 z tieneného skladu. Spomínaš si? Má o jeden neutrón viac ako stabilný sodík. Analyzátor zachytil elektrón, ide teda o premenu β⁻. Jeden neutrón v jadre sa zmenil na protón a pri tejto premene vznikol elektrón, ktorý z jadra vyletel.",
+  "speak": "Teraz sodík 24 z tieneného skladu. Spomínaš si? Má o jeden neutrón viac ako stabilný sodík. Analyzátor zachytil elektrón, ide teda o premenu beta mínus. Jeden neutrón v jadre sa zmenil na protón a pri tejto premene vznikol elektrón, ktorý z jadra vyletel."
+ },
+ "94b788fa": {
+  "text": "Horčík-24, a ten je stabilný! Jadro sa premenou dostalo do pásu stability. Všimni si, že A sa nezmenilo: žiadny nukleón neuletel, jeden sa len premenil na iný.",
+  "speak": "Horčík 24, a ten je stabilný! Jadro sa premenou dostalo do pásu stability. Všimni si, že A sa nezmenilo: žiadny nukleón neuletel, jeden sa len premenil na iný."
+ },
+ "3f12a295": {
+  "text": "A opačný prípad: kyslík-15 s primálo neutrónmi. Tu analyzátor zachytil pozitrón, teda antičasticu elektrónu s kladným nábojom. To je premena β⁺: protón sa premenil na neutrón.",
+  "speak": "A opačný prípad: kyslík 15 s primálo neutrónmi. Tu analyzátor zachytil pozitrón, teda antičasticu elektrónu s kladným nábojom. To je premena beta plus: protón sa premenil na neutrón."
+ },
+ "9a5991d0": {
+  "text": "Dusík-15, stabilný. Jadrá s priveľa neutrónmi sa premieňajú β⁻, jadrá s primálo neutrónmi β⁺. Obe premeny smerujú do pásu stability. Mimochodom, pri PET vyšetrení prístroj zachytáva žiarenie γ, ktoré vznikne, keď pozitrón stretne elektrón a obe častice zaniknú.",
+  "speak": "Dusík 15, stabilný. Jadrá s priveľa neutrónmi sa premieňajú beta mínus, jadrá s primálo neutrónmi beta plus. Obe premeny smerujú do pásu stability. Mimochodom, pri PET vyšetrení prístroj zachytáva žiarenie gama, ktoré vznikne, keď pozitrón stretne elektrón a obe častice zaniknú."
+ },
+ "9e1548ae": {
+  "text": "A teraz vzorka, na ktorej nám dnes najviac záleží: technécium-99m pre nemocnicu. To „m“ znamená metastabilný stav: jadro je vzbudené, má v sebe energiu navyše a nejaký čas si ju podrží. Analyzátor zachytil iba žiarenie γ, teda fotón elektromagnetického žiarenia. Nemá náboj ani hmotnosť.",
+  "speak": "A teraz vzorka, na ktorej nám dnes najviac záleží: technécium 99 em pre nemocnicu. To „m“ znamená metastabilný stav: jadro je vzbudené, má v sebe energiu navyše a nejaký čas si ju podrží. Analyzátor zachytil iba žiarenie gama, teda fotón elektromagnetického žiarenia. Nemá náboj ani hmotnosť."
+ },
+ "c18d6c0a": {
+  "text": "Áno. Počet protónov ani neutrónov sa nezmenil, jadro sa len zbavilo energie. Práve toto žiarenie γ zachytí v nemocnici gamakamera, keď pacientovi technécium podajú. Preto je pre lekárov také užitočné.",
+  "speak": "Áno. Počet protónov ani neutrónov sa nezmenil, jadro sa len zbavilo energie. Práve toto žiarenie gama zachytí v nemocnici gamakamera, keď pacientovi technécium podajú. Preto je pre lekárov také užitočné."
+ },
+ "1864c55f": {
+  "text": "Kým ti dám protokol, zhrňme si to. Toto bude radiačná ochrana chcieť vedieť naspamäť.",
+  "speak": "Kým ti dám protokol, zhrňme si to. Toto bude radiačná ochrana chcieť vedieť naspamäť."
+ },
+ "eb9fce7f": {
+  "text": "Tu je protokol. Vzorka, na ktorej práve pracuješ, sa do konfigurátora načíta sama. Inú si zobrazíš tlačidlom pri nej. Uprav jadro na správny výsledok a zapíš ho. Pri jednej analyzátor typ premeny neurčil, ten musíš určiť sám (sama).",
+  "speak": "Tu je protokol. Vzorka, na ktorej práve pracuješ, sa do konfigurátora načíta sama. Inú si zobrazíš tlačidlom pri nej. Uprav jadro na správny výsledok a zapíš ho. Pri jednej analyzátor typ premeny neurčil, ten musíš určiť sám (sama)."
+ },
+ "f6e9913d": {
+  "text": "α: Z klesne o 2, A o 4.",
+  "speak": "alfa: Z klesne o 2, A o 4."
+ },
+ "f8140dd4": {
+  "text": "Z = 88 − 2 = 86. To je radón, a ten je plyn. Preto musí byť ampulka zatavená.",
+  "speak": "Z rovná sa 88 mínus 2 rovná sa 86. To je radón, a ten je plyn. Preto musí byť ampulka zatavená."
+ },
+ "72fef75a": {
+  "text": "86 protónov a 138 − 2 = 136 neutrónov.",
+  "speak": "86 protónov a 138 mínus 2 rovná sa 136 neutrónov."
+ },
+ "5109c65e": {
+  "text": "Jadro s priveľa neutrónmi sa premieňa tak, aby neutrónov ubudlo. Spomeň si na sodík-24.",
+  "speak": "Jadro s priveľa neutrónmi sa premieňa tak, aby neutrónov ubudlo. Spomeň si na sodík 24."
+ },
+ "a11a14a7": {
+  "text": "Hľadáš premenu, pri ktorej sa jeden neutrón zmení na protón. Pri ktorej premene z jadra vyletí elektrón?",
+  "speak": "Hľadáš premenu, pri ktorej sa jeden neutrón zmení na protón. Pri ktorej premene z jadra vyletí elektrón?"
+ },
+ "62484bb0": {
+  "text": "Je to β⁻. Produkt je síra-32 so 16 protónmi a 16 neutrónmi, a tá je stabilná.",
+  "speak": "Je to beta mínus. Produkt je síra 32 so 16 protónmi a 16 neutrónmi, a tá je stabilná."
+ },
+ "75fa6c2b": {
+  "text": "β⁻: jeden neutrón sa mení na protón. Ako sa teda zmení počet protónov a neutrónov?",
+  "speak": "beta mínus: jeden neutrón sa mení na protón. Ako sa teda zmení počet protónov a neutrónov?"
+ },
+ "3e10fbeb": {
+  "text": "Protónov pribudne jeden, neutrónov jeden ubudne. A ostáva 99.",
+  "speak": "Protónov pribudne jeden, neutrónov jeden ubudne. A ostáva 99."
+ },
+ "b3667773": {
+  "text": "43 protónov a 56 neutrónov je technécium-99, vo vzbudenom stave teda technécium-99m.",
+  "speak": "43 protónov a 56 neutrónov je technécium 99, vo vzbudenom stave teda technécium 99 em."
+ },
+ "9ebc6514": {
+  "text": "Postupuj odzadu. Pri β⁻ sa Z zväčší o 1, pôvodné jadro malo teda o protón menej.",
+  "speak": "Postupuj odzadu. Pri beta mínus sa Z zväčší o 1, pôvodné jadro malo teda o protón menej."
+ },
+ "79f29e60": {
+  "text": "A sa pri β⁻ nemení. Pôvodné jadro má tiež 14 nukleónov.",
+  "speak": "A sa pri beta mínus nemení. Pôvodné jadro má tiež 14 nukleónov."
+ },
+ "b0ca5594": {
+  "text": "Z = 6, A = 14: uhlík-14. Je to ich vlastná vzorka z prvej objednávky.",
+  "speak": "Z rovná sa 6, A rovná sa 14: uhlík 14. Je to ich vlastná vzorka z prvej objednávky."
+ },
+ "d3267049": {
+  "text": "Perfektné. Generátor funguje a technécium vzniká. Zapíš to do denníka. Potom je tu ešte jedna vec, ktorá ma trápi.",
+  "speak": "Perfektné. Generátor funguje a technécium vzniká. Zapíš to do denníka. Potom je tu ešte jedna vec, ktorá ma trápi."
+ },
+ "09f5f8b8": {
+  "text": "A teraz to, čo ma trápi: technécium-99m sa premieňa ďalej, aj keď leží v zásielke. Ak ho vyrobíme teraz, zostane ho o siedmej ráno rovnako veľa? Ako by si to zistil(a)? Napíš mi svoj nápad.",
+  "speak": "A teraz to, čo ma trápi: technécium 99 em sa premieňa ďalej, aj keď leží v zásielke. Ak ho vyrobíme teraz, zostane ho o siedmej ráno rovnako veľa? Ako by si to zistil(a)? Napíš mi svoj nápad."
+ },
+ "77b0e514": {
+  "text": "Technécium-99m sa premieňa ďalej, aj keď už leží v zásielke. Teraz musíme vyrátať, koľko ho zostane,",
+  "speak": "Technécium 99 em sa premieňa ďalej, aj keď už leží v zásielke. Teraz musíme vyrátať, koľko ho zostane,"
+ },
+ "e6f18318": {
+  "text": "Automatika vymyla generátor podľa plánu o 01:00, ešte kým si triedil(a) vzorky. Kuriér z nemocnice si zásielku prevezme o siedmej pri vchode. Technécium sa však premieňa celý ten čas: v generátore, v expedícii, všade. Nemocnici musíme do sprievodného listu napísať, akú aktivitu bude zásielka mať, keď ju kuriér prevezme.",
+  "speak": "Automatika vymyla generátor podľa plánu o 01:00, ešte kým si triedil(a) vzorky. Kuriér z nemocnice si zásielku prevezme o siedmej pri vchode. Technécium sa však premieňa celý ten čas: v generátore, v expedícii, všade. Nemocnici musíme do sprievodného listu napísať, akú aktivitu bude zásielka mať, keď ju kuriér prevezme."
+ },
+ "6a6daaec": {
+  "text": "Najprv si zmeraj, ako ubúda rádioaktívna látka. Na technéciu by si čakal(a) hodiny, preto použijeme kalibračnú vzorku bária-137m, ktorá sa premieňa za pár minút. Vlož ju do analyzátora v expedícii.",
+  "speak": "Najprv si zmeraj, ako ubúda rádioaktívna látka. Na technéciu by si čakal(a) hodiny, preto použijeme kalibračnú vzorku bária 137 em, ktorá sa premieňa za pár minút. Vlož ju do analyzátora v expedícii."
+ },
+ "98d71591": {
+  "text": "Analyzátor zobrazuje ešte nepremenené jadrá ako oranžové bodky. Každá bodka zastupuje obrovské množstvo jadier, na začiatku je ich 400. Meranie je zrýchlené, takže ho stihneš sledovať.",
+  "speak": "Analyzátor zobrazuje ešte nepremenené jadrá ako oranžové bodky. Každá bodka zastupuje obrovské množstvo jadier, na začiatku je ich 400. Meranie je zrýchlené, takže ho stihneš sledovať."
+ },
+ "d1f3c7e4": {
+  "text": "Kým začneme písať sprievodný list, jedna kontrola.",
+  "speak": "Kým začneme písať sprievodný list, jedna kontrola."
+ },
+ "ed4d86bb": {
+  "text": "Tu je sprievodný list a otázky z nemocnice. Polčas technécia-99m ber ako 6 hodín. Aktivita v GBq (gigabecquereloch) je úmerná počtu nepremenených jadier, preto ubúda rovnako.",
+  "speak": "Tu je sprievodný list a otázky z nemocnice. Polčas technécia 99 em ber ako 6 hodín. Aktivita v gigabecquereloch je úmerná počtu nepremenených jadier, preto ubúda rovnako."
+ },
+ "153e3f9f": {
+  "text": "Správne, za jeden polčas ubudne polovica. Ďalšia otázka.",
+  "speak": "Správne, za jeden polčas ubudne polovica. Ďalšia otázka."
+ },
+ "89819db8": {
+  "text": "Od 01:00 do 07:00 je 6 hodín.",
+  "speak": "Od 01:00 do 07:00 je 6 hodín."
+ },
+ "7afccb71": {
+  "text": "6 hodín je presne jeden polčas.",
+  "speak": "6 hodín je presne jeden polčas."
+ },
+ "0aac81cc": {
+  "text": "80 : 2 = 40 GBq.",
+  "speak": "80 delené 2 rovná sa 40 gigabecquerelov."
+ },
+ "555f9d49": {
+  "text": "Áno. 80 → 40 → 20. Nemocnica to rada počuje.",
+  "speak": "Áno. 80, 40, 20. Nemocnica to rada počuje."
+ },
+ "01adfb26": {
+  "text": "Koľko hodín je od 01:00 do 13:00?",
+  "speak": "Koľko hodín je od 01:00 do 13:00?"
+ },
+ "9f47aa2f": {
+  "text": "12 hodín sú dva polčasy.",
+  "speak": "12 hodín sú dva polčasy."
+ },
+ "11d10764": {
+  "text": "80 → 40 → 20 GBq. 20 je viac ako 15.",
+  "speak": "80, 40, 20 gigabecquerelov. 20 je viac ako 15."
+ },
+ "c0ad95c4": {
+  "text": "Presne. 200 → 100 → 50.",
+  "speak": "Presne. 200, 100, 50."
+ },
+ "1c6c2bf4": {
+  "text": "Od 19:00 do 07:00 je 12 hodín, teda dva polčasy.",
+  "speak": "Od 19:00 do 07:00 je 12 hodín, teda dva polčasy."
+ },
+ "7832e6a5": {
+  "text": "Ísť o polčas dozadu znamená aktivitu zdvojnásobiť.",
+  "speak": "Ísť o polčas dozadu znamená aktivitu zdvojnásobiť."
+ },
+ "11331831": {
+  "text": "50 · 2 · 2 = 200 GBq.",
+  "speak": "50 krát 2 krát 2 rovná sa 200 gigabecquerelov."
+ },
+ "38ea415e": {
+  "text": "Výborne. Práve preto potrebujú nemocnice dodávky každý deň.",
+  "speak": "Výborne. Práve preto potrebujú nemocnice dodávky každý deň."
+ },
+ "2e6b8a7a": {
+  "text": "Od pondelka rána do piatka rána sú 4 dni, teda 96 hodín.",
+  "speak": "Od pondelka rána do piatka rána sú 4 dni, teda 96 hodín."
+ },
+ "a7591429": {
+  "text": "96 : 6 = 16 polčasov. Koľko zostane, keď sa aktivita 16-krát za sebou zmenší na polovicu?",
+  "speak": "96 delené 6 rovná sa 16 polčasov. Koľko zostane, keď sa aktivita 16-krát za sebou zmenší na polovicu?"
+ },
+ "c78df4c8": {
+  "text": "(1/2)16 = 1/65 536, teda asi 0,0015 % pôvodnej aktivity. To je prakticky nič, správna je druhá odpoveď.",
+  "speak": "jedna polovica na 16 rovná sa 1 lomeno 65536, teda asi 0,0015 % pôvodnej aktivity. To je prakticky nič, správna je druhá odpoveď."
+ },
+ "fb9f61e4": {
+  "text": "Výborne. Sprievodný list je hotový a nemocnica bude vedieť, čo dostane. Zapíš to do denníka, o siedmej príde kuriér.",
+  "speak": "Výborne. Sprievodný list je hotový a nemocnica bude vedieť, čo dostane. Zapíš to do denníka, o siedmej príde kuriér."
+ },
+ "472111fd": {
+  "text": "Na zamyslenie do rána: uhlík-14 má polčas asi 5 730 rokov. Laboratórium datovania meria, koľko ho zostalo v starej kosti. Ako by z toho mohli zistiť jej vek?",
+  "speak": "Na zamyslenie do rána: uhlík 14 má polčas asi 5730 rokov. Laboratórium datovania meria, koľko ho zostalo v starej kosti. Ako by z toho mohli zistiť jej vek?"
+ },
+ "0de22217": {
+  "text": "Na prvú zmenu to bolo dosť divoké, ale zásielka je v nemocnici. Denník zmeny si prečítame spolu a tvoje poznámky prediskutujeme.",
+  "speak": "Na prvú zmenu to bolo dosť divoké, ale zásielka je v nemocnici. Denník zmeny si prečítame spolu a tvoje poznámky prediskutujeme."
+ },
+ "44714134": {
+  "text": "Pokračujme.",
+  "speak": "Pokračujme."
+ },
+ "7a2ff59b": {
+  "text": "Choď k jadrovému konfigurátoru v sklade vzoriek. Pracovisko, kde ťa potrebujem, ti bliká na pláne.",
+  "speak": "Choď k jadrovému konfigurátoru v sklade vzoriek. Pracovisko, kde ťa potrebujem, ti bliká na pláne."
+ },
+ "aeae43f9": {
+  "text": "Choď na pracovisko triedenia a vezmi ručný detektor. Pracovisko, kde ťa potrebujem, ti bliká na pláne.",
+  "speak": "Choď na pracovisko triedenia a vezmi ručný detektor. Pracovisko, kde ťa potrebujem, ti bliká na pláne."
+ },
+ "34ea8c28": {
+  "text": "Choď k horúcej komore. Pracovisko, kde ťa potrebujem, ti bliká na pláne.",
+  "speak": "Choď k horúcej komore. Pracovisko, kde ťa potrebujem, ti bliká na pláne."
+ },
+ "290b7dae": {
+  "text": "Choď do expedície k analyzátoru aktivity. Pracovisko, kde ťa potrebujem, ti bliká na pláne.",
+  "speak": "Choď do expedície k analyzátoru aktivity. Pracovisko, kde ťa potrebujem, ti bliká na pláne."
+ },
+ "30001052": {
+  "text": "Konfigurátor je zapnutý. Ostatné pracoviská majú vlastný terminál, tak ho nosiť netreba.",
+  "speak": "Konfigurátor je zapnutý. Ostatné pracoviská majú vlastný terminál, tak ho nosiť netreba."
+ },
+ "a0dbe31d": {
+  "text": "Teraz ťa potrebujem pri: Jadrový konfigurátor.",
+  "speak": "Teraz ťa potrebujem pri: Jadrový konfigurátor."
+ },
+ "7dd26c73": {
+  "text": "Ručný detektor leží v nabíjačke. Tienený sklad aj bežný regál sú zamknuté, robot ich otvorí sám.",
+  "speak": "Ručný detektor leží v nabíjačke. Tienený sklad aj bežný regál sú zamknuté, robot ich otvorí sám."
+ },
+ "c9508cbc": {
+  "text": "Teraz ťa potrebujem pri: Triedenie · ručný detektor.",
+  "speak": "Teraz ťa potrebujem pri: Triedenie, ručný detektor."
+ },
+ "da3844fe": {
+  "text": "Za olovnatým sklom je tma. Manipulátory sú zaparkované.",
+  "speak": "Za olovnatým sklom je tma. Manipulátory sú zaparkované."
+ },
+ "2e0469a1": {
+  "text": "Teraz ťa potrebujem pri: Horúca komora.",
+  "speak": "Teraz ťa potrebujem pri: Horúca komora."
+ },
+ "1c7abb48": {
+  "text": "Na stole sú prázdne sprievodné listy. Prepravný kontajner čaká na zásielku.",
+  "speak": "Na stole sú prázdne sprievodné listy. Prepravný kontajner čaká na zásielku."
+ },
+ "c96758d4": {
+  "text": "Teraz ťa potrebujem pri: Expedícia · analyzátor aktivity.",
+  "speak": "Teraz ťa potrebujem pri: Expedícia, analyzátor aktivity."
+ },
+ "8af66472": {
+  "text": "Denník zmeny je otvorený. Zapisuje sa doň vždy po dokončení úlohy.",
+  "speak": "Denník zmeny je otvorený. Zapisuje sa doň vždy po dokončení úlohy."
+ },
+ "a17e990b": {
+  "text": "Teraz ťa potrebujem pri: Pult zmeny · denník.",
+  "speak": "Teraz ťa potrebujem pri: Pult zmeny, denník."
+ },
+ "66cbac1e": {
+  "text": "Vonku stále leje. Kuriér z nemocnice príde o siedmej.",
+  "speak": "Vonku stále leje. Kuriér z nemocnice príde o siedmej."
+ },
+ "7b619f62": {
+  "text": "Teraz ťa potrebujem pri: Vchod · výdaj zásielok.",
+  "speak": "Teraz ťa potrebujem pri: Vchod, výdaj zásielok."
+ },
+ "b0c11f66": {
+  "text": "Pracovisko ťa počká. Keď sa vrátiš, pokračuješ tam, kde si prestal(a).",
+  "speak": "Pracovisko ťa počká. Keď sa vrátiš, pokračuješ tam, kde si prestal(a)."
+ },
+ "40c4f669": {
+  "text": "Hotovo, výborne. Zastav sa pri pulte zmeny a zapíš to do denníka, kým to máš v hlave.",
+  "speak": "Hotovo, výborne. Zastav sa pri pulte zmeny a zapíš to do denníka, kým to máš v hlave."
+ },
+ "4b001320": {
+  "text": "Zvyšok noci už prebehol pokojne. Je takmer sedem a kuriér z nemocnice čaká pri vchode. Odovzdaj mu zásielku aj sprievodný list.",
+  "speak": "Zvyšok noci už prebehol pokojne. Je takmer sedem a kuriér z nemocnice čaká pri vchode. Odovzdaj mu zásielku aj sprievodný list."
+ },
+ "e597081e": {
+  "text": "Do personálneho hodnotenia som ti napísala: pracuje presne, samostatne a o pomoc žiada, len keď je to naozaj potrebné. Navrhujem ťa na samostatnú nočnú službu. Pri ďalšej búrke môžem pokojne ostať doma.",
+  "speak": "Do personálneho hodnotenia som ti napísala: pracuje presne, samostatne a o pomoc žiada, len keď je to naozaj potrebné. Navrhujem ťa na samostatnú nočnú službu. Pri ďalšej búrke môžem pokojne ostať doma."
+ },
+ "d43048b0": {
+  "text": "Pár vecí sme preberali po telefóne, ale v papieroch, ktoré odišli do nemocnice, nebola ani jedna chyba. Ešte jedna-dve zmeny a konfigurátor budeš ovládať lepšie ako ja.",
+  "speak": "Pár vecí sme preberali po telefóne, ale v papieroch, ktoré odišli do nemocnice, nebola ani jedna chyba. Ešte jedna-dve zmeny a konfigurátor budeš ovládať lepšie ako ja."
+ },
+ "75dcece8": {
+  "text": "Headset bol dnes poriadne horúci, ale zásielka odišla včas a správne. Na ďalších dvoch nočných pôjdeš ešte so skúseným kolegom. Pred nimi si prejdi svoj denník zmeny, je v ňom všetko podstatné.",
+  "speak": "Headset bol dnes poriadne horúci, ale zásielka odišla včas a správne. Na ďalších dvoch nočných pôjdeš ešte so skúseným kolegom. Pred nimi si prejdi svoj denník zmeny, je v ňom všetko podstatné."
+ },
+ "119697a0": {
+  "text": "Bola to ťažká noc a zvládli sme ju spolu. Pacienti dostali, čo potrebovali, a to je najdôležitejšie. Budúci týždeň si sadneme ku konfigurátoru a prejdeme si všetko ešte raz pomaly, bez búrky a bez kuriéra za dverami.",
+  "speak": "Bola to ťažká noc a zvládli sme ju spolu. Pacienti dostali, čo potrebovali, a to je najdôležitejšie. Budúci týždeň si sadneme ku konfigurátoru a prejdeme si všetko ešte raz pomaly, bez búrky a bez kuriéra za dverami."
+ }
+}
