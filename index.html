@@ -1506,7 +1506,11 @@ function epilogue(){
       <p style="margin:6px 0 10px">Všetko, čo si sa počas zmeny naučil(a), prehľadne v študijných poznámkach.</p>
       <div class="endbtns" style="margin-top:0"><button class="primary" onclick="downloadNotes()">⬇ Stiahnuť študijné poznámky</button><button onclick="printNotes()">🖨 Uložiť ako PDF</button></div></div>
     ${teacherHTML(REC)}
-    <div class="endbtns"><button class="primary" onclick="downloadTeacher()">⬇ Stiahnuť spätnú väzbu pre učiteľa</button><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUcxznpu50yGcKW51RiE-a4Zvm3f0OpBm5-WykIbEVVUNlpVVTY1SEpPUkpUTFhUTFZIMlBZUVJPQi4u" target="_blank" rel="noopener"><button>📝 Dotazník o hre</button></a><button onclick="location.reload()">Začať zmenu odznova</button></div>`;
+    <div class="endbtns"><button class="primary" onclick="downloadTeacher()">⬇ Stiahnuť spätnú väzbu pre učiteľa</button></div>
+    <div class="card" style="margin-top:18px;background:var(--panel2);border-color:var(--accent)"><b>📝 Dotazník o hre</b>
+      <p style="margin:6px 0 10px">Prosím, vyplň krátky dotazník, aby sme mohli vylepšiť hru. Je anonymný a zaberie asi 2 minúty.</p>
+      <div class="endbtns" style="margin-top:0"><a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=jUcxznpu50yGcKW51RiE-a4Zvm3f0OpBm5-WykIbEVVUNlpVVTY1SEpPUkpUTFhUTFZIMlBZUVJPQi4u" target="_blank" rel="noopener"><button class="primary">Vyplniť dotazník</button></a></div></div>
+    <div class="endbtns" style="margin-top:28px"><button onclick="location.reload()">Začať zmenu odznova</button></div>`;
   $("sumBox").innerHTML=nb($("sumBox").innerHTML);
   if(!REC.done){ REC.done=true; REC.end=Date.now(); REC.grade=G.stamp; saveRec();
     try{ const H=JSON.parse(localStorage.getItem(HIST_KEY)||"[]"); H.push(REC); localStorage.setItem(HIST_KEY,JSON.stringify(H.slice(-30))); }catch(e){} }
