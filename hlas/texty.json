@@ -39,41 +39,41 @@
   "text": "Toto sú objednávky, ktoré čakajú od večera. Pri každej zadaj do konfigurátora zloženie jadra a odošli ho robotovi. Poradie je na tebe. Keď si nebudeš istý(á), zavolaj mi.",
   "speak": "Toto sú objednávky, ktoré čakajú od večera. Pri každej zadaj do konfigurátora zloženie jadra a odošli ho robotovi. Poradie je na tebe. Keď si nebudeš istý(á), zavolaj mi."
  },
- "56be9272": {
-  "text": "Pozri sa na štítok. Číslo dole je Z, teda počet protónov.",
-  "speak": "Pozri sa na štítok. Číslo dole je Z, teda počet protónov."
+ "ab282a29": {
+  "text": "Štítok má dve čísla. Spomeň si z kalibrácie, ktoré z nich je Z a ktoré A.",
+  "speak": "Štítok má dve čísla. Spomeň si z kalibrácie, ktoré z nich je Z a ktoré A."
  },
- "c1f77912": {
-  "text": "Číslo hore je A. Neutróny si dopočítaš: N = A − Z.",
-  "speak": "Číslo hore je A. Neutróny si dopočítaš: N rovná sa A mínus Z."
+ "4324099b": {
+  "text": "Dolné číslo 6 je Z, teda počet protónov. Horné číslo 14 je A. Ako z A a Z dostaneš počet neutrónov?",
+  "speak": "Dolné číslo 6 je Z, teda počet protónov. Horné číslo 14 je A. Ako z A a Z dostaneš počet neutrónov?"
  },
  "1db25c97": {
   "text": "6 protónov a 14 − 6 = 8 neutrónov.",
   "speak": "6 protónov a 14 mínus 6 rovná sa 8 neutrónov."
  },
- "f9ecb8f2": {
-  "text": "Koľko protónov má kyslík? Pridávaj protóny, kým konfigurátor neukáže O.",
-  "speak": "Koľko protónov má kyslík? Pridávaj protóny, kým konfigurátor neukáže O."
+ "5f72122f": {
+  "text": "Prvok určuje počet protónov. Pridávaj protóny, kým konfigurátor neukáže značku O.",
+  "speak": "Prvok určuje počet protónov. Pridávaj protóny, kým konfigurátor neukáže značku O."
  },
- "79cad781": {
-  "text": "Kyslík má Z = 8. Číslo 18 v názve je nukleónové číslo A.",
-  "speak": "Kyslík má Z rovná sa 8. Číslo 18 v názve je nukleónové číslo A."
+ "91257655": {
+  "text": "Kyslík má Z = 8. Číslo 18 v názve je nukleónové číslo A. Koľko neutrónov chýba do 18?",
+  "speak": "Kyslík má Z rovná sa 8. Číslo 18 v názve je nukleónové číslo A. Koľko neutrónov chýba do 18?"
  },
- "5346ad58": {
-  "text": "8 protónov a 10 neutrónov.",
-  "speak": "8 protónov a 10 neutrónov."
+ "5e1b074e": {
+  "text": "8 protónov a 18 − 8 = 10 neutrónov.",
+  "speak": "8 protónov a 18 mínus 8 rovná sa 10 neutrónov."
  },
- "ba177539": {
-  "text": "Zapíš si to ako rovnice: Z + N = 23 a N = Z + 1.",
-  "speak": "Zapíš si to ako rovnice: Z plus N rovná sa 23 a N rovná sa Z plus 1."
+ "fcc7cab0": {
+  "text": "Z poškodeného štítku máš dve informácie. Skús každú zapísať ako jednu rovnicu pre Z a N.",
+  "speak": "Z poškodeného štítku máš dve informácie. Skús každú zapísať ako jednu rovnicu pre Z a N."
  },
- "7279084a": {
-  "text": "Dosaď druhú do prvej: Z + (Z + 1) = 23, takže 2Z = 22.",
-  "speak": "Dosaď druhú do prvej: Z plus (Z plus 1) rovná sa 23, takže 2Z rovná sa 22."
+ "f830a4d6": {
+  "text": "Z + N = 23 a N = Z + 1. Keď druhú dosadíš do prvej, dostaneš Z + (Z + 1) = 23. Koľko je Z?",
+  "speak": "Z plus N rovná sa 23 a N rovná sa Z plus 1. Keď druhú dosadíš do prvej, dostaneš Z plus (Z plus 1) rovná sa 23. Koľko je Z?"
  },
- "9a4ce280": {
-  "text": "Z = 11, to je sodík. N = 12.",
-  "speak": "Z rovná sa 11, to je sodík. N rovná sa 12."
+ "bb6ae110": {
+  "text": "2Z = 22, takže Z = 11, to je sodík. N = 12.",
+  "speak": "2Z rovná sa 22, takže Z rovná sa 11, to je sodík. N rovná sa 12."
  },
  "457e3b49": {
   "text": "Výborne, robot už vidí všetky tri vzorky. Kým pôjdeme ďalej, zapíš do denníka zmeny, čo sme si ukázali. Ráno to bude čítať denná zmena.",
@@ -127,77 +127,77 @@
   "text": "Detektor odlož. Pri tienenom sklade by kvôli žiareniu uložených vzoriek cvakal stále a nič by si nenameral(a). Do mapy som ti nahrala záznam z archívu: všetky stabilné jadrá týchto prvkov. Pri každej vzorke rozhodni, kam ju má robot odviezť. Ak je rádioaktívna, napíš do protokolu aj prečo. Konfigurátor ti ukáže, kde vzorka leží na mape.",
   "speak": "Detektor odlož. Pri tienenom sklade by kvôli žiareniu uložených vzoriek cvakal stále a nič by si nenameral(a). Do mapy som ti nahrala záznam z archívu: všetky stabilné jadrá týchto prvkov. Pri každej vzorke rozhodni, kam ju má robot odviezť. Ak je rádioaktívna, napíš do protokolu aj prečo. Konfigurátor ti ukáže, kde vzorka leží na mape."
  },
- "43cf4410": {
-  "text": "Zadaj ju do konfigurátora a pozri sa, kde ležia stabilné sodíky na mape.",
-  "speak": "Zadaj ju do konfigurátora a pozri sa, kde ležia stabilné sodíky na mape."
+ "e3cb1736": {
+  "text": "Rozhoduje počet neutrónov. Porovnaj vzorku so stabilnými izotopmi toho istého prvku, na mape sú to zelené štvorčeky archívu.",
+  "speak": "Rozhoduje počet neutrónov. Porovnaj vzorku so stabilnými izotopmi toho istého prvku, na mape sú to zelené štvorčeky archívu."
  },
- "791db0e6": {
-  "text": "Sodík má jediný stabilný izotop, a to s 12 neutrónmi. Koľko ich má táto vzorka?",
-  "speak": "Sodík má jediný stabilný izotop, a to s 12 neutrónmi. Koľko ich má táto vzorka?"
+ "b89dc23b": {
+  "text": "Vzorka má 24 − 11 = 13 neutrónov. Stabilný sodík je len jeden, s 12 neutrónmi. Má táto vzorka viac, alebo menej?",
+  "speak": "Vzorka má 24 mínus 11 rovná sa 13 neutrónov. Stabilný sodík je len jeden, s 12 neutrónmi. Má táto vzorka viac, alebo menej?"
  },
- "314f9117": {
-  "text": "13 neutrónov, teda o jeden viac, ako má stabilný sodík. Patrí do tieneného skladu, má priveľa neutrónov.",
-  "speak": "13 neutrónov, teda o jeden viac, ako má stabilný sodík. Patrí do tieneného skladu, má priveľa neutrónov."
+ "96c16fb0": {
+  "text": "13 neutrónov je o jeden viac, ako má stabilný sodík. Patrí do tieneného skladu, má priveľa neutrónov.",
+  "speak": "13 neutrónov je o jeden viac, ako má stabilný sodík. Patrí do tieneného skladu, má priveľa neutrónov."
  },
- "ee4d7131": {
-  "text": "Rovnaké A ako vzorka 1, ale je to iný prvok. Zadaj ju a pozri na mapu.",
-  "speak": "Rovnaké A ako vzorka 1, ale je to iný prvok. Zadaj ju a pozri na mapu."
+ "199157cd": {
+  "text": "Rovnaké A ako vzorka 1 ešte neznamená rovnaký osud. Pri ľahkých jadrách sú stabilné tie, ktoré majú približne rovnako protónov a neutrónov.",
+  "speak": "Rovnaké A ako vzorka 1 ešte neznamená rovnaký osud. Pri ľahkých jadrách sú stabilné tie, ktoré majú približne rovnako protónov a neutrónov."
  },
- "e2be6849": {
-  "text": "Horčík má Z = 12. Koľko má neutrónov a svieti na tom mieste zelený štvorček?",
-  "speak": "Horčík má Z rovná sa 12. Koľko má neutrónov a svieti na tom mieste zelený štvorček?"
+ "f76180c9": {
+  "text": "Horčík má Z = 12, takže N = 24 − 12 = 12. Svieti na mieste Z = 12, N = 12 zelený štvorček archívu?",
+  "speak": "Horčík má Z rovná sa 12, takže N rovná sa 24 mínus 12 rovná sa 12. Svieti na mieste Z rovná sa 12, N rovná sa 12 zelený štvorček archívu?"
  },
- "1eb93829": {
-  "text": "12 neutrónov, to je stabilný izotop. Patrí na bežný regál.",
-  "speak": "12 neutrónov, to je stabilný izotop. Patrí na bežný regál."
+ "aa63f6bb": {
+  "text": "Áno, horčík-24 je stabilný. Patrí na bežný regál.",
+  "speak": "Áno, horčík 24 je stabilný. Patrí na bežný regál."
  },
- "bda0876b": {
-  "text": "Fosfor má jediný stabilný izotop. Nájdi ho na mape.",
-  "speak": "Fosfor má jediný stabilný izotop. Nájdi ho na mape."
+ "33022652": {
+  "text": "Aj tu rozhoduje porovnanie so stabilnými izotopmi. Nájdi fosfor na mape a pozri, koľko neutrónov majú jeho zelené štvorčeky.",
+  "speak": "Aj tu rozhoduje porovnanie so stabilnými izotopmi. Nájdi fosfor na mape a pozri, koľko neutrónov majú jeho zelené štvorčeky."
  },
- "94c335cb": {
-  "text": "Stabilný fosfor má 16 neutrónov. Táto vzorka má 32 − 15 = ?",
-  "speak": "Stabilný fosfor má 16 neutrónov. Táto vzorka má 32 mínus 15 rovná sa koľko?"
+ "bb5a4a7f": {
+  "text": "Fosfor má jediný stabilný izotop, a to so 16 neutrónmi. Vzorka má 32 − 15 neutrónov. Koľko to je a je to viac, alebo menej?",
+  "speak": "Fosfor má jediný stabilný izotop, a to so 16 neutrónmi. Vzorka má 32 mínus 15 neutrónov. Koľko to je a je to viac, alebo menej?"
  },
  "412c5c6c": {
   "text": "17 neutrónov, teda jeden navyše. Patrí do tieneného skladu, má priveľa neutrónov.",
   "speak": "17 neutrónov, teda jeden navyše. Patrí do tieneného skladu, má priveľa neutrónov."
  },
- "914f1eac": {
-  "text": "Zadaj ju a pozri sa, či na jej mieste svieti archívny zelený štvorček.",
-  "speak": "Zadaj ju a pozri sa, či na jej mieste svieti archívny zelený štvorček."
+ "8d824c76": {
+  "text": "Ľahké stabilné jadrá mávajú približne rovnako protónov ako neutrónov. Najprv zisti, koľko neutrónov má táto vzorka.",
+  "speak": "Ľahké stabilné jadrá mávajú približne rovnako protónov ako neutrónov. Najprv zisti, koľko neutrónov má táto vzorka."
  },
- "12306729": {
-  "text": "Síra má Z = 16, takže N = 32 − 16 = 16. Pozri sa na mapu, či je na tom mieste archívny zelený štvorček.",
-  "speak": "Síra má Z rovná sa 16, takže N rovná sa 32 mínus 16 rovná sa 16. Pozri sa na mapu, či je na tom mieste archívny zelený štvorček."
+ "0783316b": {
+  "text": "Síra má Z = 16, takže N = 32 − 16 = 16. Svieti na mieste Z = 16, N = 16 zelený štvorček archívu?",
+  "speak": "Síra má Z rovná sa 16, takže N rovná sa 32 mínus 16 rovná sa 16. Svieti na mieste Z rovná sa 16, N rovná sa 16 zelený štvorček archívu?"
  },
- "bdc8ae18": {
-  "text": "Je stabilná, patrí na bežný regál.",
-  "speak": "Je stabilná, patrí na bežný regál."
+ "f5df6f07": {
+  "text": "Áno, síra-32 je stabilná. Patrí na bežný regál.",
+  "speak": "Áno, síra 32 je stabilná. Patrí na bežný regál."
  },
- "08dab12f": {
-  "text": "Stabilné izotopy kyslíka majú 8 až 10 neutrónov.",
-  "speak": "Stabilné izotopy kyslíka majú 8 až 10 neutrónov."
+ "88923ffb": {
+  "text": "Jadro nemusí byť rádioaktívne len preto, že má neutrónov priveľa. Rovnako vadí, keď ich má primálo.",
+  "speak": "Jadro nemusí byť rádioaktívne len preto, že má neutrónov priveľa. Rovnako vadí, keď ich má primálo."
  },
- "0094d82e": {
-  "text": "15 − 8 = 7 neutrónov. Je to viac, alebo menej, ako majú stabilné izotopy?",
-  "speak": "15 mínus 8 rovná sa 7 neutrónov. Je to viac, alebo menej, ako majú stabilné izotopy?"
+ "11c7408e": {
+  "text": "Vzorka má 15 − 8 = 7 neutrónov. Stabilné izotopy kyslíka majú 8 až 10 neutrónov. Je 7 viac, alebo menej?",
+  "speak": "Vzorka má 15 mínus 8 rovná sa 7 neutrónov. Stabilné izotopy kyslíka majú 8 až 10 neutrónov. Je 7 viac, alebo menej?"
  },
- "e4a72d75": {
-  "text": "Má menej neutrónov ako stabilné izotopy. Patrí do tieneného skladu, má primálo neutrónov.",
-  "speak": "Má menej neutrónov ako stabilné izotopy. Patrí do tieneného skladu, má primálo neutrónov."
+ "c01caa09": {
+  "text": "7 neutrónov je menej, ako má ktorýkoľvek stabilný kyslík. Patrí do tieneného skladu, má primálo neutrónov.",
+  "speak": "7 neutrónov je menej, ako má ktorýkoľvek stabilný kyslík. Patrí do tieneného skladu, má primálo neutrónov."
  },
- "32fed3c9": {
-  "text": "Rovnaké A ako vzorka 5. Zadaj ju a pozri na mapu.",
-  "speak": "Rovnaké A ako vzorka 5. Zadaj ju a pozri na mapu."
+ "cca044d9": {
+  "text": "Rovnaké A ako vzorka 5, ale iný prvok. S iným počtom protónov sú stabilné aj iné počty neutrónov.",
+  "speak": "Rovnaké A ako vzorka 5, ale iný prvok. S iným počtom protónov sú stabilné aj iné počty neutrónov."
  },
- "1b140f34": {
-  "text": "Dusík má Z = 7. Koľko neutrónov má táto vzorka? Porovnaj to so zelenými štvorčekmi dusíka na mape.",
-  "speak": "Dusík má Z rovná sa 7. Koľko neutrónov má táto vzorka? Porovnaj to so zelenými štvorčekmi dusíka na mape."
+ "1c519237": {
+  "text": "Dusík má Z = 7, takže N = 15 − 7 = 8. Svieti na mieste Z = 7, N = 8 zelený štvorček archívu?",
+  "speak": "Dusík má Z rovná sa 7, takže N rovná sa 15 mínus 7 rovná sa 8. Svieti na mieste Z rovná sa 7, N rovná sa 8 zelený štvorček archívu?"
  },
- "a53e6b14": {
-  "text": "Je stabilný, patrí na bežný regál.",
-  "speak": "Je stabilný, patrí na bežný regál."
+ "7f6e0d2d": {
+  "text": "Áno, dusík-15 je stabilný. Patrí na bežný regál.",
+  "speak": "Áno, dusík 15 je stabilný. Patrí na bežný regál."
  },
  "c0f32edb": {
   "text": "Skvelé, všetko rádioaktívne je za olovom. Zapíš do denníka, čo si zistil(a), a potom poď, mám pre teba ďalšiu prácu.",
@@ -259,53 +259,53 @@
   "text": "Tu je protokol. Vzorka, na ktorej práve pracuješ, sa do konfigurátora načíta sama. Inú si zobrazíš tlačidlom pri nej. Uprav jadro na správny výsledok a zapíš ho. Pri jednej analyzátor typ premeny neurčil, ten musíš určiť sám (sama).",
   "speak": "Tu je protokol. Vzorka, na ktorej práve pracuješ, sa do konfigurátora načíta sama. Inú si zobrazíš tlačidlom pri nej. Uprav jadro na správny výsledok a zapíš ho. Pri jednej analyzátor typ premeny neurčil, ten musíš určiť sám (sama)."
  },
- "f6e9913d": {
-  "text": "α: Z klesne o 2, A o 4.",
-  "speak": "alfa: Z klesne o 2, A o 4."
+ "0c5fa096": {
+  "text": "Spomeň si, čo pri premene α z jadra vyletí: celé jadro hélia.",
+  "speak": "Spomeň si, čo pri premene alfa z jadra vyletí: celé jadro hélia."
  },
- "f8140dd4": {
-  "text": "Z = 88 − 2 = 86. To je radón, a ten je plyn. Preto musí byť ampulka zatavená.",
-  "speak": "Z rovná sa 88 mínus 2 rovná sa 86. To je radón, a ten je plyn. Preto musí byť ampulka zatavená."
+ "afdc8791": {
+  "text": "Jadro hélia sú 2 protóny a 2 neutróny. O koľko teda klesne Z z 88 a N zo 138?",
+  "speak": "Jadro hélia sú 2 protóny a 2 neutróny. O koľko teda klesne Z z 88 a N zo 138?"
  },
- "72fef75a": {
-  "text": "86 protónov a 138 − 2 = 136 neutrónov.",
-  "speak": "86 protónov a 138 mínus 2 rovná sa 136 neutrónov."
+ "e48626b4": {
+  "text": "86 protónov a 136 neutrónov, to je radón-222. Je to plyn, preto musí byť ampulka zatavená.",
+  "speak": "86 protónov a 136 neutrónov, to je radón 222. Je to plyn, preto musí byť ampulka zatavená."
  },
- "5109c65e": {
-  "text": "Jadro s priveľa neutrónmi sa premieňa tak, aby neutrónov ubudlo. Spomeň si na sodík-24.",
-  "speak": "Jadro s priveľa neutrónmi sa premieňa tak, aby neutrónov ubudlo. Spomeň si na sodík 24."
+ "3a8b1a65": {
+  "text": "Jadro má priveľa neutrónov, takže sa premieňa tak, aby neutrónov ubudlo. Spomeň si na sodík-24.",
+  "speak": "Jadro má priveľa neutrónov, takže sa premieňa tak, aby neutrónov ubudlo. Spomeň si na sodík 24."
  },
- "a11a14a7": {
-  "text": "Hľadáš premenu, pri ktorej sa jeden neutrón zmení na protón. Pri ktorej premene z jadra vyletí elektrón?",
-  "speak": "Hľadáš premenu, pri ktorej sa jeden neutrón zmení na protón. Pri ktorej premene z jadra vyletí elektrón?"
+ "978db4f2": {
+  "text": "Porovnaj možnosti: α zoberie 2 protóny aj 2 neutróny, β⁺ mení protón na neutrón. Ktorá premena mení neutrón na protón?",
+  "speak": "Porovnaj možnosti: alfa zoberie 2 protóny aj 2 neutróny, beta plus mení protón na neutrón. Ktorá premena mení neutrón na protón?"
  },
- "62484bb0": {
-  "text": "Je to β⁻. Produkt je síra-32 so 16 protónmi a 16 neutrónmi, a tá je stabilná.",
-  "speak": "Je to beta mínus. Produkt je síra 32 so 16 protónmi a 16 neutrónmi, a tá je stabilná."
+ "4f521de8": {
+  "text": "Je to β⁻. Neutrón sa zmení na protón a z jadra vyletí elektrón. Produkt je stabilná síra-32 so 16 protónmi a 16 neutrónmi.",
+  "speak": "Je to beta mínus. Neutrón sa zmení na protón a z jadra vyletí elektrón. Produkt je stabilná síra 32 so 16 protónmi a 16 neutrónmi."
  },
- "75fa6c2b": {
-  "text": "β⁻: jeden neutrón sa mení na protón. Ako sa teda zmení počet protónov a neutrónov?",
-  "speak": "beta mínus: jeden neutrón sa mení na protón. Ako sa teda zmení počet protónov a neutrónov?"
+ "d9f6a251": {
+  "text": "Pri premene β⁻ sa jedna častica v jadre zmení na inú. Ktorá na ktorú?",
+  "speak": "Pri premene beta mínus sa jedna častica v jadre zmení na inú. Ktorá na ktorú?"
  },
- "3e10fbeb": {
-  "text": "Protónov pribudne jeden, neutrónov jeden ubudne. A ostáva 99.",
-  "speak": "Protónov pribudne jeden, neutrónov jeden ubudne. A ostáva 99."
+ "c992aede": {
+  "text": "Neutrón sa zmení na protón: protónov pribudne jeden, neutrónov jeden ubudne a A zostáva 99. Koľko to bude zo 42 protónov a 57 neutrónov?",
+  "speak": "Neutrón sa zmení na protón: protónov pribudne jeden, neutrónov jeden ubudne a A zostáva 99. Koľko to bude zo 42 protónov a 57 neutrónov?"
  },
  "b3667773": {
   "text": "43 protónov a 56 neutrónov je technécium-99, vo vzbudenom stave teda technécium-99m.",
   "speak": "43 protónov a 56 neutrónov je technécium 99, vo vzbudenom stave teda technécium 99 em."
  },
- "9ebc6514": {
-  "text": "Postupuj odzadu. Pri β⁻ sa Z zväčší o 1, pôvodné jadro malo teda o protón menej.",
-  "speak": "Postupuj odzadu. Pri beta mínus sa Z zväčší o 1, pôvodné jadro malo teda o protón menej."
+ "3e542b78": {
+  "text": "Postupuj odzadu: dusík je produkt a ty hľadáš jadro, ktoré tu bolo pred premenou β⁻.",
+  "speak": "Postupuj odzadu: dusík je produkt a ty hľadáš jadro, ktoré tu bolo pred premenou beta mínus."
  },
- "79f29e60": {
-  "text": "A sa pri β⁻ nemení. Pôvodné jadro má tiež 14 nukleónov.",
-  "speak": "A sa pri beta mínus nemení. Pôvodné jadro má tiež 14 nukleónov."
+ "c4000a3e": {
+  "text": "Pri β⁻ sa Z zväčší o 1 a A sa nemení. Pôvodné jadro malo teda o protón menej a tiež 14 nukleónov. Ktoré to je?",
+  "speak": "Pri beta mínus sa Z zväčší o 1 a A sa nemení. Pôvodné jadro malo teda o protón menej a tiež 14 nukleónov. Ktoré to je?"
  },
- "b0ca5594": {
-  "text": "Z = 6, A = 14: uhlík-14. Je to ich vlastná vzorka z prvej objednávky.",
-  "speak": "Z rovná sa 6, A rovná sa 14: uhlík 14. Je to ich vlastná vzorka z prvej objednávky."
+ "448a02b4": {
+  "text": "Z = 6, A = 14: uhlík-14 so 6 protónmi a 8 neutrónmi. Je to ich vlastná vzorka z prvej objednávky.",
+  "speak": "Z rovná sa 6, A rovná sa 14: uhlík 14 so 6 protónmi a 8 neutrónmi. Je to ich vlastná vzorka z prvej objednávky."
  },
  "d3267049": {
   "text": "Perfektné. Generátor funguje a technécium vzniká. Zapíš to do denníka. Potom je tu ešte jedna vec, ktorá ma trápi.",
@@ -343,45 +343,45 @@
   "text": "Správne, za jeden polčas ubudne polovica. Ďalšia otázka.",
   "speak": "Správne, za jeden polčas ubudne polovica. Ďalšia otázka."
  },
- "89819db8": {
-  "text": "Od 01:00 do 07:00 je 6 hodín.",
-  "speak": "Od 01:00 do 07:00 je 6 hodín."
+ "213adcfa": {
+  "text": "Najprv zisti, koľko času uplynie, a porovnaj to s polčasom technécia, asi 6 h.",
+  "speak": "Najprv zisti, koľko času uplynie, a porovnaj to s polčasom technécia, asi 6 hodín."
  },
- "7afccb71": {
-  "text": "6 hodín je presne jeden polčas.",
-  "speak": "6 hodín je presne jeden polčas."
+ "096f8b92": {
+  "text": "Od 01:00 do 07:00 je 6 hodín, to je presne jeden polčas. Čo sa za jeden polčas stane s aktivitou?",
+  "speak": "Od 01:00 do 07:00 je 6 hodín, to je presne jeden polčas. Čo sa za jeden polčas stane s aktivitou?"
  },
- "0aac81cc": {
-  "text": "80 : 2 = 40 GBq.",
-  "speak": "80 delené 2 rovná sa 40 gigabecquerelov."
+ "06e148b8": {
+  "text": "Za jeden polčas klesne aktivita na polovicu: 80 : 2 = 40 GBq.",
+  "speak": "Za jeden polčas klesne aktivita na polovicu: 80 delené 2 rovná sa 40 gigabecquerelov."
  },
  "555f9d49": {
   "text": "Áno. 80 → 40 → 20. Nemocnica to rada počuje.",
   "speak": "Áno. 80, 40, 20. Nemocnica to rada počuje."
  },
- "01adfb26": {
-  "text": "Koľko hodín je od 01:00 do 13:00?",
-  "speak": "Koľko hodín je od 01:00 do 13:00?"
+ "abd6fcb6": {
+  "text": "Rovnako ako pred chvíľou: koľko polčasov uplynie od vymytia o 01:00 do 13:00?",
+  "speak": "Rovnako ako pred chvíľou: koľko polčasov uplynie od vymytia o 01:00 do 13:00?"
  },
- "9f47aa2f": {
-  "text": "12 hodín sú dva polčasy.",
-  "speak": "12 hodín sú dva polčasy."
+ "4207167a": {
+  "text": "Od 01:00 do 13:00 je 12 hodín, teda dva polčasy. Aktivitu teda vydeľ dvomi dvakrát za sebou.",
+  "speak": "Od 01:00 do 13:00 je 12 hodín, teda dva polčasy. Aktivitu teda vydeľ dvomi dvakrát za sebou."
  },
- "11d10764": {
-  "text": "80 → 40 → 20 GBq. 20 je viac ako 15.",
-  "speak": "80, 40, 20 gigabecquerelov. 20 je viac ako 15."
+ "a99340a6": {
+  "text": "80 → 40 → 20 GBq. 20 je viac ako 15, takže zásielka to pokryje.",
+  "speak": "80, 40, 20 gigabecquerelov. 20 je viac ako 15, takže zásielka to pokryje."
  },
  "c0ad95c4": {
   "text": "Presne. 200 → 100 → 50.",
   "speak": "Presne. 200, 100, 50."
  },
- "1c6c2bf4": {
-  "text": "Od 19:00 do 07:00 je 12 hodín, teda dva polčasy.",
-  "speak": "Od 19:00 do 07:00 je 12 hodín, teda dva polčasy."
+ "beecf2fe": {
+  "text": "Tentoraz ideš v čase dozadu. Večer musí byť aktivita väčšia, lebo do rána ubudne.",
+  "speak": "Tentoraz ideš v čase dozadu. Večer musí byť aktivita väčšia, lebo do rána ubudne."
  },
- "7832e6a5": {
-  "text": "Ísť o polčas dozadu znamená aktivitu zdvojnásobiť.",
-  "speak": "Ísť o polčas dozadu znamená aktivitu zdvojnásobiť."
+ "17a7576b": {
+  "text": "Od 19:00 do 07:00 je 12 hodín, teda dva polčasy. Každý polčas dozadu znamená aktivitu zdvojnásobiť. Koľko je 50 dvakrát zdvojnásobené?",
+  "speak": "Od 19:00 do 07:00 je 12 hodín, teda dva polčasy. Každý polčas dozadu znamená aktivitu zdvojnásobiť. Koľko je 50 dvakrát zdvojnásobené?"
  },
  "11331831": {
   "text": "50 · 2 · 2 = 200 GBq.",
@@ -391,13 +391,13 @@
   "text": "Výborne. Práve preto potrebujú nemocnice dodávky každý deň.",
   "speak": "Výborne. Práve preto potrebujú nemocnice dodávky každý deň."
  },
- "2e6b8a7a": {
-  "text": "Od pondelka rána do piatka rána sú 4 dni, teda 96 hodín.",
-  "speak": "Od pondelka rána do piatka rána sú 4 dni, teda 96 hodín."
+ "1f0320df": {
+  "text": "Spočítaj, koľko polčasov uplynie od pondelka rána do piatka rána.",
+  "speak": "Spočítaj, koľko polčasov uplynie od pondelka rána do piatka rána."
  },
- "a7591429": {
-  "text": "96 : 6 = 16 polčasov. Koľko zostane, keď sa aktivita 16-krát za sebou zmenší na polovicu?",
-  "speak": "96 delené 6 rovná sa 16 polčasov. Koľko zostane, keď sa aktivita 16-krát za sebou zmenší na polovicu?"
+ "0a0d2f34": {
+  "text": "Sú to 4 dni, teda 96 hodín, a 96 : 6 = 16 polčasov. Koľko zostane, keď sa aktivita 16-krát za sebou zmenší na polovicu?",
+  "speak": "Sú to 4 dni, teda 96 hodín, a 96 delené 6 rovná sa 16 polčasov. Koľko zostane, keď sa aktivita 16-krát za sebou zmenší na polovicu?"
  },
  "c78df4c8": {
   "text": "(1/2)16 = 1/65 536, teda asi 0,0015 % pôvodnej aktivity. To je prakticky nič, správna je druhá odpoveď.",
