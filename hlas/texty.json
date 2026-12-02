@@ -19,9 +19,9 @@
   "text": "Stále vodík, však? Neutrón zmenil hmotnosť jadra, ale nie prvok. Tomuto ťažšiemu vodíku hovoríme deutérium.",
   "speak": "Stále vodík, však? Neutrón zmenil hmotnosť jadra, ale nie prvok. Tomuto ťažšiemu vodíku hovoríme deutérium."
  },
- "deb6540a": {
-  "text": "Jeden protón navyše a je to úplne iný prvok, hélium. Zapamätaj si teda: prvok určuje počet protónov Z, čiže protónové číslo.",
-  "speak": "Jeden protón navyše a je to úplne iný prvok, hélium. Zapamätaj si teda: prvok určuje počet protónov Z, čiže protónové číslo."
+ "00655838": {
+  "text": "Stačil jeden protón navyše a je to úplne iný prvok, hélium. Zapamätaj si teda: prvok určuje počet protónov Z, čiže protónové číslo.",
+  "speak": "Stačil jeden protón navyše a je to úplne iný prvok, hélium. Zapamätaj si teda: prvok určuje počet protónov Z, čiže protónové číslo."
  },
  "c76a3676": {
   "text": "Presne. A = Z + N = 2 + 2 = 4. Na štítkoch vzoriek uvidíš zápis, kde je hore A a dole Z.",
@@ -223,17 +223,17 @@
   "text": "Do komory som ti nechala vložiť polónium-210. Analyzátor zachytil časticu α. Sú to 2 protóny a 2 neutróny spolu, teda jadro hélia-4. Konfigurátor ti ukazuje pôvodné jadro. Uber z neho to, čo vyletelo.",
   "speak": "Do komory som ti nechala vložiť polónium 210. Analyzátor zachytil časticu alfa. Sú to 2 protóny a 2 neutróny spolu, teda jadro hélia 4. Konfigurátor ti ukazuje pôvodné jadro. Uber z neho to, čo vyletelo."
  },
- "53aaccba": {
-  "text": "Olovo-206. Ubudli dva protóny, takže je to iný prvok, a A kleslo o 4.",
-  "speak": "Olovo 206. Ubudli dva protóny, takže je to iný prvok, a A kleslo o 4."
+ "ce7f8023": {
+  "text": "Olovo-206. Ubudli dva protóny, takže je to iný prvok. Nukleónové číslo A kleslo o 4.",
+  "speak": "Olovo 206. Ubudli dva protóny, takže je to iný prvok. Nukleónové číslo A kleslo o 4."
  },
  "f286ad3b": {
   "text": "Teraz sodík-24 z tieneného skladu. Spomínaš si? Má o jeden neutrón viac ako stabilný sodík. Analyzátor zachytil elektrón, ide teda o premenu β⁻. Jeden neutrón v jadre sa zmenil na protón a pri tejto premene vznikol elektrón, ktorý z jadra vyletel.",
   "speak": "Teraz sodík 24 z tieneného skladu. Spomínaš si? Má o jeden neutrón viac ako stabilný sodík. Analyzátor zachytil elektrón, ide teda o premenu beta mínus. Jeden neutrón v jadre sa zmenil na protón a pri tejto premene vznikol elektrón, ktorý z jadra vyletel."
  },
- "94b788fa": {
-  "text": "Horčík-24, a ten je stabilný! Jadro sa premenou dostalo do pásu stability. Všimni si, že A sa nezmenilo: žiadny nukleón neuletel, jeden sa len premenil na iný.",
-  "speak": "Horčík 24, a ten je stabilný! Jadro sa premenou dostalo do pásu stability. Všimni si, že A sa nezmenilo: žiadny nukleón neuletel, jeden sa len premenil na iný."
+ "27e5f01d": {
+  "text": "Vznikol horčík-24 a ten je stabilný! Jadro sa premenou dostalo do pásu stability. Všimni si, že A sa nezmenilo: žiadny nukleón neuletel, jeden sa len premenil na iný.",
+  "speak": "Vznikol horčík 24 a ten je stabilný! Jadro sa premenou dostalo do pásu stability. Všimni si, že A sa nezmenilo: žiadny nukleón neuletel, jeden sa len premenil na iný."
  },
  "3f12a295": {
   "text": "A opačný prípad: kyslík-15 s primálo neutrónmi. Tu analyzátor zachytil pozitrón, teda antičasticu elektrónu s kladným nábojom. To je premena β⁺: protón sa premenil na neutrón.",

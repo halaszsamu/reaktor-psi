@@ -437,7 +437,7 @@ const $=id=>document.getElementById(id);
 /* ================= hlas Dr. Kováčovej (🔊) =================
    Nahrávky v priečinku hlas/ (súbor = hash textu). Zoznam VOICE_FILES prepisuje nastroje/generuj_hlas.py.
    Ak nahrávka chýba (dynamický text), skúsi sa slovenský hlas prehliadača. */
-const VOICE_FILES=new Set("06e148b8 06fc10f1 0783316b 096f8b92 0990c33d 09f5f8b8 0a0d2f34 0c5fa096 0de22217 11331831 119697a0 11c7408e 153e3f9f 17a7576b 1864c55f 18eae11a 199157cd 1c519237 1c7abb48 1db25c97 1f0320df 213adcfa 290b7dae 2a087aa1 2e0469a1 30001052 33022652 347eb8f9 34ea8c28 38ea415e 3a8b1a65 3e542b78 3f12a295 40c4f669 412c5c6c 4207167a 4324099b 44714134 448a02b4 457e3b49 472111fd 4a317aa1 4b001320 4f521de8 503de5be 53aaccba 555f9d49 576e521f 5e1b074e 5e47883a 5f72122f 5f77a734 60687ac9 66cbac1e 6a6daaec 6ea5776b 6ec79578 75dcece8 77b0e514 7a2ff59b 7b619f62 7d13ce92 7dd26c73 7f6e0d2d 80d10d2d 88923ffb 8af66472 8d824c76 91257655 94b788fa 96c16fb0 978db4f2 98d71591 9a5991d0 9c2bce62 9e1548ae a0dbe31d a17e990b a7d6c31a a99340a6 aa63f6bb ab282a29 abd6fcb6 aeae43f9 afdc8791 b0c11f66 b209fb23 b3667773 b71d6eee b7512e89 b78e9df0 b89dc23b bb5a4a7f bb6ae110 beecf2fe c01caa09 c0ad95c4 c0f32edb c18d6c0a c4000a3e c76a3676 c78df4c8 c9508cbc c96758d4 c992aede cca044d9 ce87d5d1 d1f3c7e4 d3267049 d43048b0 d9f6a251 da3844fe deb6540a e3cb1736 e48626b4 e597081e e6f18318 eb9fce7f ed4d86bb f286ad3b f4b080fe f5df6f07 f6fa9adf f711a58b f76180c9 f830a4d6 fb9f61e4 fcc7cab0".split(" ").filter(Boolean)); /*VOICE_FILES*/
+const VOICE_FILES=new Set("00655838 06e148b8 06fc10f1 0783316b 096f8b92 0990c33d 09f5f8b8 0a0d2f34 0c5fa096 0de22217 11331831 119697a0 11c7408e 153e3f9f 17a7576b 1864c55f 18eae11a 199157cd 1c519237 1c7abb48 1db25c97 1f0320df 213adcfa 27e5f01d 290b7dae 2a087aa1 2e0469a1 30001052 33022652 347eb8f9 34ea8c28 38ea415e 3a8b1a65 3e542b78 3f12a295 40c4f669 412c5c6c 4207167a 4324099b 44714134 448a02b4 457e3b49 472111fd 4a317aa1 4b001320 4f521de8 503de5be 555f9d49 576e521f 5e1b074e 5e47883a 5f72122f 5f77a734 60687ac9 66cbac1e 6a6daaec 6ea5776b 6ec79578 75dcece8 77b0e514 7a2ff59b 7b619f62 7d13ce92 7dd26c73 7f6e0d2d 80d10d2d 88923ffb 8af66472 8d824c76 91257655 96c16fb0 978db4f2 98d71591 9a5991d0 9c2bce62 9e1548ae a0dbe31d a17e990b a7d6c31a a99340a6 aa63f6bb ab282a29 abd6fcb6 aeae43f9 afdc8791 b0c11f66 b209fb23 b3667773 b71d6eee b7512e89 b78e9df0 b89dc23b bb5a4a7f bb6ae110 beecf2fe c01caa09 c0ad95c4 c0f32edb c18d6c0a c4000a3e c76a3676 c78df4c8 c9508cbc c96758d4 c992aede cca044d9 ce7f8023 ce87d5d1 d1f3c7e4 d3267049 d43048b0 d9f6a251 da3844fe e3cb1736 e48626b4 e597081e e6f18318 eb9fce7f ed4d86bb f286ad3b f4b080fe f5df6f07 f6fa9adf f711a58b f76180c9 f830a4d6 fb9f61e4 fcc7cab0".split(" ").filter(Boolean)); /*VOICE_FILES*/
 const SPK='<button class="spk" onclick="vSay(this)" title="Vypočuť Dr. Kováčovú" aria-label="Vypočuť Dr. Kováčovú">🔊</button>';
 const SPKB='<button class="spk big" onclick="vSay(this)" title="Vypočuť Dr. Kováčovú" aria-label="Vypočuť Dr. Kováčovú">🔊 Vypočuť</button>';
 const VOICE={a:null,btn:null,q:[],tok:0,iv:0};
@@ -527,7 +527,7 @@ const ROOMS=[
     {task:"Teraz pridaj 1 neutrón, aby jadro malo <b>1 protón a 1 neutrón</b>. Sleduj, čo konfigurátor napíše.",goal:[1,1],ok:()=>st.p===1&&st.n===1,
      done:`Stále vodík, však? Neutrón zmenil hmotnosť jadra, ale nie prvok. Tomuto ťažšiemu vodíku hovoríme <b>deutérium</b>.`},
     {task:"K deutériu pridaj 1 protón, aby jadro malo <b>2 protóny a 1 neutrón</b>.",goal:[2,1],ok:()=>st.p===2&&st.n===1,
-     done:`Jeden protón navyše a je to úplne iný prvok, <b>hélium</b>. Zapamätaj si teda: prvok určuje <b>počet protónov Z</b>, čiže protónové číslo.`},
+     done:`Stačil jeden protón navyše a je to úplne iný prvok, <b>hélium</b>. Zapamätaj si teda: prvok určuje <b>počet protónov Z</b>, čiže protónové číslo.`},
     {task:"Zadaj hélium (2 protóny) s nukleónovým číslom <b>A = 4</b>.",goal:"A",ok:()=>st.p===2&&st.n===2,
      done:`Presne. <b>A = Z + N</b> = 2 + 2 = 4. Na štítkoch vzoriek uvidíš zápis, kde je hore A a dole Z.`},
     {task:"Posledná skúška: zadaj jadro uhlíka (C má <b>6 protónov</b>) s aspoň 4 neutrónmi a skús meniť počet neutrónov. Ostane to uhlík?",goal:"A",ok:()=>st.p===6&&st.n>=4,
@@ -594,7 +594,7 @@ const ROOMS=[
   ],
   quiz:{intro:"Kým ti pošlem zoznam vzoriek, over si to na jednom príklade. Stačí v hlave, detektor netreba.",
     q:"Stabilné izotopy kyslíka majú 8 až 10 neutrónov. Aké bude jadro kyslíka so 14 neutrónmi?",
-    a:[["Stabilné, viac neutrónov drží jadro pevnejšie.","„Nie. Neutróny pomáhajú len do istej miery. Spomeň si na uhlík-14, ten mal navyše len dva.“"],
+    a:[["Stabilné, lebo viac neutrónov drží jadro pevnejšie.","„Nie. Neutróny pomáhajú len do istej miery. Spomeň si na uhlík-14, ten mal navyše len dva.“"],
        ["Rádioaktívne, má priveľa neutrónov a je mimo pásu stability.",null],
        ["Také jadro nemôže vzniknúť, kyslík má vždy 8 neutrónov.","„Pozor, vždy má 8 <b>protónov</b>. Počet neutrónov sa líši, to sú izotopy.“"]],
     next:"Otvoriť zoznam vzoriek →",
@@ -645,12 +645,12 @@ const ROOMS=[
      analyzer:`${lab(84,126)} → <b>?</b> + α`, load:[84,126], confirm:true, type:"a",
      task:"Uprav jadro v konfigurátore na to, čo zostalo, a zapíš produkt.", ok:()=>st.p===82&&st.n===124,
      wrong:()=>decayHint("a",84,126,st.p,st.n),
-     done:`Olovo-206. Ubudli dva protóny, takže je to <b>iný prvok</b>, a A kleslo o 4.`},
+     done:`Olovo-206. Ubudli dva protóny, takže je to <b>iný prvok</b>. Nukleónové číslo A kleslo o 4.`},
     {say:`Teraz sodík-24 z tieneného skladu. Spomínaš si? Má o jeden neutrón viac ako stabilný sodík. Analyzátor zachytil <b>elektrón</b>, ide teda o premenu <b>β⁻</b>. Jeden neutrón v jadre sa <b>zmenil na protón</b> a pri tejto premene vznikol elektrón, ktorý z jadra vyletel.`,
      analyzer:`${lab(11,13)} → <b>?</b> + e⁻ (β⁻)`, load:[11,13], confirm:true, type:"bm",
      task:"Zostav produkt β⁻ premeny a zapíš ho.", ok:()=>st.p===12&&st.n===12,
      wrong:()=>decayHint("bm",11,13,st.p,st.n),
-     done:`Horčík-24, a ten je stabilný! Jadro sa premenou dostalo <b>do pásu stability</b>. Všimni si, že A sa nezmenilo: žiadny nukleón neuletel, jeden sa len premenil na iný.`},
+     done:`Vznikol horčík-24 a ten je stabilný! Jadro sa premenou dostalo <b>do pásu stability</b>. Všimni si, že A sa nezmenilo: žiadny nukleón neuletel, jeden sa len premenil na iný.`},
     {say:`A opačný prípad: kyslík-15 s primálo neutrónmi. Tu analyzátor zachytil <b>pozitrón</b>, teda antičasticu elektrónu s kladným nábojom. To je premena <b>β⁺</b>: <b>protón sa premenil na neutrón</b>.`,
      analyzer:`${lab(8,7)} → <b>?</b> + e⁺ (β⁺)`, load:[8,7], confirm:true, type:"bp",
      task:"Zostav produkt β⁺ premeny.", ok:()=>st.p===7&&st.n===8,
@@ -714,7 +714,7 @@ const ROOMS=[
     {say:`Analyzátor zobrazuje ešte nepremenené jadrá ako oranžové bodky. Každá bodka zastupuje obrovské množstvo jadier, na začiatku je ich 400. Meranie je zrýchlené, takže ho stihneš sledovať.`,
      task:"Spusti meranie a zastav ho, keď bude v analyzátore približne polovica jadier (okolo 200).", sim:true,
      ok:m=>m.n>=180&&m.n<=220,
-     near:m=>m.n>220?`Zatiaľ ${m.n} jadier, stále viac ako polovica. Pokračuj v meraní.`:`Už len ${m.n}, to je menej než polovica. Nevadí, daj „Nová vzorka“ a skús to znova.`,
+     near:m=>m.n>220?`Zatiaľ zostáva ${m.n} jadier, to je stále viac ako polovica. Pokračuj v meraní.`:`Zostáva už len ${m.n} jadier, to je menej než polovica. Nevadí, daj „Nová vzorka“ a skús to znova.`,
      after:()=>{st.t1=sim.lastStop.t; st.run1=sim.lastStop.run;},
      done:()=>`Polovica jadier sa premenila za <b>${fmt(st.t1)}</b>. Zapamätaj si ten čas.`},
     {task:"Pokračuj v meraní a zastav, keď zostane polovica z tej polovice (okolo 100).", sim:true,
@@ -729,7 +729,7 @@ const ROOMS=[
   ],
   quiz:{intro:"Kým začneme písať sprievodný list, jedna kontrola.",
     q:"Vzorka s polčasom 6 hodín má na začiatku 800 miliónov nepremenených jadier. Koľko ich zostane po 12 hodinách?",
-    a:[["Žiadne, za dva polčasy sa premenia všetky.","„Nie. Za prvý polčas ubudne polovica, za druhý polovica <b>zo zvyšku</b>. Pozri sa na graf: klesá stále pomalšie a k nule sa len blíži.“"],
+    a:[["Žiadne, lebo za dva polčasy sa premenia všetky.","„Nie. Za prvý polčas ubudne polovica, za druhý polovica <b>zo zvyšku</b>. Pozri sa na graf: klesá stále pomalšie a k nule sa len blíži.“"],
        ["200 miliónov.",null],
        ["400 miliónov.","„To je po 6 hodinách, teda po jednom polčase. 12 hodín sú dva polčasy.“"]],
     next:"Otvoriť sprievodný list →"},
@@ -941,7 +941,7 @@ function labInit(){
     const g=e.target.closest(".stn");
     const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const p=pt.matrixTransform(svg.getScreenCTM().inverse());
     if(g){ const k=g.dataset.s, S=STATIONS[k];
-      if(Math.hypot(LB.x-S.a[0],LB.y-S.a[1])<48){ useStation(k); return; }
+      if(stDist(S)<48){ useStation(k); return; }
       walkTo(S.a[0],S.a[1],()=>useStation(k)); return; }
     walkTo(p.x,p.y,null);
   });
@@ -958,7 +958,10 @@ function labInit(){
 function walkTo(x,y,cb){ LB.path=findPath(LB.x,LB.y,x,y); LB.onArrive=cb;
   $("ptarget").innerHTML=LB.path.length?`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#4fd1c5" stroke-width="2" opacity=".7"/>`:"";
   if(!LB.path.length&&cb) cb(); }
-function nearStation(){ for(const k in STATIONS){const S=STATIONS[k]; if(Math.hypot(LB.x-S.a[0],LB.y-S.a[1])<40) return k;} return null; }
+/* blízko pracoviska = do 40 px od prístupového bodu ALEBO tesne pri jeho okraji (veľká horúca komora) */
+function stDist(S){ const r=S.r, dx=Math.max(r[0]-LB.x,0,LB.x-r[0]-r[2]), dy=Math.max(r[1]-LB.y,0,LB.y-r[1]-r[3]);
+  return Math.min(Math.hypot(LB.x-S.a[0],LB.y-S.a[1]), Math.hypot(dx,dy)<=PR+28?0:Infinity); }
+function nearStation(lim=40){ let best=null,bd=lim; for(const k in STATIONS){ const d=stDist(STATIONS[k]); if(d<bd){bd=d;best=k;} } return best; }
 function labLoop(t){
   const dt=Math.min(.05,(t-LB.last)/1000); LB.last=t;
   if($("sLab").classList.contains("on")&&!LB.modal&&!LB.pop){
@@ -1405,13 +1408,13 @@ function pickType(i,k){
   const T={a:"α",bm:"β⁻",bp:"β⁺",g:"γ"};
   if(k===L.type){ s.open=true; setNuc(...L.target); return lockDone(`Áno, ${T[k]}. Analyzátor dopísal produkt: ${nm(...L.target)}. Ďalšia.`); }
   s.type=null;
-  fail(i,`Analyzátor po chvíli predsa niečo zachytil a nesedí to s premenou ${T[k]}. Spomeň si: táto vzorka má <b>priveľa neutrónov</b>. Ktorá premena uberie neutrón a pridá protón?`,`zlý typ premeny pri jadre s neutrónom navyše (zvolil(a) ${T[k]} namiesto β⁻)`);
+  fail(i,`Analyzátor po chvíli predsa niečo zachytil, ale nesedí to s premenou ${T[k]}. Spomeň si: táto vzorka má <b>priveľa neutrónov</b>. Ktorá premena uberie neutrón a pridá protón?`,`zlý typ premeny pri jadre s neutrónom navyše (zvolil(a) ${T[k]} namiesto β⁻)`);
 }
 function tryDecay(i){
   const L=ROOMS[st.room].locks[i], s=st.locks[i], Z=st.p, N=st.n;
   if(L.chooseType){
     if(!s.type) return fail(i,"Najprv do protokolu vyber typ premeny.");
-    if(s.type!==L.type){ s.type=null; return fail(i,"Analyzátor po chvíli predsa niečo zachytil a nesedí to s tvojím typom premeny. Spomeň si: táto vzorka má <b>priveľa neutrónov</b>. Ktorá premena uberie neutrón a pridá protón?","zlý typ premeny"); }
+    if(s.type!==L.type){ s.type=null; return fail(i,"Analyzátor po chvíli predsa niečo zachytil, ale nesedí to s tvojím typom premeny. Spomeň si: táto vzorka má <b>priveľa neutrónov</b>. Ktorá premena uberie neutrón a pridá protón?","zlý typ premeny"); }
   }
   if(Z===L.target[0]&&N===L.target[1]){ s.open=true; s.msg=null; return lockDone("Sedí to s analyzátorom. Ďalšia."); }
   if(L.inverse){
