@@ -1044,6 +1044,15 @@ function topicStats(rec){
     o.label={ok:"✔ zvládnuté",mid:"◐ drobné zaváhania",low:"⚠ odporúčame zopakovať"}[o.level]; }
   return out;
 }
+function downloadTeacher(){
+  const css=[...document.querySelectorAll("style")].map(x=>x.textContent).join(" ");
+  const d=new Date(REC.start||Date.now()), dt=d.toLocaleDateString("sk-SK")+" "+d.toLocaleTimeString("sk-SK",{hour:"2-digit",minute:"2-digit"});
+  const page=`<!doctype html><html lang="sk"><head><meta charset="utf-8"><title>Reaktor Ψ · spätná väzba pre učiteľa</title><style>${css}
+body{padding:24px;max-width:860px;margin:0 auto}</style></head><body><h2>Reaktor Ψ · spätná väzba pre učiteľa</h2>
+<p class="muted">Záznam zo dňa ${dt}${REC.grade?` · hodnotenie ${REC.grade}`:""}</p>${teacherHTML(REC)}</body></html>`;
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([page],{type:"text/html;charset=utf-8"}));
+  a.download=`Reaktor-Psi-spatna-vazba-${d.toISOString().slice(0,10)}.html`; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
 function teacherHTML(rec){
   const S=topicStats(rec), Q=ROOMS.map(R=>R.summary.reflectShort);
   let h=`<div class="teacher"><h3>Prehľad pre učiteľa</h3>
@@ -1494,10 +1503,10 @@ function epilogue(){
       <div class="count"><b>${T.hints}</b><span>konzultácie s Dr. Kováčovou</span></div></div>
     <p class="muted">Čistý pracovný čas: ${Math.floor(T.sec/60)} min ${T.sec%60} s</p>
     <div class="card" style="margin-top:18px;background:var(--panel2)"><b>📘 Učivo na doma</b>
-      <p style="margin:6px 0 10px">Všetko, čo si sa počas zmeny naučil(a), prehľadne v študijných poznámkach (stredoškolská úroveň).</p>
-      <div class="endbtns" style="margin-top:0"><button class="primary" onclick="downloadNotes()">⬇ Stiahnuť študijné poznámky</button><button onclick="printNotes()">🖨 Vytlačiť / uložiť ako PDF</button></div></div>
+      <p style="margin:6px 0 10px">Všetko, čo si sa počas zmeny naučil(a), prehľadne v študijných poznámkach.</p>
+      <div class="endbtns" style="margin-top:0"><button class="primary" onclick="downloadNotes()">⬇ Stiahnuť študijné poznámky</button><button onclick="printNotes()">🖨 Uložiť ako PDF</button></div></div>
     ${teacherHTML(REC)}
-    <div class="endbtns"><button onclick="location.reload()">Začať zmenu odznova</button></div>`;
+    <div class="endbtns"><button class="primary" onclick="downloadTeacher()">⬇ Stiahnuť spätnú väzbu pre učiteľa</button><button onclick="location.reload()">Začať zmenu odznova</button></div>`;
   $("sumBox").innerHTML=nb($("sumBox").innerHTML);
   if(!REC.done){ REC.done=true; REC.end=Date.now(); REC.grade=G.stamp; saveRec();
     try{ const H=JSON.parse(localStorage.getItem(HIST_KEY)||"[]"); H.push(REC); localStorage.setItem(HIST_KEY,JSON.stringify(H.slice(-30))); }catch(e){} }
