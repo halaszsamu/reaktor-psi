@@ -13,6 +13,7 @@
   .opts{display:flex;flex-wrap:wrap;gap:8px}
   .opts label{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer}
   .opts label:has(input:checked){border-color:var(--accent);background:#173a3a}
+  .opts.col{flex-direction:column}.opts.col label{align-items:flex-start}.opts.col input{margin-top:5px}
   .scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin-top:4px;max-width:330px}
   textarea{width:100%;min-height:80px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-top:8px}
   textarea:focus{outline:none;border-color:var(--accent)}
@@ -45,12 +46,12 @@
     </fieldset>
 
     <fieldset><legend>2. Ktorá časť bola pre teba najťažšia?</legend>
-      <div class="opts">
-        <label><input type="radio" name="Najťažšia časť" value="Sklad vzoriek (zloženie jadra)" required>Sklad vzoriek</label>
-        <label><input type="radio" name="Najťažšia časť" value="Triedenie (stabilita)">Triedenie</label>
-        <label><input type="radio" name="Najťažšia časť" value="Horúca komora (premeny)">Horúca komora</label>
-        <label><input type="radio" name="Najťažšia časť" value="Expedícia (polčas)">Expedícia</label>
-        <label><input type="radio" name="Najťažšia časť" value="Žiadna">Žiadna</label>
+      <div class="opts col">
+        <label><input type="radio" name="Najťažšia časť" value="1. Sklad vzoriek" required><span><b>1. časť · Sklad vzoriek:</b> zostavovanie jadier v konfigurátore (protóny, neutróny, Z, N, A)</span></label>
+        <label><input type="radio" name="Najťažšia časť" value="2. Triedenie"><span><b>2. časť · Triedenie vzoriek:</b> stabilné a rádioaktívne jadrá, mapa nuklidov</span></label>
+        <label><input type="radio" name="Najťažšia časť" value="3. Horúca komora"><span><b>3. časť · Horúca komora:</b> rádioaktívne premeny α, β⁻, β⁺, γ</span></label>
+        <label><input type="radio" name="Najťažšia časť" value="4. Expedícia"><span><b>4. časť · Expedícia:</b> polčas premeny a výpočet aktivity zásielky</span></label>
+        <label><input type="radio" name="Najťažšia časť" value="Žiadna"><span>Žiadna, všetko bolo v poriadku</span></label>
       </div>
     </fieldset>
 
