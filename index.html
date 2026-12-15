@@ -63,7 +63,16 @@
   .task{margin-top:12px;padding:10px 12px;border-left:3px solid var(--warn);background:#2a2416;border-radius:6px}
   .steps{display:flex;gap:6px;margin:12px 0}
   .steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
-  .steps i.done{background:var(--accent)}
+  .steps i.done{background:var(--accent);cursor:pointer}
+  .elname small.nex{color:var(--warn);margin-top:4px;line-height:1.35}
+  .task.ok{border-left-color:var(--good);background:#1c3326}
+  .histbtn{font-size:.85rem;padding:4px 10px;margin:0 0 4px}
+  #histModal{position:fixed;inset:0;background:rgba(5,10,18,.72);display:none;align-items:center;justify-content:center;z-index:60}
+  #histModal.on{display:flex}
+  #histModal .box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;max-width:640px;width:92vw;max-height:84vh;overflow:auto;padding:16px 18px}
+  #histModal .it{border-top:1px solid var(--line);padding:10px 0;line-height:1.5}
+  #histModal .it small{color:var(--muted)}
+  #histModal .tk{color:var(--warn)} #histModal .an{color:var(--muted)} #histModal .dn{color:var(--good)}
   .quiz button{display:block;width:100%;text-align:left;margin:6px 0}
   .fb{margin-top:10px;padding:10px;border-radius:8px;display:none;line-height:1.45}
   .fb.on{display:block}.fb.good{background:#1c3326;color:var(--good)}.fb.bad{background:#3a1f22;color:var(--bad)}
@@ -259,6 +268,14 @@ const STABLE = {1:[0,1],2:[1,2],3:[3,4],4:[5],5:[5,6],6:[6,7],7:[7,8],8:[8,9,10]
 const bandZ=A=>A/(1.98+0.0155*Math.pow(A,2/3));
 const isStable=(Z,N)=>Z>0&&STABLE[Z]&&STABLE[Z].includes(N);
 const MAXP=94, MAXN=150;
+// približný rozsah známych (pozorovaných) izotopov: Z -> [Nmin, Nmax]
+const KNOWN={1:[0,6],2:[1,8],3:[1,10],4:[1,12],5:[1,16],6:[2,16],7:[3,18],8:[3,20],9:[5,22],10:[5,24],
+  11:[6,28],12:[6,28],13:[8,30],14:[8,30],15:[10,32],16:[10,33],17:[11,35],18:[11,36],19:[12,38],20:[14,40]};
+const KA=[[20,14,40],[26,19,50],[40,37,72],[50,49,88],[82,96,138],[92,122,150],[94,134,153]];
+function knownRange(Z){ if(KNOWN[Z]) return KNOWN[Z];
+  for(let i=1;i<KA.length;i++){const a=KA[i-1],b=KA[i]; if(Z<=b[0]){const t=(Z-a[0])/(b[0]-a[0]);return [Math.round(a[1]+t*(b[1]-a[1])),Math.round(a[2]+t*(b[2]-a[2]))];}}
+  return [134,153]; }
+const exists=(Z,N)=>{ if(Z<1) return true; const r=knownRange(Z); return N>=r[0]&&N<=r[1]; };
 // nezalomiteľné medzery v číslach (65 536, 5 730) a medzi číslom a jednotkou
 const nb=h=>String(h).replace(/(\d) (?=\d{3}(?!\d))/g,"$1 ").replace(/(\d) (?=(GBq|Bq|h|min|s|%|rokov|hodín|hodiny|dni|dní|polčas|neutrón|protón|nukleón|jadier|miliónov|imp)[^\wáéíóúýčďľňšťžô])/g,"$1 ").replace(/([=:·→+−×]) (?=\d)/g,"$1 ");
 const lab=(Z,N,m="")=>`<span class="lab"><sup>${Z+N}${m}</sup><sub>${Z}</sub>${EL[Z][0]}</span>`;
@@ -280,7 +297,8 @@ function render(){
     elname.innerHTML="";
   }else{
     notation.innerHTML=`<span class="ix"><span>${A}</span><span>${Z}</span></span>${EL[Z][0]}`;
-    elname.innerHTML=`${nm(Z,N)}<small>prvok určený Z = ${Z}</small>`;
+    const kr=knownRange(Z);
+    elname.innerHTML=`${nm(Z,N)}<small>prvok určený Z = ${Z}</small>`+(exists(Z,N)?"":`<small class="nex">⚠ Takéto jadro neexistuje, nukleóny by v ňom nedržali pokope. Pri Z = ${Z} poznáme jadrá s N približne od ${kr[0]} do ${kr[1]}.</small>`);
   }
   const types=[];let pp=Z,nn=N;
   for(let i=0;i<A;i++){ if(nn===0||(pp>0&&pp/(pp+nn)>=((i*7)%10)/10)){types.push("p");pp--;}else{types.push("n");nn--;} }
@@ -313,6 +331,7 @@ function lcdIdle(){ if(!st.detOn) return; lcd.className="lcd"; lcd.textContent="
 function measure(){
   const Z=st.p,N=st.n;
   if(!Z){lcd.className="lcd";lcd.textContent="žiadna vzorka";return;}
+  if(!exists(Z,N)){lcd.className="lcd";lcd.textContent="také jadro neexistuje";return;}
   const s=isStable(Z,N);
   measureBtn.disabled=true; lcd.className="lcd"; lcd.textContent="meriam…";
   clicks(s?1:28);
@@ -426,7 +445,7 @@ function simDraw(){
   $("simg").innerHTML=g;
 }
 function onSimStop(m){
-  if(st.phase!=="learn") return;
+  if(st.phase!=="learn"||st.stepDone!=null) return;
   const s=ROOMS[st.room].learn[st.step];
   if(s.ok(m)) return advanceLearn();
   if(s.near) { const f=$("lfb"); if(f){ f.className="fb on info"; f.innerHTML=s.near(m); } }
@@ -496,7 +515,7 @@ if(window.speechSynthesis){ try{ speechSynthesis.getVoices(); speechSynthesis.on
 
 function side(html){$("side").innerHTML=nb(html);}
 function mk(text){return `<div class="izota"><div class="callwrap"><svg class="caller" viewBox="0 0 64 72" aria-hidden="true"><circle cx="32" cy="70" r="30" fill="#2b6cb0"/><rect x="26" y="40" width="12" height="8" fill="#e8c4a0"/><circle cx="32" cy="28" r="15" fill="#f0d0b0"/><path d="M17 27c0-12 8-17 15-17s15 5 15 17c-3-6-7-9-15-9s-12 3-15 9z" fill="#5a3a2a"/><circle cx="26.5" cy="29" r="1.6" fill="#222"/><circle cx="37.5" cy="29" r="1.6" fill="#222"/><path d="M27 36q5 4 10 0" stroke="#a0522d" stroke-width="1.6" fill="none"/><path d="M15 28a17 17 0 0 1 34 0" stroke="#222" stroke-width="2.5" fill="none"/><rect x="11" y="24" width="7" height="11" rx="3" fill="#333"/><rect x="46" y="24" width="7" height="11" rx="3" fill="#333"/><path d="M14 35q0 9 12 7" stroke="#333" stroke-width="2" fill="none"/><circle cx="27" cy="42" r="2.2" fill="#4fd1c5"/><g class="waves" stroke="#4fd1c5" stroke-width="2" fill="none" stroke-linecap="round"><path d="M55 18q4 5 0 10"/><path d="M59 14q7 9 0 18"/></g></svg><span class="live">● hovor</span></div><div class="bubble" data-voice="t"><small class="muted">Dr. Kováčová · volá cez headset</small>${SPK}<div class="vtext">${text}</div></div></div>`;}
-function stepsBar(){const L=ROOMS[st.room].learn;return `<div class="steps">${L.map((_,i)=>`<i class="${i<st.step?"done":""}"></i>`).join("")}<i class="${st.phase==="locks"?"done":""}"></i></div>`;}
+function stepsBar(){const L=ROOMS[st.room].learn;return `${(st.hist||[]).length?`<button class="histbtn" onclick="showHist()">📞 Záznam hovoru (${st.hist.length})</button>`:""}<div class="steps" onclick="if(event.target.classList.contains('done'))showHist()">${L.map((_,i)=>`<i class="${i<st.step||(i===st.step&&st.stepDone!=null)?"done":""}"></i>`).join("")}<i class="${st.phase==="locks"?"done":""}"></i></div>`;}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0);}
 function label(t){$("roomLabel").textContent=t;}
 
@@ -1202,7 +1221,7 @@ function openRoom(i){
 }
 function startWork(){
   const R=ROOMS[st.room];
-  Object.assign(st,{phase:"learn",step:0,errors:0,hints:0,t0:Date.now(),measured:[],showLine:false,showArchive:false,detOn:R.detector,mapW:null,curLock:null,held:null});
+  Object.assign(st,{phase:"learn",step:0,errors:0,hints:0,t0:Date.now(),measured:[],showLine:false,showArchive:false,detOn:R.detector,mapW:null,curLock:null,held:null,hist:[],stepDone:null});
   $("sWork").classList.toggle("compact",!!R.map);
   lastDone=null; st.p=0; st.n=0; st.started=true;
   $("detector").classList.toggle("on",R.detector);
@@ -1230,17 +1249,37 @@ function showLearn(){
 }
 function confirmLearn(){
   const s=ROOMS[st.room].learn[st.step];
+  if(st.stepDone!=null) return;
   if(s.ok()) return advanceLearn();
   st.errors++; const f=$("lfb"); f.className="fb on bad"; f.innerHTML=nb(s.wrong?s.wrong():"Analyzátor hlási iný produkt. Skús to znova.");
   if(s.load) logEv("err",topicOf("learn",st.step),nm(...s.load),s.type?decayCat(s.type,...s.load,st.p,st.n):"zlý produkt premeny",`zadal(a) ${st.p?nm(st.p,st.n):"prázdne jadro"}`);
 }
+function ansTxt(){ const R=ROOMS[st.room]; if(R.sim||!st.p) return ""; return `Z = ${st.p}, N = ${st.n}, A = ${st.p+st.n} (${nm(st.p,st.n)})`; }
 function advanceLearn(){
   const R=ROOMS[st.room], s=R.learn[st.step];
+  if(st.stepDone!=null) return;
+  const ans=(s.goal||s.confirm||s.load)?ansTxt():"";
   if(s.after) s.after();
-  lastDone=typeof s.done==="function"?s.done():s.done; st.step++;
+  const done=typeof s.done==="function"?s.done():s.done;
+  st.hist.push({h:`Krok ${st.step+1}`,say:s.say,task:s.task,ans,done});
+  st.stepDone=done||"Výborne.";
+  side(`<h3 style="margin-top:0">${R.learnTitle}</h3>${stepsBar()}${mk(st.stepDone)}
+    <div class="task ok">✓ ${s.task}${ans?`<div class="now">Tvoja odpoveď: <b class="nw">${ans}</b></div>`:""}</div>
+    <div style="margin-top:12px"><button class="primary" id="nextStepBtn" onclick="nextStep()">Ďalej ▸</button></div>`);
+}
+function nextStep(){
+  const R=ROOMS[st.room]; st.stepDone=null; lastDone=null; st.step++;
   if(st.step>=R.learn.length) showQuiz(); else showLearn();
 }
+function showHist(){
+  let m=$("histModal"); if(!m){ m=document.createElement("div"); m.id="histModal"; m.onclick=e=>{if(e.target===m) m.classList.remove("on");}; document.body.appendChild(m); }
+  const H=st.hist||[];
+  m.innerHTML=nb(`<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">📞 Záznam hovoru s Dr. Kováčovou</h3><button onclick="$('histModal').classList.remove('on')">✕ Zavrieť</button></div>
+    ${H.length?H.map(x=>`<div class="it"><small>${x.h}</small>${x.say?`<div>${x.say}</div>`:""}${x.task?`<div class="tk">🎯 ${x.task}</div>`:""}${x.ans?`<div class="an">Tvoja odpoveď: ${x.ans}</div>`:""}${x.done?`<div class="dn">✓ ${x.done}</div>`:""}</div>`).join(""):`<p class="muted">Zatiaľ tu nič nie je.</p>`}</div>`);
+  m.classList.add("on"); m.querySelector(".box").scrollTop=1e6;
+}
 function onChange(){
+  if(st.stepDone!=null) return;
   if(st.phase!=="learn") { if(st.phase==="locks"&&ROOMS[st.room].lockUI==="sort") {} return; }
   const R=ROOMS[st.room]; if(R.learn[st.step].confirm) return;
   if(R.detector) { // detector steps use measurements, but count-based steps can complete anytime
@@ -1248,20 +1287,20 @@ function onChange(){
   if(R.learn[st.step].ok()) advanceLearn();
 }
 function onMeasure(m){
-  if(st.phase!=="learn") return;
+  if(st.phase!=="learn"||st.stepDone!=null) return;
   const s=ROOMS[st.room].learn[st.step];
   if(s.ok.length===0 ? s.ok() : s.ok(m)) advanceLearn();
 }
 function showQuiz(){
   st.phase="quiz"; const Q=ROOMS[st.room].quiz;
-  side(`<h3 style="margin-top:0">Kontrolná otázka</h3>${stepsBar()}${mk(lastDone+"<br><br>"+Q.intro)}
+  side(`<h3 style="margin-top:0">Kontrolná otázka</h3>${stepsBar()}${mk((lastDone?lastDone+"<br><br>":"")+Q.intro)}
     <div class="quiz" style="margin-top:14px"><p><b>${Q.q}</b></p>
     ${Q.a.map((x,i)=>`<button onclick="answer(${i},this)">${x[0]}</button>`).join("")}</div><div class="fb" id="qfb"></div>`);
 }
 function answer(i,btn){
   const Q=ROOMS[st.room].quiz, fb=$("qfb");
   if(Q.a[i][1]===null){
-    fb.className="fb on good";
+    fb.className="fb on good"; if(!st.quizLogged){st.quizLogged=1; st.hist.push({h:"Kontrolná otázka",task:Q.q,ans:Q.a[i][0],done:"Presne tak."});}
     fb.innerHTML=`„Presne tak.“ ✔<br><button class="primary" style="margin-top:10px" onclick="showLocks()">${Q.next}</button>`;
   }else{ st.errors++; btn.disabled=true; fb.className="fb on bad"; fb.innerHTML=Q.a[i][1];
     logEv("err",topicOf("quiz"),"kontrolná otázka",`kontrolná otázka: zvolil(a) „${short(Q.a[i][0])}“`); }
@@ -1269,7 +1308,8 @@ function answer(i,btn){
 function showLocks(){
   const R=ROOMS[st.room]; st.phase="locks";
   if(R.quiz.after) R.quiz.after();
-  st.locks=R.locks.map(()=>({open:false,hint:0,place:null}));
+  st.locks=R.locks.map(()=>({open:false,hint:0,place:null})); st.quizLogged=0;
+  st.hist.push({h:R.locksTitle,say:R.locksIntro});
   drawLocks(mk(R.locksIntro));
 }
 function drawLocks(msg){
@@ -1441,7 +1481,7 @@ function fail(i,m,cat,det){
   drawLocks(); const el=$("lock"+i); if(el) el.classList.add("shake");
 }
 function lockDone(text){
-  st.held=st.curLock; drawLocks(mk(text));
+  st.held=st.curLock; st.hist.push({h:"✓ "+lockName(ROOMS[st.room].locks[st.held]),done:text}); drawLocks(mk(text));
   const el=$("lock"+st.held); if(el) el.scrollIntoView({block:"nearest"});
 }
 function nextLock(){
